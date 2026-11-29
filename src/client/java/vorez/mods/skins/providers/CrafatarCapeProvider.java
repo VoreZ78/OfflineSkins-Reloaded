@@ -15,11 +15,10 @@ public class CrafatarCapeProvider implements ISkinProvider {
     private Function<ByteBuffer, ByteBuffer> _filter;
 
     @Override
-    public ISkin getSkin(IPlayerProfile profile) {
-        SkinData skin = new SkinData();
+    public ISkin get(IPlayerProfile profile) {
+        SkinData cape = new SkinData();
         if (_filter != null)
-            skin.setSkinFilter(_filter);
-
+            cape.setSkinFilter(_filter);
         SharedPool.execute(() -> {
             if (!Shared.isOfflinePlayer(profile.getPlayerUUID(), profile.getPlayerName())) {
                 Shared.downloadImage(
@@ -27,12 +26,12 @@ public class CrafatarCapeProvider implements ISkinProvider {
                         Runnable::run
                 ).thenAccept(optional -> optional.ifPresent(data -> {
                     if (ImageUtils.validateData(data)) {
-                        skin.put(data, "cape");
+                        cape.put(data, "cape");
                     }
                 }));
             }
         });
-        return skin;
+        return cape;
     }
     public CrafatarCapeProvider withFilter(Function<ByteBuffer, ByteBuffer> filter) {
         _filter = filter;

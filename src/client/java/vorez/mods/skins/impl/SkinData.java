@@ -11,6 +11,7 @@ import java.util.function.Function;
 
 public class SkinData implements ISkin {
     private final Collection<Consumer<ISkin>> listeners = new CopyOnWriteArrayList<>();
+    private final Collection<Consumer<ISkin>> mojangListeners = new CopyOnWriteArrayList<>();
     private final Collection<Function<ByteBuffer, ByteBuffer>> filters = new CopyOnWriteArrayList<>();
 
     private volatile ByteBuffer data;
@@ -44,6 +45,8 @@ public class SkinData implements ISkin {
         for (Consumer<ISkin> listener : listeners)
             listener.accept(this);
 
+        mojangListeners.clear();
+
         data = null;
         type = null;
     }
@@ -52,7 +55,6 @@ public class SkinData implements ISkin {
         ByteBuffer buf = null;
         if (data != null) {
             buf = toBuffer(data);
-
             for (Function<ByteBuffer, ByteBuffer> filter : filters)
                 if ((buf = filter.apply(buf)) == null)
                     break;
@@ -74,5 +76,18 @@ public class SkinData implements ISkin {
         if (filter == null || filters.contains(filter))
             return false;
         return filters.add(filter);
+    }
+
+    @Override
+    public void onMojangUUIDResolved() {
+        mojangListeners.forEach(listener -> listener.accept(this));
+    }
+
+    @Override
+    public boolean setMojangUUIDListener(Consumer<ISkin> listener) {
+        if (listener == null || mojangListeners.contains(listener))
+            return false;
+
+        return mojangListeners.add(listener);
     }
 }

@@ -47,4 +47,10 @@ public interface ISkin {
      * @return true if successful, null and duplicates will fail.
      */
     boolean setSkinFilter(Function<ByteBuffer, ByteBuffer> filter);
+
+    default void onMojangUUIDResolved() {}
+
+    default boolean setMojangUUIDListener(Consumer<ISkin> listener) {
+        return false;
+    }
 }

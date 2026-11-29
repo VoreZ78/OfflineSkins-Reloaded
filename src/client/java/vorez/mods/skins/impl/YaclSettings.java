@@ -4,12 +4,13 @@ import com.mojang.logging.LogUtils;
 import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.*;
 import dev.isxander.yacl3.gui.controllers.LabelController;
+import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Util;
+import net.minecraft.world.entity.player.Player;
 import org.slf4j.Logger;
 import vorez.mods.skins.api.SkinProviderAPI;
 import vorez.mods.skins.impl.CustomServersList.CustomServersList;
@@ -17,6 +18,8 @@ import vorez.mods.skins.impl.Utils.SkinUtils;
 import vorez.mods.skins.init.fabric.FabricOfflineSkinsReloaded;
 import vorez.mods.skins.providers.CachedCapeProvider;
 import vorez.mods.skins.providers.CachedSkinProvider;
+import vorez.mods.skins.providers.ShareCapeProvider;
+import vorez.mods.skins.providers.ShareSkinProvider;
 import vorez.network.URLConnectionValidator;
 import vorez.network.URLStatus;
 import vorez.network.URLValidator;
@@ -148,6 +151,17 @@ public final class YaclSettings {
                 .controller(TickBoxControllerBuilder::create)
                 .build();
 
+        Option<Boolean> shareCached = Option.<Boolean>createBuilder()
+                .name(Component.translatable("options.shareCached"))
+                .description(OptionDescription.of(Component.translatable("tooltip.shareCached")))
+                .binding(
+                        defaults.shareCached,
+                        () -> options.shareCached,
+                        value -> options.shareCached = value
+                )
+                .controller(TickBoxControllerBuilder::create)
+                .build();
+
         Option<Boolean> useMojang = Option.<Boolean>createBuilder()
                 .name(Component.translatable("options.Mojang"))
                 .description(OptionDescription.of(Component.translatable("tooltip.use.Mojang")))
@@ -155,6 +169,17 @@ public final class YaclSettings {
                         defaults.useMojang,
                         () -> options.useMojang,
                         value -> options.useMojang = value
+                )
+                .controller(TickBoxControllerBuilder::create)
+                .build();
+
+        Option<Boolean> useDirectMojangTextureLookup = Option.<Boolean>createBuilder()
+                .name(Component.translatable("options.useDirectMojangTextureLookup"))
+                .description(OptionDescription.of(Component.translatable("tooltip.use.directMojangTextureLookup")))
+                .binding(
+                        defaults.useDirectMojangTextureLookup,
+                        () -> options.useDirectMojangTextureLookup,
+                        value -> options.useDirectMojangTextureLookup = value
                 )
                 .controller(TickBoxControllerBuilder::create)
                 .build();
@@ -228,9 +253,7 @@ public final class YaclSettings {
 
         Option<Integer> HDImagesResolution = Option.<Integer>createBuilder()
                 .name(Component.translatable("offlineskins-reloaded.hd_images_resolution"))
-                .description(OptionDescription.of(
-                        Component.translatable("offlineskins-reloaded.hd_images_resolution.d")
-                ))
+                .description(OptionDescription.of(Component.translatable("offlineskins-reloaded.hd_images_resolution.d")))
                 .binding(
                         128,
                         () -> options.maxHDResolution,
@@ -531,10 +554,10 @@ public final class YaclSettings {
                             String playerName = profile.getPlayerName();
 
                             CachedSkinProvider.resetSkin(playerName);
-
-                            SkinProviderAPI.SKIN.clearFirst(profile);
+                            ShareSkinProvider.clearSharedSkin();
 
                             SkinUtils.clearPlayerTextureSuppliers(playerName);
+                            SkinProviderAPI.SKIN.recache(profile);
                         }
                     })
                     .build();
@@ -634,10 +657,10 @@ public final class YaclSettings {
                             String playerName = profile.getPlayerName();
 
                             CachedCapeProvider.resetCape(playerName);
-
-                            SkinProviderAPI.CAPE.clearFirst(profile);
+                            ShareCapeProvider.clearSharedCape();
 
                             SkinUtils.clearPlayerTextureSuppliers(playerName);
+                            SkinProviderAPI.CAPE.recache(profile);
                         }
                     })
                     .build();
@@ -715,7 +738,9 @@ public final class YaclSettings {
                 .collapsed(false)
                 .option(disablePlayerHeads)
                 .option(smartInternetCheck)
+                .option(shareCached)
                 .option(useMojang)
+                .option(useDirectMojangTextureLookup)
                 .option(useCrafatar)
                 .option(reloadProviders)
                 .build();
@@ -776,16 +801,16 @@ public final class YaclSettings {
         ConfigCategory FAQCategory = ConfigCategory.createBuilder()
                 .name(Component.translatable("menu.faqs"))
                 .group(OptionGroup.createBuilder()
-                                .name(Component.translatable("menu.faqs.skin.cape.title"))
-                                .collapsed(true)
-                                .option(Option.<Component>createBuilder()
-                                                .name(Component.empty())
-                                                .description(OptionDescription.EMPTY)
-                                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.skin.cape.answer")))
-                                                .customController(LabelController::new)
-                                                .build()
-                                )
+                        .name(Component.translatable("menu.faqs.skin.cape.title"))
+                        .collapsed(true)
+                        .option(Option.<Component>createBuilder()
+                                .name(Component.empty())
+                                .description(OptionDescription.EMPTY)
+                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.skin.cape.answer")))
+                                .customController(LabelController::new)
                                 .build()
+                        )
+                        .build()
                 )
                 .group(OptionGroup.createBuilder()
                         .name(Component.translatable("menu.faqs.remember.skin.cape.title"))
@@ -800,173 +825,173 @@ public final class YaclSettings {
                         .build()
                 )
                 .group(OptionGroup.createBuilder()
-                                .name(Component.translatable("menu.faqs.skin.cape.wrong.title"))
-                                .collapsed(true)
-                                .option(Option.<Component>createBuilder()
-                                                .name(Component.empty())
-                                                .description(OptionDescription.EMPTY)
-                                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.skin.cape.wrong.answer")))
-                                                .customController(LabelController::new)
-                                                .build()
-                                )
+                        .name(Component.translatable("menu.faqs.skin.cape.wrong.title"))
+                        .collapsed(true)
+                        .option(Option.<Component>createBuilder()
+                                .name(Component.empty())
+                                .description(OptionDescription.EMPTY)
+                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.skin.cape.wrong.answer")))
+                                .customController(LabelController::new)
                                 .build()
+                        )
+                        .build()
                 )
                 .group(OptionGroup.createBuilder()
-                                .name(Component.translatable("menu.faqs.default.skin.cape.title"))
-                                .collapsed(true)
-                                .option(Option.<Component>createBuilder()
-                                                .name(Component.empty())
-                                                .description(OptionDescription.EMPTY)
-                                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.default.skin.cape.answer")))
-                                                .customController(LabelController::new)
-                                                .build()
-                                )
+                        .name(Component.translatable("menu.faqs.default.skin.cape.title"))
+                        .collapsed(true)
+                        .option(Option.<Component>createBuilder()
+                                .name(Component.empty())
+                                .description(OptionDescription.EMPTY)
+                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.default.skin.cape.answer")))
+                                .customController(LabelController::new)
                                 .build()
+                        )
+                        .build()
                 )
                 .group(OptionGroup.createBuilder()
-                                .name(Component.translatable("menu.faqs.cached.skin.cape.can.see.others.players.title"))
-                                .collapsed(true)
-                                .option(Option.<Component>createBuilder()
-                                                .name(Component.empty())
-                                                .description(OptionDescription.EMPTY)
-                                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.cached.skin.cape.can.see.others.players.answer")))
-                                                .customController(LabelController::new)
-                                                .build()
-                                )
+                        .name(Component.translatable("menu.faqs.cached.skin.cape.can.see.others.players.title"))
+                        .collapsed(true)
+                        .option(Option.<Component>createBuilder()
+                                .name(Component.empty())
+                                .description(OptionDescription.EMPTY)
+                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.cached.skin.cape.can.see.others.players.answer")))
+                                .customController(LabelController::new)
                                 .build()
+                        )
+                        .build()
                 )
                 .group(OptionGroup.createBuilder()
-                                .name(Component.translatable("menu.faqs.red.steve.cape.title"))
-                                .collapsed(true)
-                                .option(Option.<Component>createBuilder()
-                                                .name(Component.empty())
-                                                .description(OptionDescription.EMPTY)
-                                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.red.steve.cape.answer")))
-                                                .customController(LabelController::new)
-                                                .build()
-                                )
+                        .name(Component.translatable("menu.faqs.red.steve.cape.title"))
+                        .collapsed(true)
+                        .option(Option.<Component>createBuilder()
+                                .name(Component.empty())
+                                .description(OptionDescription.EMPTY)
+                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.red.steve.cape.answer")))
+                                .customController(LabelController::new)
                                 .build()
+                        )
+                        .build()
                 )
                 .group(OptionGroup.createBuilder()
-                                .name(Component.translatable("menu.faqs.cache.title"))
-                                .collapsed(true)
-                                .option(Option.<Component>createBuilder()
-                                                .name(Component.empty())
-                                                .description(OptionDescription.EMPTY)
-                                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.cache.answer")))
-                                                .customController(LabelController::new)
-                                                .build()
-                                )
+                        .name(Component.translatable("menu.faqs.cache.title"))
+                        .collapsed(true)
+                        .option(Option.<Component>createBuilder()
+                                .name(Component.empty())
+                                .description(OptionDescription.EMPTY)
+                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.cache.answer")))
+                                .customController(LabelController::new)
                                 .build()
+                        )
+                        .build()
                 )
                 .group(OptionGroup.createBuilder()
-                                .name(Component.translatable(
-                                        "menu.faqs.server.title"
-                                ))
-                                .collapsed(true)
-                                .option(Option.<Component>createBuilder()
-                                                .name(Component.empty())
-                                                .description(OptionDescription.EMPTY)
-                                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.server.answer")))
-                                                .customController(LabelController::new)
-                                                .build()
-                                )
+                        .name(Component.translatable(
+                                "menu.faqs.server.title"
+                        ))
+                        .collapsed(true)
+                        .option(Option.<Component>createBuilder()
+                                .name(Component.empty())
+                                .description(OptionDescription.EMPTY)
+                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.server.answer")))
+                                .customController(LabelController::new)
                                 .build()
+                        )
+                        .build()
                 )
                 .group(OptionGroup.createBuilder()
-                                .name(Component.translatable("menu.faqs.links.title"))
-                                .collapsed(true)
-                                .option(Option.<Component>createBuilder()
-                                                .name(Component.empty())
-                                                .description(OptionDescription.EMPTY)
-                                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.links.answer")))
-                                                .customController(LabelController::new)
-                                                .build()
-                                )
-                                .option(ButtonOption.createBuilder()
-                                                .name(Component.literal("Discord"))
-                                                .text(Component.literal(""))
-                                                .description(OptionDescription.of(Component.translatable("menu.faqs.discord.answer")))
-                                                .action((screen, option) ->
-                                                        ConfirmLinkScreen.confirmLinkNow(
-                                                                screen,
-                                                                "https://discord.gg/JesZkMUGen",
-                                                                true
-                                                        ))
-                                                .build()
-                                )
-                                .option(ButtonOption.createBuilder()
-                                                .name(Component.literal("Modrinth"))
-                                                .text(Component.literal(""))
-                                                .description(OptionDescription.of(Component.translatable("menu.faqs.modrinth.answer")))
-                                                .action((screen, option) ->
-                                                        ConfirmLinkScreen.confirmLinkNow(
-                                                                screen,
-                                                                "https://modrinth.com/mod/offlineskins-reloaded",
-                                                                true
-                                                        ))
-                                                .build()
-                                )
-                                .option(ButtonOption.createBuilder()
-                                                .name(Component.literal("CurseForge"))
-                                                .text(Component.literal(""))
-                                                .description(OptionDescription.of(Component.translatable("menu.faqs.curseforge.answer")))
-                                                .action((screen, option) ->
-                                                        ConfirmLinkScreen.confirmLinkNow(
-                                                                screen,
-                                                                "https://www.curseforge.com/minecraft/mc-mods/offlineskins-reloaded",
-                                                                true
-                                                        ))
-                                                .build()
-                                )
-                                .option(ButtonOption.createBuilder()
-                                                .name(Component.literal("GitHub"))
-                                                .text(Component.literal(""))
-                                                .description(OptionDescription.of(Component.translatable("menu.faqs.github.answer")))
-                                                .action((screen, option) ->
-                                                        ConfirmLinkScreen.confirmLinkNow(
-                                                                screen,
-                                                                "https://github.com/VoreZ78/OfflineSkins-Reloaded",
-                                                                true
-                                                        ))
-                                                .build()
-                                )
+                        .name(Component.translatable("menu.faqs.links.title"))
+                        .collapsed(true)
+                        .option(Option.<Component>createBuilder()
+                                .name(Component.empty())
+                                .description(OptionDescription.EMPTY)
+                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.links.answer")))
+                                .customController(LabelController::new)
                                 .build()
+                        )
+                        .option(ButtonOption.createBuilder()
+                                .name(Component.literal("Discord"))
+                                .text(Component.literal(""))
+                                .description(OptionDescription.of(Component.translatable("menu.faqs.discord.answer")))
+                                .action((screen, option) ->
+                                        ConfirmLinkScreen.confirmLinkNow(
+                                                screen,
+                                                "https://discord.gg/JesZkMUGen",
+                                                true
+                                        ))
+                                .build()
+                        )
+                        .option(ButtonOption.createBuilder()
+                                .name(Component.literal("Modrinth"))
+                                .text(Component.literal(""))
+                                .description(OptionDescription.of(Component.translatable("menu.faqs.modrinth.answer")))
+                                .action((screen, option) ->
+                                        ConfirmLinkScreen.confirmLinkNow(
+                                                screen,
+                                                "https://modrinth.com/mod/offlineskins-reloaded",
+                                                true
+                                        ))
+                                .build()
+                        )
+                        .option(ButtonOption.createBuilder()
+                                .name(Component.literal("CurseForge"))
+                                .text(Component.literal(""))
+                                .description(OptionDescription.of(Component.translatable("menu.faqs.curseforge.answer")))
+                                .action((screen, option) ->
+                                        ConfirmLinkScreen.confirmLinkNow(
+                                                screen,
+                                                "https://www.curseforge.com/minecraft/mc-mods/offlineskins-reloaded",
+                                                true
+                                        ))
+                                .build()
+                        )
+                        .option(ButtonOption.createBuilder()
+                                .name(Component.literal("GitHub"))
+                                .text(Component.literal(""))
+                                .description(OptionDescription.of(Component.translatable("menu.faqs.github.answer")))
+                                .action((screen, option) ->
+                                        ConfirmLinkScreen.confirmLinkNow(
+                                                screen,
+                                                "https://github.com/VoreZ78/OfflineSkins-Reloaded",
+                                                true
+                                        ))
+                                .build()
+                        )
+                        .build()
                 )
                 .group(
                         OptionGroup.createBuilder()
                                 .name(Component.translatable("menu.faqs.bug.report.title"))
                                 .collapsed(true)
                                 .option(Option.<Component>createBuilder()
-                                                .name(Component.empty())
-                                                .description(OptionDescription.EMPTY)
-                                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.bug.report.answer")))
-                                                .customController(LabelController::new)
-                                                .build()
+                                        .name(Component.empty())
+                                        .description(OptionDescription.EMPTY)
+                                        .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.bug.report.answer")))
+                                        .customController(LabelController::new)
+                                        .build()
                                 )
                                 .option(ButtonOption.createBuilder()
-                                                .name(Component.literal("GitHub Issues"))
-                                                .text(Component.literal(""))
-                                                .description(OptionDescription.of(Component.translatable("menu.faqs.github.answer")))
-                                                .action((screen, option) ->
-                                                        ConfirmLinkScreen.confirmLinkNow(
-                                                                screen,
-                                                                "https://github.com/VoreZ78/OfflineSkins-Reloaded/issues",
-                                                                true
-                                                        ))
-                                                .build()
+                                        .name(Component.literal("GitHub Issues"))
+                                        .text(Component.literal(""))
+                                        .description(OptionDescription.of(Component.translatable("menu.faqs.github.answer")))
+                                        .action((screen, option) ->
+                                                ConfirmLinkScreen.confirmLinkNow(
+                                                        screen,
+                                                        "https://github.com/VoreZ78/OfflineSkins-Reloaded/issues",
+                                                        true
+                                                ))
+                                        .build()
                                 )
                                 .option(ButtonOption.createBuilder()
-                                                .name(Component.literal("Discord"))
-                                                .text(Component.literal(""))
-                                                .description(OptionDescription.of(Component.translatable("menu.faqs.discord.answer")))
-                                                .action((screen, option) ->
-                                                        ConfirmLinkScreen.confirmLinkNow(
-                                                                screen,
-                                                                "https://discord.gg/JesZkMUGen",
-                                                                true
-                                                        ))
-                                                .build()
+                                        .name(Component.literal("Discord"))
+                                        .text(Component.literal(""))
+                                        .description(OptionDescription.of(Component.translatable("menu.faqs.discord.answer")))
+                                        .action((screen, option) ->
+                                                ConfirmLinkScreen.confirmLinkNow(
+                                                        screen,
+                                                        "https://discord.gg/JesZkMUGen",
+                                                        true
+                                                ))
+                                        .build()
                                 )
                                 .build()
                 )
@@ -975,23 +1000,25 @@ public final class YaclSettings {
         ConfigCategory debugCategory = ConfigCategory.createBuilder()
                 .name(Component.literal("Debug"))
                 .group(OptionGroup.createBuilder()
-                                .name(Component.literal("Debug"))
-                                .collapsed(false)
-                                .option(
-                                        Option.<Boolean>createBuilder()
-                                                .name(Component.translatable("options.offlineskins-reloaded.debug.options"))
-                                                .description(OptionDescription.of(Component.translatable("options.offlineskins-reloaded.debug.options.description")))
-                                                .binding(
-                                                        defaults.logInfo,
-                                                        () -> options.logInfo,
-                                                        value -> options.logInfo = value
-                                                )
-                                                .controller(TickBoxControllerBuilder::create)
-                                                .build()
-                                )
-                                .build()
+                        .name(Component.literal("Debug"))
+                        .collapsed(false)
+                        .option(
+                                Option.<Boolean>createBuilder()
+                                        .name(Component.translatable("options.offlineskins-reloaded.debug.options"))
+                                        .description(OptionDescription.of(Component.translatable("options.offlineskins-reloaded.debug.options.description")))
+                                        .binding(
+                                                defaults.logInfo,
+                                                () -> options.logInfo,
+                                                value -> options.logInfo = value
+                                        )
+                                        .controller(TickBoxControllerBuilder::create)
+                                        .build()
+                        )
+                        .build()
                 )
                 .build();
+
+        boolean initialDirectLookup = options.useDirectMojangTextureLookup;
 
         return YetAnotherConfigLib.createBuilder()
                 .title(Component.literal(""))
@@ -1000,6 +1027,8 @@ public final class YaclSettings {
                 .category(FAQCategory)
                 .category(debugCategory)
                 .save(() -> {
+                    boolean directLookupChanged = initialDirectLookup != options.useDirectMojangTextureLookup;
+
                     if (options.customServersList.isGithub()) {
                         options.linkCustomServerSkin = prepareGitHub(options.linkCustomServerSkin);
                         options.linkCustomServerCape = prepareGitHub(options.linkCustomServerCape);
@@ -1007,6 +1036,20 @@ public final class YaclSettings {
 
                     FabricOfflineSkinsReloaded.saveConfigFile(options);
                     FabricOfflineSkinsReloaded.reloadRuntime();
+
+                    if (directLookupChanged) {
+                        MojangProfileTextures.invalidateCache();
+
+                        if (client.level != null) {
+                            for (Player player : client.level.players()) {
+                                PlayerProfile profile = PlayerProfile.wrapGameProfile(player.getGameProfile());
+
+                                SkinUtils.clearPlayerTextureSuppliers(profile.getPlayerName());
+                                SkinProviderAPI.SKIN.recache(profile);
+                                SkinProviderAPI.CAPE.recache(profile);
+                            }
+                        }
+                    }
                 })
                 .build()
                 .generateScreen(parentScreen);

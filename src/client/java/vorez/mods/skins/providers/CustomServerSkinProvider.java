@@ -29,7 +29,7 @@ public class CustomServerSkinProvider implements ISkinProvider, IHttpBoolean {
     private int _maxHDResolution = 256;
 
     @Override
-    public ISkin getSkin(IPlayerProfile profile) {
+    public ISkin get(IPlayerProfile profile) {
         SkinData skin = new SkinData();
         if (_filter != null)
             skin.setSkinFilter(_filter);
@@ -41,34 +41,25 @@ public class CustomServerSkinProvider implements ISkinProvider, IHttpBoolean {
                         return;
                     }
                     Optional<byte[]> header = RangeUtils.getPngHeader(url, MinecraftUtils.getProxy());
-
                     if (header.isEmpty())
                         return;
 
                     ImageUtils.ImageSize size = ImageUtils.getImageSize(header.get());
-
                     if (size == null)
                         return;
 
-                    if (!ImageUtils.isSkinResolutionAllowed(
-                            size.width(),
-                            size.height(),
-                            _allowHd,
-                            _maxHDResolution
-                    )) {
+                    if (!ImageUtils.isSkinResolutionAllowed(size.width(), size.height(), _allowHd, _maxHDResolution)) {
                         skin.put(HDImagesNotAllowed.skin(), "default");
                         if (getLog.logInfo) {
                             LOG.warn("[OfflineSkins-Reloaded] Rejected skin for {} because HD skins are disabled.", profile.getPlayerName());
                         }
                         return;
                     }
-
                     Shared.downloadImage(url, Runnable::run).thenAccept(optional -> optional.ifPresent(data -> {
                         if (!ImageUtils.validateData(data)) {
                             LOG.error("[OfflineSkins-Reloaded] Rejected skin for {} because it failed image validation.", profile.getPlayerName());
                             return;
                         }
-
                         skin.put(data, ImageUtils.judgeSkinType(data));
                     }));
                 }
