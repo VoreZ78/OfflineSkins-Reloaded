@@ -8,5 +8,5 @@ public interface ISkinProvider {
      * @param profile the profile that is queried about.
      * @return the ISkin object for the profile, null if unavailable.
      */
-    ISkin getSkin(IPlayerProfile profile);
+    ISkin get(IPlayerProfile profile);
 }

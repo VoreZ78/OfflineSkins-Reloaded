@@ -29,10 +29,10 @@ public class CustomServerCapeProvider implements ISkinProvider, IHttpBoolean {
     private int _maxHDResolution = 256;
 
     @Override
-    public ISkin getSkin(IPlayerProfile profile) {
-        SkinData skin = new SkinData();
+    public ISkin get(IPlayerProfile profile) {
+        SkinData cape = new SkinData();
         if (_filter != null)
-            skin.setSkinFilter(_filter);
+            cape.setSkinFilter(_filter);
         SharedPool.execute(() -> {
             if (_host != null && !_host.isEmpty()) {
                 String url = replaceValues(_host, profile);
@@ -41,42 +41,31 @@ public class CustomServerCapeProvider implements ISkinProvider, IHttpBoolean {
                         return;
                     }
                     Optional<byte[]> header = RangeUtils.getPngHeader(url, MinecraftUtils.getProxy());
-
                     if (header.isEmpty())
                         return;
 
                     ImageUtils.ImageSize size = ImageUtils.getImageSize(header.get());
-
                     if (size == null)
                         return;
 
-                    if (!ImageUtils.isCapeResolutionAllowed(
-                            size.width(),
-                            size.height(),
-                            _allowHd,
-                            _maxHDResolution
-                    )) {
-                        skin.put(HDImagesNotAllowed.cape(), "cape");
-
+                    if (!ImageUtils.isCapeResolutionAllowed(size.width(), size.height(), _allowHd, _maxHDResolution)) {
+                        cape.put(HDImagesNotAllowed.cape(), "cape");
                         if (getLog.logInfo) {
                             LOG.warn("[OfflineSkins-Reloaded] Rejected cape for {} because image resolution is not allowed.", profile.getPlayerName());
                         }
-
                         return;
                     }
-
                     Shared.downloadImage(url, Runnable::run).thenAccept(optional -> optional.ifPresent(data -> {
                         if (!ImageUtils.validateData(data)) {
                             LOG.error("[OfflineSkins-Reloaded] Rejected cape for {} because it failed image validation.", profile.getPlayerName());
                             return;
                         }
-
-                        skin.put(data, "cape");
+                        cape.put(data, "cape");
                     }));
                 }
             }
         });
-        return skin;
+        return cape;
     }
 
     private String replaceValues(String host, IPlayerProfile profile) {

@@ -9,19 +9,24 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import org.slf4j.Logger;
+import vorez.mods.server.network.ShareNetwork;
 import vorez.mods.skins.api.SkinProviderAPI;
 import vorez.mods.skins.api.interfaces.ISkin;
 import vorez.mods.skins.impl.ConfigOptions;
+import vorez.mods.skins.impl.GameProfileCompat;
 import vorez.mods.skins.impl.KeyBindsAndCommands;
 import vorez.mods.skins.impl.PlayerProfile;
 import vorez.mods.skins.impl.Utils.ImageUtils;
 import vorez.mods.skins.impl.Utils.SkinUtils;
 import vorez.mods.skins.providers.*;
+import vorez.mods.skins.providers.shareSystem.ClientCapeShare;
+import vorez.mods.skins.providers.shareSystem.ClientSkinShare;
 import vorez.network.SmartInternetCheck;
 
 import java.io.IOException;
@@ -80,7 +85,7 @@ public class FabricOfflineSkinsReloaded implements ClientModInitializer {
             return null;
         }
 
-        ISkin skin = SkinProviderAPI.SKIN.getSkin(PlayerProfile.wrapGameProfile(profile));
+        ISkin skin = SkinProviderAPI.SKIN.get(PlayerProfile.wrapGameProfile(profile));
         if (skin != null && skin.isDataReady()) {
             ByteBuffer data = skin.getData();
             if (data != null) {
@@ -94,11 +99,11 @@ public class FabricOfflineSkinsReloaded implements ClientModInitializer {
             return null;
         }
 
-        ISkin skin = SkinProviderAPI.CAPE.getSkin(PlayerProfile.wrapGameProfile(profile));
-        if (skin != null && skin.isDataReady()) {
-            ByteBuffer data = skin.getData();
+        ISkin cape = SkinProviderAPI.CAPE.get(PlayerProfile.wrapGameProfile(profile));
+        if (cape != null && cape.isDataReady()) {
+            ByteBuffer data = cape.getData();
             if (data != null) {
-                return getOrCreateTextureNullable(data, skin);
+                return getOrCreateTextureNullable(data, cape);
             }
         }
         return null;
@@ -119,32 +124,47 @@ public class FabricOfflineSkinsReloaded implements ClientModInitializer {
         return null;
     }
 
+    public static Identifier getSharedSkin(GameProfile profile) {
+        if (isSkinAppearanceDelayed(profile)) {
+            return null;
+        }
+
+        ISkin skin = ShareSkinProvider.getSharedSkin(profile);
+        if (skin != null && skin.isDataReady()) {
+            ByteBuffer data = skin.getData();
+            if (data != null) {
+                return getOrCreateTextureNullable(data, skin);
+            }
+        }
+        return null;
+    }
+
     private static void delaySkinAppearance(GameProfile profile) {
+        UUID profileId = GameProfileCompat.id(profile);
+        if (profileId == null)
+            return;
         int delay = lastLoadedConfig.appearanceDelay;
 
         if (delay <= 0) {
-            skinAppearanceDelayUntil.remove(profile.id());
+            skinAppearanceDelayUntil.remove(profileId);
             return;
         }
 
-        skinAppearanceDelayUntil.put(
-                profile.id(),
-                System.currentTimeMillis() + delay
-        );
+        skinAppearanceDelayUntil.put(profileId, System.currentTimeMillis() + delay);
     }
 
     private static void delayCapeAppearance(GameProfile profile) {
+        UUID profileId = GameProfileCompat.id(profile);
+        if (profileId == null)
+            return;
         int delay = lastLoadedConfig.appearanceDelay;
 
         if (delay <= 0) {
-            capeAppearanceDelayUntil.remove(profile.id());
+            capeAppearanceDelayUntil.remove(profileId);
             return;
         }
 
-        capeAppearanceDelayUntil.put(
-                profile.id(),
-                System.currentTimeMillis() + delay
-        );
+        capeAppearanceDelayUntil.put(profileId, System.currentTimeMillis() + delay);
     }
 
     private static long smoothInitialization() {
@@ -161,18 +181,21 @@ public class FabricOfflineSkinsReloaded implements ClientModInitializer {
             return;
         }
 
-        CompletableFuture.delayedExecutor(delay, TimeUnit.MILLISECONDS)
-                .execute(() -> Minecraft.getInstance().execute(action));
+        CompletableFuture.delayedExecutor(delay, TimeUnit.MILLISECONDS).execute(() ->
+                Minecraft.getInstance().execute(action));
     }
 
     private static boolean isSkinAppearanceDelayed(GameProfile profile) {
-        Long until = skinAppearanceDelayUntil.get(profile.id());
+        UUID profileId = GameProfileCompat.id(profile);
+        if (profileId == null)
+            return false;
+        Long until = skinAppearanceDelayUntil.get(profileId);
 
         if (until == null)
             return false;
 
         if (System.currentTimeMillis() >= until) {
-            skinAppearanceDelayUntil.remove(profile.id(), until);
+            skinAppearanceDelayUntil.remove(profileId, until);
             return false;
         }
 
@@ -180,17 +203,32 @@ public class FabricOfflineSkinsReloaded implements ClientModInitializer {
     }
 
     private static boolean isCapeAppearanceDelayed(GameProfile profile) {
-        Long until = capeAppearanceDelayUntil.get(profile.id());
+        UUID profileId = GameProfileCompat.id(profile);
+        if (profileId == null)
+            return false;
+        Long until = capeAppearanceDelayUntil.get(profileId);
 
         if (until == null)
             return false;
 
         if (System.currentTimeMillis() >= until) {
-            capeAppearanceDelayUntil.remove(profile.id(), until);
+            capeAppearanceDelayUntil.remove(profileId, until);
             return false;
         }
 
         return true;
+    }
+
+    public static void delaySkinAppearanceOnServer(GameProfile profile) {
+        if (profile == null)
+            return;
+        delaySkinAppearance(profile);
+    }
+
+    public static void delayCapeAppearanceOnServer(GameProfile profile) {
+        if (profile == null)
+            return;
+        delayCapeAppearance(profile);
     }
 
     private static Identifier registerTexture(ByteBuffer data, ISkin skin, String key) throws IOException {
@@ -268,7 +306,7 @@ public class FabricOfflineSkinsReloaded implements ClientModInitializer {
     public static String getSkinType(GameProfile profile) {
         Identifier location = getLocationSkin(profile);
         if (location != null) {
-            ISkin skin = SkinProviderAPI.SKIN.getSkin(PlayerProfile.wrapGameProfile(profile));
+            ISkin skin = SkinProviderAPI.SKIN.get(PlayerProfile.wrapGameProfile(profile));
             if (skin != null && skin.isDataReady()) {
                 ByteBuffer data = skin.getData();
                 if (data != null) {
@@ -374,20 +412,22 @@ public class FabricOfflineSkinsReloaded implements ClientModInitializer {
 
         SkinUtils.clearPlayersTextureSuppliers();
         Path cachedImages = Paths.get(".", "cachedImages");
-        if (config.useCachedSkin) {
-            SkinProviderAPI.SKIN.registerProvider(
-                    new CachedSkinProvider(cachedImages).withFilter(ImageUtils::legacySkinFilter));
-        }
 
-        if (config.useMojang) {
+        SkinProviderAPI.SKIN.registerProvider(new ShareSkinProvider().withFilter(ImageUtils::legacySkinFilter));
+
+        if (config.useCachedSkin)
+            SkinProviderAPI.SKIN.registerProvider(new CachedSkinProvider(cachedImages).withFilter(ImageUtils::legacySkinFilter));
+
+
+        if (config.useMojang)
             SkinProviderAPI.SKIN.registerProvider(new MojangSkinProvider().withFilter(ImageUtils::legacySkinFilter));
-        }
 
-        if (config.useCrafatar) {
+
+        if (config.useCrafatar)
             SkinProviderAPI.SKIN.registerProvider(new CrafatarSkinProvider().withFilter(ImageUtils::legacySkinFilter));
-        }
 
-        if (config.useCustomServer) {
+
+        if (config.useCustomServer)
             SkinProviderAPI.SKIN.registerProvider(
                     new CustomServerSkinProvider()
                             .setHost(config.linkCustomServerSkin)
@@ -395,21 +435,22 @@ public class FabricOfflineSkinsReloaded implements ClientModInitializer {
                             .setMaxHDResolution(config.maxHDResolution)
                             .withFilter(ImageUtils::legacySkinFilter)
             );
-        }
-        if (config.useCachedCape) {
-            SkinProviderAPI.CAPE.registerProvider(
-                    new CachedCapeProvider(cachedImages).withFilter(ImageUtils::legacyCapeFilter));
-        }
 
-        if (config.useMojang) {
+        SkinProviderAPI.CAPE.registerProvider(new ShareCapeProvider().withFilter(ImageUtils::legacyCapeFilter));
+
+        if (config.useCachedCape)
+            SkinProviderAPI.CAPE.registerProvider(new CachedCapeProvider(cachedImages).withFilter(ImageUtils::legacyCapeFilter));
+
+
+        if (config.useMojang)
             SkinProviderAPI.CAPE.registerProvider(new MojangCapeProvider().withFilter(ImageUtils::legacyCapeFilter));
-        }
 
-        if (config.useCrafatar) {
+
+        if (config.useCrafatar)
             SkinProviderAPI.CAPE.registerProvider(new CrafatarCapeProvider().withFilter(ImageUtils::legacyCapeFilter));
-        }
 
-        if (config.useCustomServer) {
+
+        if (config.useCustomServer)
             SkinProviderAPI.CAPE.registerProvider(
                     new CustomServerCapeProvider()
                             .setHost(config.linkCustomServerCape)
@@ -417,7 +458,7 @@ public class FabricOfflineSkinsReloaded implements ClientModInitializer {
                             .setMaxHDResolution(config.maxHDResolution)
                             .withFilter(ImageUtils::legacyCapeFilter)
             );
-        }
+
 
         PLAYERHEADS = !config.disablePlayerHeads;
         lastLoadedConfig = config;
@@ -535,9 +576,29 @@ public class FabricOfflineSkinsReloaded implements ClientModInitializer {
     public void onInitializeClient() {
         KeyBindsAndCommands.ModKeyBindings.register();
 
+        ClientSkinShare.registerReceiver();
+        ClientCapeShare.registerReceiver();
+
+        ClientPlayConnectionEvents.DISCONNECT.register(
+                (handler, client) -> {
+                    ShareNetwork.clearSkinQueue();
+                    ShareNetwork.clearCapeQueue();
+                    ShareSkinProvider.clearSharedSkins();
+                    ShareCapeProvider.clearSharedCapes();
+                }
+        );
+
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             if (mc.level == null) {
                 return;
+            }
+
+            ShareSkinProvider.processReceivedSkins();
+            ShareCapeProvider.processReceivedCapes();
+
+            if (mc.player != null) {
+                ShareSkinProvider.shareSkin(mc.player.getGameProfile());
+                ShareCapeProvider.shareCape(mc.player.getGameProfile());
             }
 
             long gameTime = mc.level.getGameTime();
@@ -557,8 +618,8 @@ public class FabricOfflineSkinsReloaded implements ClientModInitializer {
                 if (state.attempts < MAX_ATTEMPTS && gameTime >= state.nextAttemptTick) {
                     PlayerProfile profile = PlayerProfile.wrapGameProfile(player.getGameProfile());
 
-                    SkinProviderAPI.SKIN.getSkin(profile);
-                    SkinProviderAPI.CAPE.getSkin(profile);
+                    SkinProviderAPI.SKIN.get(profile);
+                    SkinProviderAPI.CAPE.get(profile);
 
                     state.attempts++;
                     state.nextAttemptTick = gameTime + RETRY_DELAY_TICKS;

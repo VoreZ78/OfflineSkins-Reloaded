@@ -23,9 +23,7 @@ import java.util.function.Consumer;
 
 public class PlayerProfile implements IPlayerProfile {
     private static final Logger LOG = LogUtils.getLogger();
-
     private static final PlayerProfile DUMMY = new PlayerProfile(Shared.DUMMY, stableKey(Shared.DUMMY));
-
     private static final LoadingCache<GameProfile, PlayerProfile> profiles =
             CacheBuilder.newBuilder()
                     .weakKeys()
@@ -45,31 +43,23 @@ public class PlayerProfile implements IPlayerProfile {
                             PlayerProfile profile = new PlayerProfile(key, stableKey(key));
 
                             if (!Shared.isBlank(keyName)) {
-                                UUID resolvedUuid = mojangUUIDCache.get(keyName.toLowerCase(Locale.ROOT));
+                                UUID resolvedUUID = mojangUUIDCache.get(keyName.toLowerCase(Locale.ROOT));
 
-                                if (resolvedUuid != null) {
-                                    profile.mojangUUID = resolvedUuid;
+                                if (resolvedUUID != null) {
+                                    profile.mojangUUID = resolvedUUID;
                                 }
                             }
 
                             return profile;
                         }
                     });
-
     private static final ConcurrentMap<String, UUID> mojangUUIDCache = new ConcurrentHashMap<>();
-
     private static final ConcurrentMap<String, Boolean> mojangUUIDAttempts = new ConcurrentHashMap<>();
-
     private final Collection<Consumer<IPlayerProfile>> listeners = new CopyOnWriteArrayList<>();
-
     private final String stableIdentity;
-
     private final AtomicBoolean mojangLookupStarted = new AtomicBoolean(false);
-
     private final WeakReference<GameProfile> profile;
-
     private volatile UUID mojangUUID;
-
     private PlayerProfile(GameProfile profile, String stableIdentity) {
         if (profile == null) {
             throw new IllegalArgumentException("profile must not be null");
@@ -87,15 +77,14 @@ public class PlayerProfile implements IPlayerProfile {
         return profiles.getUnchecked(profile);
     }
 
-    private static void scheduleMojangUuidLookup(PlayerProfile localProfile, GameProfile original) {
+    private static void scheduleMojangUUIDLookup(PlayerProfile localProfile, GameProfile original) {
         if (localProfile == DUMMY || original == Shared.DUMMY) {
             return;
         }
 
         String name = GameProfileCompat.name(original);
-        UUID currentUuid = GameProfileCompat.id(original);
-
-        if (!setMojangUUID(currentUuid, name)) {
+        UUID currentUUID = GameProfileCompat.id(original);
+        if (!setMojangUUID(currentUUID, name)) {
             return;
         }
 
@@ -104,11 +93,9 @@ public class PlayerProfile implements IPlayerProfile {
         }
 
         String attemptKey = name.toLowerCase(Locale.ROOT);
-
-        UUID cachedUuid = mojangUUIDCache.get(attemptKey);
-
-        if (cachedUuid != null) {
-            localProfile.mojangUUID = cachedUuid;
+        UUID cachedUUID = mojangUUIDCache.get(attemptKey);
+        if (cachedUUID != null) {
+            localProfile.mojangUUID = cachedUUID;
             return;
         }
 
@@ -130,13 +117,15 @@ public class PlayerProfile implements IPlayerProfile {
                             return;
                         }
 
-                        UUID resolvedUuid = GameProfileCompat.id(resolved);
-                        if (resolvedUuid == null) {
+                        UUID resolvedUUID = GameProfileCompat.id(resolved);
+                        if (resolvedUUID == null) {
                             return;
                         }
 
-                        mojangUUIDCache.put(attemptKey, resolvedUuid);
-                        localProfile.mojangUUID = resolvedUuid;
+                        mojangUUIDCache.put(attemptKey, resolvedUUID);
+                        localProfile.mojangUUID = resolvedUUID;
+
+                        localProfile.listeners.forEach(listener -> listener.accept(localProfile));
                     }
                 },
                 Runnable::run
@@ -189,8 +178,7 @@ public class PlayerProfile implements IPlayerProfile {
 
     @Override
     public GameProfile getOriginal() {
-        GameProfile current =
-                profile.get();
+        GameProfile current = profile.get();
 
         if (current == null) {
             return Shared.DUMMY;
@@ -207,7 +195,6 @@ public class PlayerProfile implements IPlayerProfile {
         }
         GameProfile current = profile.get();
         return GameProfileCompat.id(Objects.requireNonNullElse(current, Shared.DUMMY));
-
     }
 
     @Override
@@ -230,13 +217,8 @@ public class PlayerProfile implements IPlayerProfile {
             return false;
         }
         boolean added = listeners.add(listener);
-        if (added && mojangLookupStarted.compareAndSet(
-                false,
-                true)) {
-            scheduleMojangUuidLookup(
-                    this,
-                    getOriginal()
-            );
+        if (added && mojangLookupStarted.compareAndSet(false, true)) {
+            scheduleMojangUUIDLookup(this, getOriginal());
         }
         return added;
     }

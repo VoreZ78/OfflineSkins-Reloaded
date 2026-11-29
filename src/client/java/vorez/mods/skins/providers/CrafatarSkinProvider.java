@@ -12,15 +12,13 @@ import java.nio.ByteBuffer;
 import java.util.function.Function;
 
 public class CrafatarSkinProvider implements ISkinProvider {
-
     private Function<ByteBuffer, ByteBuffer> _filter;
 
     @Override
-    public ISkin getSkin(IPlayerProfile profile) {
+    public ISkin get(IPlayerProfile profile) {
         SkinData skin = new SkinData();
         if (_filter != null)
             skin.setSkinFilter(_filter);
-
         SharedPool.execute(() -> {
             if (!Shared.isOfflinePlayer(profile.getPlayerUUID(), profile.getPlayerName())) {
                 Shared.downloadImage(

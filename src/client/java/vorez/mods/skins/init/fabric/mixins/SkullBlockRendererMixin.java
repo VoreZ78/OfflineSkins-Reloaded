@@ -1,8 +1,8 @@
 package vorez.mods.skins.init.fabric.mixins;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.component.ResolvableProfile;
@@ -37,6 +37,14 @@ public abstract class SkullBlockRendererMixin {
 
         if (loc != null) {
             return RenderTypes.entityTranslucent(loc);
+        }
+
+        Identifier sharedLoc = FabricOfflineSkinsReloaded.getSharedSkin(
+                resolvableProfile.partialProfile()
+        );
+
+        if (sharedLoc != null) {
+            return RenderTypes.entityTranslucent(sharedLoc);
         }
 
         return original;
