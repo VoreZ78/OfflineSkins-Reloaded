@@ -38,6 +38,14 @@ public abstract class SkullBlockRendererMixin {
             return RenderType.entityTranslucent(loc);
         }
 
+        ResourceLocation sharedLoc = FabricOfflineSkinsReloaded.getSharedSkin(
+                resolvableProfile.partialProfile()
+        );
+
+        if (sharedLoc != null) {
+            return RenderType.entityTranslucent(sharedLoc);
+        }
+
         return original;
     }
 }

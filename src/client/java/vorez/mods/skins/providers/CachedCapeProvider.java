@@ -19,9 +19,8 @@ import java.util.function.Function;
 public class CachedCapeProvider implements ISkinProvider {
     private final File _dirN;
     private final File _dirU;
-    private static final SelectedImageStore selected =
-            new SelectedImageStore(Path.of(".", "cachedImages", "capes"));
-    private static final Set<String> ignoredPlayers = ConcurrentHashMap.newKeySet();
+    private static final SelectedImageStore selected = new SelectedImageStore(Path.of(".", "cachedImages", "capes"));
+    private static final Set<String> ignoredPlayer = ConcurrentHashMap.newKeySet();
     private Function<ByteBuffer, ByteBuffer> _filter;
 
     public CachedCapeProvider(Path workDir) {
@@ -35,17 +34,17 @@ public class CachedCapeProvider implements ISkinProvider {
     }
 
     @Override
-    public ISkin getSkin(IPlayerProfile profile) {
-        SkinData skin = new SkinData();
+    public ISkin get(IPlayerProfile profile) {
+        SkinData cape = new SkinData();
         if (_filter != null) {
-            skin.setSkinFilter(_filter);
+            cape.setSkinFilter(_filter);
         }
 
         String playerName = profile.getPlayerName();
         String playerUUID = String.valueOf(profile.getPlayerUUID());
 
-        if (ignoredPlayers.contains(playerName)) {
-            return skin;
+        if (ignoredPlayer.contains(playerName)) {
+            return cape;
         }
 
         SharedPool.execute(() -> {
@@ -62,10 +61,10 @@ public class CachedCapeProvider implements ISkinProvider {
                 data = readFile(_dirN, "%s.png", playerName);
 
             if (data != null)
-                skin.put(data, "cape");
+                cape.put(data, "cape");
         });
 
-        return skin;
+        return cape;
     }
 
     private byte[] readFile(Path file) {
@@ -83,7 +82,7 @@ public class CachedCapeProvider implements ISkinProvider {
     }
 
     public static void setSelectedCape(String playerName, Path capePath) {
-        ignoredPlayers.remove(playerName);
+        ignoredPlayer.remove(playerName);
         selected.setSelected(playerName, capePath);
     }
 
@@ -97,11 +96,11 @@ public class CachedCapeProvider implements ISkinProvider {
 
     public static void resetCape(String playerName) {
         selected.clear();
-        ignoredPlayers.add(playerName);
+        ignoredPlayer.add(playerName);
     }
 
     public static Path getSelectedCape(String playerName) {
-        if (ignoredPlayers.contains(playerName)) {
+        if (ignoredPlayer.contains(playerName)) {
             return null;
         }
 

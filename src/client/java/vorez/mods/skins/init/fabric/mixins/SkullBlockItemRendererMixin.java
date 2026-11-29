@@ -30,9 +30,15 @@ public abstract class SkullBlockItemRendererMixin {
             return original;
         }
 
-        ResourceLocation loc = FabricOfflineSkinsReloaded.getUnofficialLocationSkin(
+        ResourceLocation loc = FabricOfflineSkinsReloaded.getSharedSkin(
                 original.gameProfile()
         );
+
+        if (loc == null) {
+            loc = FabricOfflineSkinsReloaded.getUnofficialLocationSkin(
+                    original.gameProfile()
+            );
+        }
 
         if (loc == null) {
             return original;

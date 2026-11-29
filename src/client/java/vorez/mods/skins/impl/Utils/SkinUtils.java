@@ -33,7 +33,7 @@ public class SkinUtils {
 
     private static ClientAsset.ResourceTexture texture(ResourceLocation imageLocation) {
         return imageLocation == null ? null : new ClientAsset.ResourceTexture(imageLocation, imageLocation);
-    };
+    }
 
     private static final LoadingCache<GameProfile, Supplier<PlayerSkin>> textureSuppliers = CacheBuilder
             .newBuilder()

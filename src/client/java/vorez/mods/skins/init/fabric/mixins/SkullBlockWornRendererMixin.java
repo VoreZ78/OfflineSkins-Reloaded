@@ -13,6 +13,7 @@ import vorez.mods.skins.init.fabric.FabricOfflineSkinsReloaded;
 
 @Mixin(CustomHeadLayer.class)
 public abstract class SkullBlockWornRendererMixin {
+
         @ModifyReturnValue(method = "resolveSkullRenderType", at = @At("RETURN"))
         private RenderType offlineSkinsWornPlayerHead(
                 RenderType original,
@@ -20,21 +21,29 @@ public abstract class SkullBlockWornRendererMixin {
                 SkullBlock.Type type
         ) {
                 if (type != SkullBlock.Types.PLAYER) {
-                    return original;
+                        return original;
                 }
 
                 ResolvableProfile resolvableProfile = livingEntityRenderState.wornHeadProfile;
 
                 if (resolvableProfile == null) {
-                    return original;
+                        return original;
+                }
+
+                ResourceLocation sharedLoc = FabricOfflineSkinsReloaded.getSharedSkin(
+                        resolvableProfile.partialProfile()
+                );
+
+                if (sharedLoc != null) {
+                        return RenderType.entityTranslucent(sharedLoc);
                 }
 
                 ResourceLocation loc = FabricOfflineSkinsReloaded.getUnofficialLocationSkin(
-                    resolvableProfile.partialProfile()
+                        resolvableProfile.partialProfile()
                 );
 
                 if (loc != null) {
-                    return RenderType.entityTranslucent(loc);
+                        return RenderType.entityTranslucent(loc);
                 }
 
                 return original;

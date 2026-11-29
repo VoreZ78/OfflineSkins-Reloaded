@@ -31,10 +31,11 @@ import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 
 public class Shared {
-
     public static final GameProfile DUMMY = new GameProfile(UUID.fromString("ae9460f5-bf72-468e-89b6-4eead59001ad"), "");
-
-    private static final Cache<UUID, Boolean> offlines = CacheBuilder.newBuilder().weakKeys().build();
+    private static final Cache<UUID, Boolean> offlines = CacheBuilder
+            .newBuilder()
+            .weakKeys()
+            .build();
 
     public static <T> T call(Callable<T> callable, T defaultValue, Consumer<Throwable> consumer) {
         if (callable == null)

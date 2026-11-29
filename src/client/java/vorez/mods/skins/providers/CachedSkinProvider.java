@@ -19,9 +19,8 @@ import java.util.function.Function;
 public class CachedSkinProvider implements ISkinProvider {
     private final File _dirN;
     private final File _dirU;
-    private static final SelectedImageStore selected =
-            new SelectedImageStore(Path.of(".", "cachedImages", "skins"));
-    private static final Set<String> ignoredPlayers = ConcurrentHashMap.newKeySet();
+    private static final SelectedImageStore selected = new SelectedImageStore(Path.of(".", "cachedImages", "skins"));
+    private static final Set<String> ignoredPlayer = ConcurrentHashMap.newKeySet();
     private Function<ByteBuffer, ByteBuffer> _filter;
 
     public CachedSkinProvider(Path workDir) {
@@ -35,7 +34,7 @@ public class CachedSkinProvider implements ISkinProvider {
     }
 
     @Override
-    public ISkin getSkin(IPlayerProfile profile) {
+    public ISkin get(IPlayerProfile profile) {
         SkinData skin = new SkinData();
         if (_filter != null) {
             skin.setSkinFilter(_filter);
@@ -44,7 +43,7 @@ public class CachedSkinProvider implements ISkinProvider {
         String playerName = profile.getPlayerName();
         String playerUUID = String.valueOf(profile.getPlayerUUID());
 
-        if (ignoredPlayers.contains(playerName)) {
+        if (ignoredPlayer.contains(playerName)) {
             return skin;
         }
 
@@ -83,7 +82,7 @@ public class CachedSkinProvider implements ISkinProvider {
     }
 
     public static void setSelectedSkin(String playerName, Path skinPath) {
-        ignoredPlayers.remove(playerName);
+        ignoredPlayer.remove(playerName);
         selected.setSelected(playerName, skinPath);
     }
 
@@ -97,11 +96,11 @@ public class CachedSkinProvider implements ISkinProvider {
 
     public static void resetSkin(String playerName) {
         selected.clear();
-        ignoredPlayers.add(playerName);
+        ignoredPlayer.add(playerName);
     }
 
     public static Path getSelectedSkin(String playerName) {
-        if (ignoredPlayers.contains(playerName)) {
+        if (ignoredPlayer.contains(playerName)) {
             return null;
         }
 
