@@ -13,9 +13,7 @@ import vorez.mods.skins.api.interfaces.ISkinProvider;
 import vorez.mods.skins.api.interfaces.ISkinProviderService;
 
 import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
+import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.ForkJoinPool.ManagedBlocker;
@@ -26,7 +24,6 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class SkinProviderAPI {
-
     public static final ISkin DUMMY = new ISkin() {
 
         @Override
@@ -64,7 +61,6 @@ public class SkinProviderAPI {
 
     public static ISkinProviderService create() {
         return new ISkinProviderService() {
-
             private final LoadingCache<SkinBundle, AtomicReference<Object>> reloading;
             private final LoadingCache<IPlayerProfile, SkinBundle> cache;
             private final List<ISkinProvider> providers;
@@ -74,10 +70,9 @@ public class SkinProviderAPI {
                 reloading = CacheBuilder.newBuilder().weakKeys().build(new CacheLoader<>() {
 
                     @Override
-                    public AtomicReference<Object> load(SkinBundle key) throws Exception {
+                    public AtomicReference<Object> load(SkinBundle key) {
                         return new AtomicReference<>();
                     }
-
                 });
 
                 cache = CacheBuilder.newBuilder().expireAfterAccess(15, TimeUnit.SECONDS).removalListener((RemovalListener<IPlayerProfile, SkinBundle>) notification -> {
@@ -88,28 +83,35 @@ public class SkinProviderAPI {
                 }).build(new CacheLoader<>() {
 
                     @Override
-                    public SkinBundle load(IPlayerProfile key) throws Exception {
+                    public SkinBundle load(IPlayerProfile key) {
                         key.setUpdateListener(profileChangeListener);
 
                         List<ISkin> skins = new ArrayList<>();
                         List<ISkin> unofficialSkins = new ArrayList<>();
+                        List<ISkin> cachedSkins = new ArrayList<>();
 
                         for (ISkinProvider provider : providers) {
-                            ISkin skin = provider.getSkin(key);
+                            ISkin skin = provider.get(key);
 
                             if (skin != null) {
                                 skins.add(skin);
 
                                 if (provider instanceof vorez.mods.skins.providers.CachedSkinProvider
                                         || provider instanceof vorez.mods.skins.providers.CustomServerSkinProvider
-                                        || provider instanceof  vorez.mods.skins.providers.CrafatarSkinProvider
-                                ) {
+                                        || provider instanceof  vorez.mods.skins.providers.CrafatarSkinProvider)
+                                {
                                     unofficialSkins.add(skin);
+                                }
+
+                                if (provider instanceof vorez.mods.skins.providers.CachedSkinProvider
+                                        || provider instanceof vorez.mods.skins.providers.CachedCapeProvider)
+                                {
+                                    cachedSkins.add(skin);
                                 }
                             }
                         }
 
-                        return new SkinBundle().set(skins).setUnofficial(unofficialSkins);
+                        return new SkinBundle().set(skins).setUnofficial(unofficialSkins).setCached(cachedSkins);
                     }
 
                     @Override
@@ -119,17 +121,25 @@ public class SkinProviderAPI {
                     ) throws Exception {
                         Collection<ISkin> skins = new ArrayList<>();
                         Collection<ISkin> unofficialSkins = new ArrayList<>();
+                        Collection<ISkin> cachedSkins = new ArrayList<>();
 
                         for (ISkinProvider provider : providers) {
-                            ISkin skin = provider.getSkin(key);
+                            ISkin skin = provider.get(key);
 
                             if (skin != null) {
                                 skins.add(skin);
 
                                 if (provider instanceof vorez.mods.skins.providers.CachedSkinProvider
                                         || provider instanceof vorez.mods.skins.providers.CustomServerSkinProvider
-                                        || provider instanceof vorez.mods.skins.providers.CrafatarSkinProvider) {
+                                        || provider instanceof vorez.mods.skins.providers.CrafatarSkinProvider)
+                                {
                                     unofficialSkins.add(skin);
+                                }
+
+                                if (provider instanceof vorez.mods.skins.providers.CachedSkinProvider
+                                        || provider instanceof vorez.mods.skins.providers.CachedCapeProvider)
+                                {
+                                    cachedSkins.add(skin);
                                 }
                             }
                         }
@@ -148,6 +158,7 @@ public class SkinProviderAPI {
                             if (reloading.getUnchecked(oldValue).compareAndSet(token, null)) {
                                 oldValue.set(skins);
                                 oldValue.setUnofficial(unofficialSkins);
+                                oldValue.setCached(cachedSkins);
                             }
                         };
 
@@ -187,8 +198,10 @@ public class SkinProviderAPI {
                 providers = new CopyOnWriteArrayList<>();
 
                 profileChangeListener = profile -> {
-                    if (cache.getIfPresent(profile) != null)
-                        cache.refresh(profile);
+                    SkinBundle bundle = cache.getIfPresent(profile);
+
+                    if (bundle != null)
+                        bundle.onMojangUUIDResolved();
                 };
             }
 
@@ -199,7 +212,7 @@ public class SkinProviderAPI {
             }
 
             @Override
-            public ISkin getSkin(IPlayerProfile profile) {
+            public ISkin get(IPlayerProfile profile) {
                 if (profile == null)
                     return DUMMY;
 
@@ -215,6 +228,14 @@ public class SkinProviderAPI {
             }
 
             @Override
+            public ISkin getCachedSkin(IPlayerProfile profile) {
+                if (profile == null)
+                    return DUMMY;
+
+                return cache.getUnchecked(profile).getCachedSkin();
+            }
+
+            @Override
             public boolean registerProvider(ISkinProvider provider) {
                 if (provider == null || provider == this)
                     return false;
@@ -223,42 +244,20 @@ public class SkinProviderAPI {
             }
 
             @Override
-            public void clearFirst(IPlayerProfile profile) {
-                if (profile == null) {
-                    return;
-                }
-                SkinBundle bundle = cache.getIfPresent(profile);
-
-                if (bundle == null) {
-                    return;
-                }
-                AtomicReference<Object> state = reloading.getIfPresent(bundle);
-
-                if (state != null) {
-                    state.set(new Object());
-                }
-                bundle.clearFirst();
-            }
-
-            @Override
             public void recache(IPlayerProfile profile) {
                 if (profile == null)
                     return;
 
                 SkinBundle old = cache.getIfPresent(profile);
-
                 if (old != null) {
                     AtomicReference<Object> state = reloading.getIfPresent(old);
-
                     if (state != null)
                         state.set(new Object());
 
                     cache.invalidate(profile);
                 }
-
                 cache.getUnchecked(profile);
             }
-
         };
     }
 }

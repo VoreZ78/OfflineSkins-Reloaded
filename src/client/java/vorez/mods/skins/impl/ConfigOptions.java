@@ -7,6 +7,8 @@ import java.util.Arrays;
 public class ConfigOptions {
     public String HintDoNotMakeInvalid;
 
+    public boolean shareCached;
+
     public boolean useCachedSkin;
     public boolean useCachedCape;
 
@@ -18,6 +20,8 @@ public class ConfigOptions {
 
     public String HintMojang;
     public boolean useMojang;
+    public String HintUseDirectMojangTextureLookup;
+    public boolean useDirectMojangTextureLookup;
 
     public String HintCrafatar;
     public boolean useCrafatar;
@@ -50,6 +54,8 @@ public class ConfigOptions {
     public ConfigOptions defaultOptions() {
         HintDoNotMakeInvalid = "Warning: Manual editing requires valid JSON. If the file contains invalid JSON, the entire configuration will be reset to default values.";
 
+        shareCached = true;
+
         useCachedSkin = true;
         useCachedCape = true;
 
@@ -58,6 +64,8 @@ public class ConfigOptions {
 
         HintMojang = "Uses the official Minecraft skin and cape provider";
         useMojang = true;
+        HintUseDirectMojangTextureLookup = "Uses direct texture lookup, bypassing Minecraft's session service. Can help if Minecraft's session service is replaced by a third-party service.";
+        useDirectMojangTextureLookup = false;
 
         HintSmartInternetCheck = "Stops futile attempts to connect to image provider servers when there is no internet connection";
         smartInternetCheck = true;
@@ -149,6 +157,8 @@ public class ConfigOptions {
         HintSmartInternetCheck = "Stops futile attempts to connect to image provider servers when there is no internet connection";
 
         HintMojang = "Uses the official Minecraft skin and cape provider";
+
+        HintUseDirectMojangTextureLookup = "Uses direct texture lookup, bypassing Minecraft's session service. Can help if Minecraft's session service is replaced by a third-party service.";
 
         HintCrafatar = "Uses Crafatar as a fallback skin/cape provider";
 

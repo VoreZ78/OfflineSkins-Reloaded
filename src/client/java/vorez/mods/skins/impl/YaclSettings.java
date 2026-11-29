@@ -10,6 +10,7 @@ import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
 import org.slf4j.Logger;
 import vorez.mods.skins.api.SkinProviderAPI;
 import vorez.mods.skins.impl.CustomServersList.CustomServersList;
@@ -17,6 +18,8 @@ import vorez.mods.skins.impl.Utils.SkinUtils;
 import vorez.mods.skins.init.fabric.FabricOfflineSkinsReloaded;
 import vorez.mods.skins.providers.CachedCapeProvider;
 import vorez.mods.skins.providers.CachedSkinProvider;
+import vorez.mods.skins.providers.ShareCapeProvider;
+import vorez.mods.skins.providers.ShareSkinProvider;
 import vorez.network.URLConnectionValidator;
 import vorez.network.URLStatus;
 import vorez.network.URLValidator;
@@ -148,6 +151,17 @@ public final class YaclSettings {
                 .controller(TickBoxControllerBuilder::create)
                 .build();
 
+        Option<Boolean> shareCached = Option.<Boolean>createBuilder()
+                .name(Component.translatable("options.shareCached"))
+                .description(OptionDescription.of(Component.translatable("tooltip.shareCached")))
+                .binding(
+                        defaults.shareCached,
+                        () -> options.shareCached,
+                        value -> options.shareCached = value
+                )
+                .controller(TickBoxControllerBuilder::create)
+                .build();
+
         Option<Boolean> useMojang = Option.<Boolean>createBuilder()
                 .name(Component.translatable("options.Mojang"))
                 .description(OptionDescription.of(Component.translatable("tooltip.use.Mojang")))
@@ -155,6 +169,17 @@ public final class YaclSettings {
                         defaults.useMojang,
                         () -> options.useMojang,
                         value -> options.useMojang = value
+                )
+                .controller(TickBoxControllerBuilder::create)
+                .build();
+
+        Option<Boolean> useDirectMojangTextureLookup = Option.<Boolean>createBuilder()
+                .name(Component.translatable("options.useDirectMojangTextureLookup"))
+                .description(OptionDescription.of(Component.translatable("tooltip.use.directMojangTextureLookup")))
+                .binding(
+                        defaults.useDirectMojangTextureLookup,
+                        () -> options.useDirectMojangTextureLookup,
+                        value -> options.useDirectMojangTextureLookup = value
                 )
                 .controller(TickBoxControllerBuilder::create)
                 .build();
@@ -529,10 +554,10 @@ public final class YaclSettings {
                             String playerName = profile.getPlayerName();
 
                             CachedSkinProvider.resetSkin(playerName);
-
-                            SkinProviderAPI.SKIN.clearFirst(profile);
+                            ShareSkinProvider.clearSharedSkin();
 
                             SkinUtils.clearPlayerTextureSuppliers(playerName);
+                            SkinProviderAPI.SKIN.recache(profile);
                         }
                     })
                     .build();
@@ -632,10 +657,10 @@ public final class YaclSettings {
                             String playerName = profile.getPlayerName();
 
                             CachedCapeProvider.resetCape(playerName);
-
-                            SkinProviderAPI.CAPE.clearFirst(profile);
+                            ShareCapeProvider.clearSharedCape();
 
                             SkinUtils.clearPlayerTextureSuppliers(playerName);
+                            SkinProviderAPI.CAPE.recache(profile);
                         }
                     })
                     .build();
@@ -713,7 +738,9 @@ public final class YaclSettings {
                 .collapsed(false)
                 .option(disablePlayerHeads)
                 .option(smartInternetCheck)
+                .option(shareCached)
                 .option(useMojang)
+                .option(useDirectMojangTextureLookup)
                 .option(useCrafatar)
                 .option(reloadProviders)
                 .build();
@@ -991,6 +1018,8 @@ public final class YaclSettings {
                 )
                 .build();
 
+        boolean initialDirectLookup = options.useDirectMojangTextureLookup;
+
         return YetAnotherConfigLib.createBuilder()
                 .title(Component.literal(""))
                 .category(dressingRoomCategory)
@@ -998,6 +1027,8 @@ public final class YaclSettings {
                 .category(FAQCategory)
                 .category(debugCategory)
                 .save(() -> {
+                    boolean directLookupChanged = initialDirectLookup != options.useDirectMojangTextureLookup;
+
                     if (options.customServersList.isGithub()) {
                         options.linkCustomServerSkin = prepareGitHub(options.linkCustomServerSkin);
                         options.linkCustomServerCape = prepareGitHub(options.linkCustomServerCape);
@@ -1005,6 +1036,20 @@ public final class YaclSettings {
 
                     FabricOfflineSkinsReloaded.saveConfigFile(options);
                     FabricOfflineSkinsReloaded.reloadRuntime();
+
+                    if (directLookupChanged) {
+                        MojangProfileTextures.invalidateCache();
+
+                        if (client.level != null) {
+                            for (Player player : client.level.players()) {
+                                PlayerProfile profile = PlayerProfile.wrapGameProfile(player.getGameProfile());
+
+                                SkinUtils.clearPlayerTextureSuppliers(profile.getPlayerName());
+                                SkinProviderAPI.SKIN.recache(profile);
+                                SkinProviderAPI.CAPE.recache(profile);
+                            }
+                        }
+                    }
                 })
                 .build()
                 .generateScreen(parentScreen);

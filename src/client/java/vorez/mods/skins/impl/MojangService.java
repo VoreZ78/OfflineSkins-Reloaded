@@ -18,6 +18,7 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
@@ -110,10 +111,11 @@ public class MojangService {
         if (username == null)
             return Futures.immediateFailedFuture(new NullPointerException("username must not be null"));
 
+        String normalizedUsernameFromMojangAuth = username.toLowerCase(Locale.ROOT);
         Optional<GameProfile> cachedResult;
-        if ((cachedResult = resolvedProfiles.getIfPresent(username)) != null)
+        if ((cachedResult = resolvedProfiles.getIfPresent(normalizedUsernameFromMojangAuth)) != null)
             return Futures.immediateFuture(cachedResult.orElse(Shared.DUMMY));
 
-        return Shared.submitTask(() -> resolvedProfiles.getUnchecked(username).orElse(Shared.DUMMY));
+        return Shared.submitTask(() -> resolvedProfiles.getUnchecked(normalizedUsernameFromMojangAuth).orElse(Shared.DUMMY));
     }
 }

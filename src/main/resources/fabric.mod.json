@@ -23,12 +23,15 @@
       "update_checker": true
     }
   },
-  "license": "MIT",
+  "license": "Custom MIT",
   "icon": "assets/offlineskins-reloaded/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": [
       "vorez.mods.skins.init.fabric.FabricOfflineSkinsReloaded"
+    ],
+    "main": [
+      "vorez.mods.server.init.fabric.ServerOfflineSkinsReloaded"
     ],
     "modmenu": [
       "vorez.mods.skins.impl.modMenuIntegration.ModMenuSettings"

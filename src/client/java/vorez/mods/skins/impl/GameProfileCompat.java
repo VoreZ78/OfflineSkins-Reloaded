@@ -21,5 +21,5 @@ public final class GameProfileCompat {
     public static PropertyMap properties(GameProfile profile) {
         return profile == null ? null : profile.getProperties();
     }
-
+    
 }

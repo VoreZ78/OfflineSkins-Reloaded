@@ -28,6 +28,14 @@ public abstract class SkullBlockItemRendererMixin{
             return original;
         }
 
+        ResourceLocation sharedLoc = FabricOfflineSkinsReloaded.getSharedSkin(
+                resolvableProfile.gameProfile()
+        );
+
+        if (sharedLoc != null) {
+            return new PlayerHeadSpecialRenderer.PlayerHeadRenderInfo(RenderType.entityTranslucent(sharedLoc));
+        }
+
         ResourceLocation loc = FabricOfflineSkinsReloaded.getUnofficialLocationSkin(
                 resolvableProfile.gameProfile()
         );
