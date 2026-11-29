@@ -1,4 +1,4 @@
-<div align="center">
+ <div align="center">
 
 # OfflineSkins Reloaded
 
@@ -9,7 +9,7 @@ Fabric · 26.3
 <br>
 
 [Modrinth](https://modrinth.com/mod/offlineskins-reloaded) ·
-[Discord](https://discord.com/invite/KgscJEE5B) ·
+[Discord](https://discord.gg/JesZkMUGen) ·
 [GitHub](https://github.com/VoreZ78/OfflineSkins-Reloaded)
 
 </div>
@@ -22,26 +22,28 @@ OfflineSkins Reloaded is a client-side Fabric mod that keeps player skins and ca
 
 ---
 
-
-## 1.2.0
+## 1.3.0
 
 > **A major rewrite focused on performance, configuration, caching, reliability and life better.**
 
 ### What's new
 
-|     | Feature                   | Description                                                                |
-| --- | ------------------------- | -------------------------------------------------------------------------- |
-| 💾  | **Remember Skin / Cape**  | Preserve selected cached skins and capes between sessions                  |
-| 🔁  | **Reset Skin / Cape**     | Quickly reset remembered skin or cape selections                           |
-| ⚡   | **FSCS**                  | Fast Skin and Cape Selection                                               |
-| 🔄  | **FSCRS**                 | Fast Skin and Cape Recache System                                          |
-| 👤  | **Smooth Recache**        | Recache players individually instead of forcing unnecessary global updates |
-| ⏱️  | **Appearance Delay**      | Configurable delay for smoother texture appearance                         |
-| 📐  | **Maximum HD Resolution** | Configure the maximum supported HD texture resolution                      |
-| 🐞  | **Debug Options**         | Additional tools for debugging and troubleshooting                         |
-| ❓   | **FAQ**                   | Integrated FAQ menu for common questions and problems                      |
-| ⚡   | **Network Optimization**  | Reduced unnecessary network traffic and improved validation flow           |
-| 🖼️ | **LSC-F**                 | Legacy Skin and Cape Filter for older texture formats                      |
+|     | Feature | Description |
+| --- | --- | --- |
+| 💾 | **Remember Skin / Cape** | Preserve selected cached skins and capes between sessions |
+| 🔁 | **Reset Skin / Cape** | Quickly reset remembered skin or cape selections |
+| ⚡ | **FSCS** | Fast Skin and Cape Selection |
+| 🔄 | **FSCRS** | Fast Skin and Cape Recache System |
+| 👤 | **Smooth Recache** | Recache players individually instead of forcing unnecessary global updates |
+| ⏱️ | **Appearance Delay** | Configurable delay for smoother texture appearance |
+| 📐 | **Maximum HD Resolution** | Configure the maximum supported HD texture resolution |
+| 🐞 | **Debug Options** | Additional tools for debugging and troubleshooting |
+| ❓ | **FAQ** | Integrated FAQ menu for common questions and problems |
+| ⚡ | **Network Optimization** | Reduced unnecessary network traffic and improved validation flow |
+| 🖼️ | **LSC-F** | Legacy Skin and Cape Filter for older texture formats |
+| 🌐 | **LAN Skin & Cape Sharing** | Share cached skins and capes with other OfflineSkins Reloaded users in LAN worlds |
+| ⚡ | **Mojang Request Optimization** | Shared profile-texture caching reduces duplicate Mojang requests and improves loading speed |
+| 🔄 | **Mojang UUID Updates** | Improved UUID resolution handling for more reliable skin and cape loading |
 
 ---
 
@@ -59,6 +61,12 @@ The YACL settings system was completely rewritten from scratch.
 
 The configuration structure was redesigned to provide a cleaner and more maintainable settings architecture.
 
+### `MojangProviders`
+
+MojangSkinProvider and MojangCapeProvider were completely rewritten from scratch.
+
+The new implementation improves official skin and cape retrieval, texture downloading and provider reliability.
+
 ---
 
 # IMPROVED AND FIXED
@@ -66,6 +74,16 @@ The configuration structure was redesigned to provide a cleaner and more maintai
 ### `URLConnectionValidation`
 
 Improved connection validation, response handling and error detection for external skin and cape sources.
+
+### `MojangService`
+
+Improved username normalization using `Locale.ROOT` to prevent case-dependent cache misses and unnecessary Mojang profile requests.
+
+### `MojangProfileTextures`
+
+Introduced a shared profile-texture cache used by MojangSkinProvider and MojangCapeProvider.
+
+This prevents duplicate profile requests for the same UUID and improves texture loading performance.
 
 ### HD Skin Network Traffic
 
@@ -120,12 +138,12 @@ The configuration menu includes:
 
 The OfflineSkins Reloaded menu can be opened using any of these methods:
 
-| Method           | Action               |
-| ---------------- | -------------------- |
+| Method | Action |
+| --- | --- |
 | 🖥️ Title Screen | Configuration button |
-| ⏸️ Pause Screen  | Configuration button |
-| ⌨️ Keybind       | `U` by default       |
-| 💬 Command       | `/offlineskins menu` |
+| ⏸️ Pause Screen | Configuration button |
+| ⌨️ Keybind | `U` by default |
+| 💬 Command | `/offlineskins menu` |
 
 The keybind can be changed through Minecraft's **Controls** menu.
 
@@ -199,9 +217,9 @@ The local cache can contain textures using supported resolutions.
 OfflineSkins Reloaded includes **LSC-F — Legacy Skin and Cape Filter**.
 
 | Legacy format | Modern format |
-| ------------- | ------------- |
-| `64x32` skin  | `64x64` skin  |
-| `22x17` cape  | `64x32` cape  |
+| --- | --- |
+| `64x32` skin | `64x64` skin |
+| `22x17` cape | `64x32` cape |
 
 The textures are remapped without quality loss.
 
@@ -212,6 +230,34 @@ The textures are remapped without quality loss.
 OfflineSkins Reloaded supports custom external skin and cape providers.
 
 Custom servers can be configured directly from the YACL configuration menu, including provider-specific HD texture permissions and server settings.
+
+---
+
+# LAN SHARE SYSTEM
+
+OfflineSkins Reloaded introduces a system for sharing cached player skins and capes between players.
+
+The Share System allows compatible clients to synchronize their cached textures in LAN worlds without requiring external skin providers.
+
+### Requirements
+
+* All participating players must have OfflineSkins Reloaded installed.
+* The host must also have the mod installed.
+* The world must support LAN multiplayer.
+
+### Share Cached
+
+The **Share Cached** setting controls whether your cached skins and capes are shared with other players.
+
+Only textures already available in the local cache are shared.
+
+### Lightweight Server Architecture
+
+The server acts as a lightweight network relay between clients.
+
+Texture data is transferred between players without maintaining a permanent server-side texture cache.
+
+Players joining an existing session can also receive previously shared skins and capes.
 
 ---
 
@@ -295,25 +341,25 @@ OfflineSkins Reloaded includes an integrated FAQ menu covering common questions 
 
 Localization files cover the configuration menu and its available options.
 
-|     | Language |
-| --- | -------- |
-| 🌍  | **English** |
-| 🌍  | **Russian** |
-| 🌍  | **Spanish** |
-| 🌍  | **German** |
-| 🌍  | **French** |
-| 🌍  | **Italian** |
-| 🌍  | **Japanese** |
-| 🌍  | **Korean** |
-| 🌍  | **Polish** |
-| 🌍  | **Portuguese (Brazil)** |
-| 🌍  | **Simplified Chinese** |
-| 🌍  | **Ukrainian** |
-| 🌍  | **Azerbaijani** |
-| 🌍  | **Turkish** |
-| 🌍  | **Czech** |
-| 🌍  | **Dutch** |
-| 🌍  | **Swedish** |
+| | Language |
+| --- | --- |
+| 🌍 | **English** |
+| 🌍 | **Russian** |
+| 🌍 | **Spanish** |
+| 🌍 | **German** |
+| 🌍 | **French** |
+| 🌍 | **Italian** |
+| 🌍 | **Japanese** |
+| 🌍 | **Korean** |
+| 🌍 | **Polish** |
+| 🌍 | **Portuguese (Brazil)** |
+| 🌍 | **Simplified Chinese** |
+| 🌍 | **Ukrainian** |
+| 🌍 | **Azerbaijani** |
+| 🌍 | **Turkish** |
+| 🌍 | **Czech** |
+| 🌍 | **Dutch** |
+| 🌍 | **Swedish** |
 
 <sub>⚠️ The translations are not 100% correct.</sub>
 
@@ -353,7 +399,7 @@ https://github.com/VoreZ78/OfflineSkins-Reloaded
 
 <div align="center">
 
-### OfflineSkins Reloaded 1.2.0
+### OfflineSkins Reloaded 1.3.0
 
 **Offline textures. Better caching. Better networking. Better life**
 

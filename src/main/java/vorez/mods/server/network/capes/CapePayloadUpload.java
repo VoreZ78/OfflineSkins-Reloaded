@@ -1,0 +1,23 @@
+package vorez.mods.server.network.capes;
+
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+
+public record CapePayloadUpload(byte[] data) implements CustomPacketPayload {
+    public static final Type<CapePayloadUpload> TYPE =
+            new Type<>(Identifier.fromNamespaceAndPath("offlineskins-reloaded", "cape_upload"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, CapePayloadUpload> CODEC =
+            StreamCodec.composite(
+                    ByteBufCodecs.BYTE_ARRAY,
+                    CapePayloadUpload::data,
+                    CapePayloadUpload::new
+            );
+    @Override
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
+}
