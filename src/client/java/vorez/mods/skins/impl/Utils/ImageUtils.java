@@ -13,7 +13,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class ImageUtils {
-
     private static final Logger LOG = LogUtils.getLogger();
 
     public static String judgeSkinType(byte[] data) {
@@ -74,8 +73,7 @@ public class ImageUtils {
 
                     setAreaOpaque(output, 0, 0, 32 * r, 16 * r);
 
-                    if (f)
-                        setAreaTransparent(output, 32 * r, 0, 64 * r, 32 * r);
+                    if (f) setAreaTransparent(output, 32 * r, 0, 64 * r, 32 * r);
 
                     setAreaOpaque(output, 0, 16 * r, 64 * r, 32 * r);
                     setAreaOpaque(output, 16 * r, 48 * r, 48 * r, 64 * r);
@@ -106,30 +104,14 @@ public class ImageUtils {
                 if (width >= 22 && width % 22 == 0 && height % 17 == 0) {
                     int scale = width / 22;
                     if (height / 17 == scale && (scale & (scale - 1)) == 0) {
-
                         int targetWidth = 64 * scale;
                         int targetHeight = 32 * scale;
 
-                        try (NativeImage output = new NativeImage(
-                                targetWidth,
-                                targetHeight,
-                                true
-                        )) {
-                            output.fillRect(
-                                    0,
-                                    0,
-                                    targetWidth,
-                                    targetHeight,
-                                    0
-                            );
-
+                        try (NativeImage output = new NativeImage(targetWidth, targetHeight, true)) {
+                            output.fillRect(0, 0, targetWidth, targetHeight, 0);
                             for (int x = 0; x < width; x++)
                                 for (int y = 0; y < height; y++)
-                                    output.setPixel(
-                                            x,
-                                            y,
-                                            input.getPixel(x, y)
-                                    );
+                                    output.setPixel(x, y, input.getPixel(x, y));
 
                             return imageToBuffer(output);
                         }

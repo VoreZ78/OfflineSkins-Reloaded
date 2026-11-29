@@ -20,6 +20,7 @@ public class SkinBundle implements ISkin {
 
     protected final AtomicReference<Collection<ISkin>> ref = new AtomicReference<>(Collections.emptyList());
     protected final AtomicReference<Collection<ISkin>> unofficialRef = new AtomicReference<>(Collections.emptyList());
+    protected final AtomicReference<Collection<ISkin>> cachedRef = new AtomicReference<>(Collections.emptyList());
     protected final Collection<Consumer<ISkin>> listeners = new CopyOnWriteArrayList<>();
     protected final Collection<Function<ByteBuffer, ByteBuffer>> filters = new CopyOnWriteArrayList<>();
 
@@ -35,15 +36,11 @@ public class SkinBundle implements ISkin {
             return Optional.empty();
         return skins.stream().filter(ISkin::isDataReady).findFirst();
     }
-    public void clearFirst() {
-        Collection<ISkin> skins = ref.get();
-
-        if (skins.isEmpty()) {
-            return;
-        }
-
-        ISkin first = skins.iterator().next();
-        first.onRemoval();
+    protected Optional<ISkin> findCached() {
+        Collection<ISkin> skins;
+        if ((skins = cachedRef.get()).isEmpty())
+            return Optional.empty();
+        return skins.stream().filter(ISkin::isDataReady).findFirst();
     }
 
     @Override
@@ -65,10 +62,15 @@ public class SkinBundle implements ISkin {
     public void onRemoval() {
         set(Collections.emptyList());
         unofficialRef.set(Collections.emptyList());
+        cachedRef.set(Collections.emptyList());
     }
 
     public ISkin getUnofficialSkin() {
         return findUnofficial().orElse(SkinProviderAPI.DUMMY);
+    }
+
+    public ISkin getCachedSkin() {
+        return findCached().orElse(SkinProviderAPI.DUMMY);
     }
 
     public SkinBundle set(Collection<ISkin> c) {
@@ -91,6 +93,12 @@ public class SkinBundle implements ISkin {
         return this;
     }
 
+    public SkinBundle setCached(Collection<ISkin> c) {
+        Objects.requireNonNull(c);
+        cachedRef.set(c);
+        return this;
+    }
+
     @Override
     public boolean setRemovalListener(Consumer<ISkin> listener) {
         if (listener == null || listeners.contains(listener))
@@ -102,6 +110,11 @@ public class SkinBundle implements ISkin {
             return true;
         }
         return false;
+    }
+
+    @Override
+    public void onMojangUUIDResolved() {
+        ref.get().forEach(ISkin::onMojangUUIDResolved);
     }
 
     @Override

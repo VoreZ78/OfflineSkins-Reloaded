@@ -68,7 +68,7 @@ public class  KeyBindsAndCommands {
                                                             "text.offlineskins-reloaded.version_text"
                                                     ).withStyle(ChatFormatting.GRAY))
                                                     .append(Component.literal(version)
-                                                            .withStyle(ChatFormatting.GREEN));
+                                                            .withStyle(ChatFormatting.GOLD));
 
                                             client.player.sendOverlayMessage(message);
                                         }
@@ -85,18 +85,12 @@ public class  KeyBindsAndCommands {
 
             while (OPEN_CONFIG.consumeClick()) {
                 Screen current = client.gui.screen();
-
-                client.gui.setScreen(
-                        YaclSettings.createConfigScreen(current)
-                );
+                client.gui.setScreen(YaclSettings.createConfigScreen(current));
             }
 
             if (openConfigNextTick) {
                 openConfigNextTick = false;
-
-                client.gui.setScreen(
-                        YaclSettings.createConfigScreen(null)
-                );
+                client.gui.setScreen(YaclSettings.createConfigScreen(null));
             }
         }
     }

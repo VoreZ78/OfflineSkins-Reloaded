@@ -30,6 +30,9 @@
     "client": [
       "vorez.mods.skins.init.fabric.FabricOfflineSkinsReloaded"
     ],
+    "main": [
+      "vorez.mods.server.init.fabric.ServerOfflineSkinsReloaded"
+    ],
     "modmenu": [
       "vorez.mods.skins.impl.modMenuIntegration.ModMenuSettings"
     ]
@@ -46,6 +49,6 @@
   },
   "recommends": {
     "modmenu": ">=20.0.3",
-    "yet_another_config_lib_v3": ">=3.9.6+26.2-fabric"
+    "yet_another_config_lib_v3": ">=3.9.7+26.2-fabric"
   }
 }
