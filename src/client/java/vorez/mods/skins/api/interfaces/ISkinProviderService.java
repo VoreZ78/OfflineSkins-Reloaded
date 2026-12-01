@@ -10,7 +10,7 @@ public interface ISkinProviderService extends ISkinProvider {
     /**
      * Registers a skin provider.
      *
-     * @param provider the provider to registerButton
+     * @param provider the provider to register
      * @return true if the provider was successfully registered
      */
     boolean registerProvider(ISkinProvider provider);
