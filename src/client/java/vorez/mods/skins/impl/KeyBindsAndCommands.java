@@ -80,18 +80,12 @@ public class  KeyBindsAndCommands {
 
             while (OPEN_CONFIG.consumeClick()) {
                 Screen current = client.screen;
-
-                client.setScreen(
-                        YaclSettings.createConfigScreen(current)
-                );
+                client.setScreen(YaclSettings.createConfigScreen(current));
             }
 
             if (openConfigNextTick) {
                 openConfigNextTick = false;
-
-                client.setScreen(
-                        YaclSettings.createConfigScreen(null)
-                );
+                client.setScreen(YaclSettings.createConfigScreen(null));
             }
         }
     }

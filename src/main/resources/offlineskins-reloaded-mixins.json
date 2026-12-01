@@ -6,9 +6,7 @@
     "PlayerListEntryMixin",
     "SkullBlockRendererMixin",
     "SkullBlockItemRendererMixin",
-    "PlayerListHudMixin",
-    "TitleScreenMixin",
-    "PauseScreenMixin"
+    "PlayerListHudMixin"
   ],
   "injectors": {
     "defaultRequire": 1

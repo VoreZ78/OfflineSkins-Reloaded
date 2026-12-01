@@ -151,5 +151,6 @@
   "offlineskins-reloaded.YACL.refresh.screen.Group": "Update menu",
   "offlineskins-reloaded.YACL.refresh.screen": "Update configuration menu",
   "offlineskins-reloaded.YACL.refresh.screen.d": "Updates the configuration menu so that cached skins or capes appear in the list for selection",
-  "offlineskins-reloaded.YACL.refresh.screen.t": "Update"
+  "offlineskins-reloaded.YACL.refresh.screen.t": "Update",
+  "offlineskins-reloaded.narrator.for.config.button": "Open OfflineSkins Reloaded menu"
 }
