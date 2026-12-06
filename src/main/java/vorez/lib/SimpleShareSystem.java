@@ -113,8 +113,36 @@ public class SimpleShareSystem {
         return false;
     }
 
+    public enum ServerType {
+        UNKNOWN,
+        DEDICATED,
+        LAN
+    }
+
+    public static ServerType judgeServerType(MinecraftServer server) {
+        if (server == null)
+            return ServerType.UNKNOWN;
+
+        if (server.isDedicatedServer())
+            return ServerType.DEDICATED;
+
+        if (server.isSingleplayer())
+            return ServerType.LAN;
+
+        return ServerType.UNKNOWN;
+    }
+
+    public static String inputLog(MinecraftServer server, String srvStatus, String levelName) {
+        String type = switch (judgeServerType(server)) {
+            case DEDICATED -> "Dedicated server";
+            case LAN -> "Integrated server";
+            case UNKNOWN -> "Unknown server";
+        };
+        return "[OfflineSkins Reloaded Share System] " + srvStatus + " on " + type + " [" + levelName + "]";
+    }
+
     public static boolean shouldShareToPlayers(MinecraftServer server) {
-        if (server == null || server.isDedicatedServer()) {
+        if (server == null) {
             return false;
         }
 

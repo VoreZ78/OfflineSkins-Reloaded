@@ -22,8 +22,8 @@ import vorez.mods.skins.impl.*;
 import vorez.mods.skins.impl.Utils.ImageUtils;
 import vorez.mods.skins.impl.Utils.SkinUtils;
 import vorez.mods.skins.providers.*;
-import vorez.mods.skins.providers.shareSystem.ClientCapeShare;
-import vorez.mods.skins.providers.shareSystem.ClientSkinShare;
+import vorez.mods.skins.share.ClientCapeShare;
+import vorez.mods.skins.share.ClientSkinShare;
 import vorez.network.SmartInternetCheck;
 
 import java.io.IOException;
