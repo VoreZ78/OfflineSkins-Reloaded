@@ -163,5 +163,6 @@
   "offlineskins-reloaded.YACL.refresh.screen.d": "캐시된 스킨이나 망토가 선택 목록에 표시되도록 구성 메뉴를 업데이트합니다",
   "offlineskins-reloaded.YACL.refresh.screen.t": "업데이트",
   "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded 메뉴 열기",
-  "nice.try": "좋은 시도예요. 먼저 서버에 접속하세요!"
+  "nice.try": "좋은 시도예요. 먼저 서버에 접속하세요!",
+  "nothing.to.share": "서버가 현재 공개되지 않아 싱글 플레이 모드로 유지되고 있습니다."
 }

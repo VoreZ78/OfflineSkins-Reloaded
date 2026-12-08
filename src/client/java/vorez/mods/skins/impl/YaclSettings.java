@@ -10,7 +10,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.player.Player;
 import org.slf4j.Logger;
 import vorez.mods.server.network.ShareSystemPingPayload;
@@ -25,6 +27,7 @@ import vorez.mods.skins.providers.ShareSkinProvider;
 import vorez.network.URLConnectionValidator;
 import vorez.network.URLStatus;
 import vorez.network.URLValidator;
+import vorez.lib.SimpleShareSystem;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -226,29 +229,31 @@ public final class YaclSettings {
                 .description(OptionDescription.of(Component.translatable("tooltip.check.shareSystem")))
                 .text(Component.translatable("button.check.shareSystem"))
                 .action((screen, option) -> {
+                    IntegratedServer server = Minecraft.getInstance().getSingleplayerServer();
                     boolean supported = client.getConnection() != null && ClientPlayNetworking.canSend(ShareSystemPingPayload.TYPE);
 
-                    if (client.player != null) {
-                        client.execute(() ->
-                                client.getToastManager().addToast(
-                                        SystemToast.multiline(
-                                                client,
-                                                SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
-                                                Component.translatable("notification.shareSystem.notification"),
-                                                Component.translatable(supported ? "notification.shareSystem.supported" : "notification.shareSystem.unsupported")
-                                        )
-                                ));
+                    SimpleShareSystem.ServerType serverType = SimpleShareSystem.judgeServerType(server);
+                    boolean isSingleplayerNotPublished = serverType == SimpleShareSystem.ServerType.SINGLEPLAYER;
+
+                    String translationKey;
+                    if (client.player == null) {
+                        translationKey = "nice.try";
+                    } else if (isSingleplayerNotPublished) {
+                        translationKey = "nothing.to.share";
                     } else {
-                        client.execute(() ->
-                                client.getToastManager().addToast(
-                                        SystemToast.multiline(
-                                                client,
-                                                SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
-                                                Component.translatable("notification.shareSystem.notification"),
-                                                Component.translatable("nice.try")
-                                        )
-                                ));
+                        translationKey = supported ? "notification.shareSystem.supported" : "notification.shareSystem.unsupported";
                     }
+
+                    client.execute(() ->
+                            client.getToastManager().addToast(
+                                    SystemToast.multiline(
+                                            client,
+                                            SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
+                                            Component.translatable("notification.shareSystem.notification"),
+                                            Component.translatable(translationKey)
+                                    )
+                            )
+                    );
                 })
                 .build();
 

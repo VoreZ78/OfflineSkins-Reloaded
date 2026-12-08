@@ -163,5 +163,6 @@
   "offlineskins-reloaded.YACL.refresh.screen.d": "Обновляет меню конфигурации, чтобы закэшированные скины или плащи появились в списке для выбора",
   "offlineskins-reloaded.YACL.refresh.screen.t": "Обновить",
   "offlineskins-reloaded.narrator.for.config.button": "Открыть меню OfflineSkins Reloaded",
-  "nice.try": "Хорошая попытка. Сначала зайдите на сервер!"
+  "nice.try": "Хорошая попытка. Сначала зайдите на сервер!",
+  "nothing.to.share": "Сервер в данный момент не открыт и остаётся в одиночном режиме."
 }

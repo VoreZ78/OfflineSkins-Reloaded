@@ -163,5 +163,6 @@
   "offlineskins-reloaded.YACL.refresh.screen.d": "Uppdaterar konfigurationsmenyn så att cachade skins eller mantlar visas i listan för val",
   "offlineskins-reloaded.YACL.refresh.screen.t": "Uppdatera",
   "offlineskins-reloaded.narrator.for.config.button": "Öppna OfflineSkins Reloaded-menyn",
-  "nice.try": "Bra försök. Anslut till en server först!"
+  "nice.try": "Bra försök. Anslut till en server först!",
+  "nothing.to.share": "Servern är för närvarande inte öppen och förblir i enspelarläge."
 }

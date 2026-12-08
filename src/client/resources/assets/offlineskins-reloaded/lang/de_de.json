@@ -163,5 +163,6 @@
   "offlineskins-reloaded.YACL.refresh.screen.d": "Aktualisiert das Konfigurationsmenü, damit zwischengespeicherte Skins oder Umhänge zur Auswahl in der Liste erscheinen",
   "offlineskins-reloaded.YACL.refresh.screen.t": "Aktualisieren",
   "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded-Menü öffnen",
-  "nice.try": "Netter Versuch. Tritt zuerst einem Server bei!"
+  "nice.try": "Netter Versuch. Tritt zuerst einem Server bei!",
+  "nothing.to.share": "Der Server ist derzeit nicht freigegeben und bleibt im Einzelspielermodus."
 }

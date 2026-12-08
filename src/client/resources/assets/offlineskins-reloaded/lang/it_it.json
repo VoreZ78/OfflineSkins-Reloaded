@@ -163,5 +163,6 @@
   "offlineskins-reloaded.YACL.refresh.screen.d": "Aggiorna il menu di configurazione in modo che le skin o i mantelli memorizzati nella cache compaiano nell'elenco per la selezione",
   "offlineskins-reloaded.YACL.refresh.screen.t": "Aggiorna",
   "offlineskins-reloaded.narrator.for.config.button": "Apri il menu di OfflineSkins Reloaded",
-  "nice.try": "Bel tentativo. Entra prima in un server!"
+  "nice.try": "Bel tentativo. Entra prima in un server!",
+  "nothing.to.share": "Il server al momento non è pubblicato e rimane in modalità giocatore singolo."
 }

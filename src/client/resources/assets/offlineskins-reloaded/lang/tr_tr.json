@@ -163,5 +163,6 @@
   "offlineskins-reloaded.YACL.refresh.screen.d": "Önbelleğe alınmış skin veya pelerinlerin seçim listesinde görünmesi için yapılandırma menüsünü günceller",
   "offlineskins-reloaded.YACL.refresh.screen.t": "Güncelle",
   "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded menüsünü aç",
-  "nice.try": "İyi deneme. Önce bir sunucuya katıl!"
+  "nice.try": "İyi deneme. Önce bir sunucuya katıl!",
+  "nothing.to.share": "Sunucu şu anda paylaşıma açılmadı ve tek oyunculu modda kalıyor."
 }

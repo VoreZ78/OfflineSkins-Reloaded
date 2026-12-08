@@ -163,5 +163,6 @@
   "offlineskins-reloaded.YACL.refresh.screen.d": "Aktualizuje menu konfiguracji, aby zapisane w pamięci podręcznej skiny lub peleryny pojawiły się na liście do wyboru",
   "offlineskins-reloaded.YACL.refresh.screen.t": "Aktualizuj",
   "offlineskins-reloaded.narrator.for.config.button": "Otwórz menu OfflineSkins Reloaded",
-  "nice.try": "Niezła próba. Najpierw dołącz do serwera!"
+  "nice.try": "Niezła próba. Najpierw dołącz do serwera!",
+  "nothing.to.share": "Serwer nie został obecnie udostępniony i pozostaje w trybie dla jednego gracza."
 }

@@ -163,5 +163,6 @@
   "offlineskins-reloaded.YACL.refresh.screen.d": "Keşlənmiş skin və ya pelerinlərin seçim üçün siyahıda görünməsi üçün konfiqurasiya menyusunu yeniləyir",
   "offlineskins-reloaded.YACL.refresh.screen.t": "Yenilə",
   "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded menyusunu aç",
-  "nice.try": "Yaxşı cəhd. Əvvəlcə serverə qoşul!"
+  "nice.try": "Yaxşı cəhd. Əvvəlcə serverə qoşul!",
+  "nothing.to.share": "Server hazırda yayımlanmayıb və tək oyunçu rejimində qalır."
 }

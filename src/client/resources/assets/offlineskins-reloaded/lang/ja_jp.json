@@ -163,5 +163,6 @@
   "offlineskins-reloaded.YACL.refresh.screen.d": "キャッシュされたスキンやケープを選択できるよう、設定メニューを更新して一覧に表示します",
   "offlineskins-reloaded.YACL.refresh.screen.t": "更新",
   "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded メニューを開く",
-  "nice.try": "いい試みです。まずサーバーに参加してください！"
+  "nice.try": "いい試みです。まずサーバーに参加してください！",
+  "nothing.to.share": "サーバーは現在公開されておらず、シングルプレイモードのままです。"
 }

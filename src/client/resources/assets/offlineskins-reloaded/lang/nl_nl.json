@@ -163,5 +163,6 @@
   "offlineskins-reloaded.YACL.refresh.screen.d": "Werkt het configuratiemenu bij zodat gecachte skins of capes in de lijst verschijnen om te selecteren",
   "offlineskins-reloaded.YACL.refresh.screen.t": "Bijwerken",
   "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded-menu openen",
-  "nice.try": "Leuke poging. Ga eerst naar een server!"
+  "nice.try": "Leuke poging. Ga eerst naar een server!",
+  "nothing.to.share": "De server is momenteel niet opengesteld en blijft in de singleplayermodus."
 }

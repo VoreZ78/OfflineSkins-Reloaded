@@ -163,5 +163,6 @@
   "offlineskins-reloaded.YACL.refresh.screen.d": "更新配置菜单，使缓存的皮肤或披风出现在列表中供选择",
   "offlineskins-reloaded.YACL.refresh.screen.t": "更新",
   "offlineskins-reloaded.narrator.for.config.button": "打开 OfflineSkins Reloaded 菜单",
-  "nice.try": "不错的尝试。请先加入一个服务器！"
+  "nice.try": "不错的尝试。请先加入一个服务器！",
+  "nothing.to.share": "服务器目前尚未开放，仍处于单人游戏模式。"
 }

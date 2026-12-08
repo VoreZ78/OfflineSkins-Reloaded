@@ -163,5 +163,6 @@
   "offlineskins-reloaded.YACL.refresh.screen.d": "Met à jour le menu de configuration afin que les skins ou capes mises en cache apparaissent dans la liste pour être sélectionnées",
   "offlineskins-reloaded.YACL.refresh.screen.t": "Mettre à jour",
   "offlineskins-reloaded.narrator.for.config.button": "Ouvrir le menu OfflineSkins Reloaded",
-  "nice.try": "Bien essayé. Rejoins d’abord un serveur !"
+  "nice.try": "Bien essayé. Rejoins d’abord un serveur !",
+  "nothing.to.share": "Le serveur n’est actuellement pas ouvert et reste en mode solo."
 }

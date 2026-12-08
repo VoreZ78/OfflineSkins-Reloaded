@@ -1,6 +1,7 @@
 package vorez.lib;
 
 import net.minecraft.server.MinecraftServer;
+import vorez.mods.server.api.Server;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -116,7 +117,8 @@ public class SimpleShareSystem {
     public enum ServerType {
         UNKNOWN,
         DEDICATED,
-        LAN
+        LAN,
+        SINGLEPLAYER
     }
 
     public static ServerType judgeServerType(MinecraftServer server) {
@@ -126,18 +128,27 @@ public class SimpleShareSystem {
         if (server.isDedicatedServer())
             return ServerType.DEDICATED;
 
-        if (server.isSingleplayer())
+        if (server.isSingleplayer() && !server.isPublished()) {
+            return ServerType.SINGLEPLAYER;
+        } else if (server.isSingleplayer() && server.isPublished()) {
             return ServerType.LAN;
+        }
 
         return ServerType.UNKNOWN;
     }
 
     public static String inputLog(MinecraftServer server, String srvStatus, String levelName) {
-        String type = switch (judgeServerType(server)) {
+        ServerType serverType = judgeServerType(server);
+        if (serverType == ServerType.SINGLEPLAYER)
+            return null;
+
+        String type = switch (serverType) {
             case DEDICATED -> "Dedicated server";
             case LAN -> "Integrated server";
+            case SINGLEPLAYER -> "I am not going to be logged 😭";
             case UNKNOWN -> "Unknown server";
         };
+
         return "[OfflineSkins Reloaded Share System] " + srvStatus + " on " + type + " [" + levelName + "]";
     }
 

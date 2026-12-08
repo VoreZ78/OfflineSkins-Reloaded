@@ -163,5 +163,6 @@
   "offlineskins-reloaded.YACL.refresh.screen.d": "Оновлює меню конфігурації, щоб кешовані скіни або плащі з’явилися у списку для вибору",
   "offlineskins-reloaded.YACL.refresh.screen.t": "Оновити",
   "offlineskins-reloaded.narrator.for.config.button": "Відкрити меню OfflineSkins Reloaded",
-  "nice.try": "Гарна спроба. Спочатку приєднайтеся до сервера!"
+  "nice.try": "Гарна спроба. Спочатку приєднайтеся до сервера!",
+  "nothing.to.share": "Сервер наразі не відкрито, тому він залишається в режимі одиночної гри."
 }

@@ -163,5 +163,6 @@
   "offlineskins-reloaded.YACL.refresh.screen.d": "Updates the configuration menu so that cached skins or capes appear in the list for selection",
   "offlineskins-reloaded.YACL.refresh.screen.t": "Update",
   "offlineskins-reloaded.narrator.for.config.button": "Open OfflineSkins Reloaded menu",
-  "nice.try": "Nice try. Join a server first!"
+  "nice.try": "Nice try. Join a server first!",
+  "nothing.to.share": "The server is currently not published and remains in singleplayer mode"
 }

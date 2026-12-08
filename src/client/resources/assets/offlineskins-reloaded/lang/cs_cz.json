@@ -163,5 +163,6 @@
   "offlineskins-reloaded.YACL.refresh.screen.d": "Aktualizuje nabídku konfigurace, aby se kešované skiny nebo pláště zobrazily v seznamu pro výběr",
   "offlineskins-reloaded.YACL.refresh.screen.t": "Aktualizovat",
   "offlineskins-reloaded.narrator.for.config.button": "Otevřít nabídku OfflineSkins Reloaded",
-  "nice.try": "Hezký pokus. Nejprve se připoj k serveru!"
+  "nice.try": "Hezký pokus. Nejprve se připoj k serveru!",
+  "nothing.to.share": "Server momentálně není zpřístupněn a zůstává v režimu pro jednoho hráče."
 }
