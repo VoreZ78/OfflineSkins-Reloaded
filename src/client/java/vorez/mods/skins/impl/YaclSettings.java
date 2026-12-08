@@ -12,9 +12,9 @@ import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.player.Player;
 import org.slf4j.Logger;
+import vorez.lib.SimpleShareSystem;
 import vorez.mods.server.network.ShareSystemPingPayload;
 import vorez.mods.skins.api.SkinProviderAPI;
 import vorez.mods.skins.impl.CustomServersList.CustomServersList;
@@ -27,7 +27,6 @@ import vorez.mods.skins.providers.ShareSkinProvider;
 import vorez.network.URLConnectionValidator;
 import vorez.network.URLStatus;
 import vorez.network.URLValidator;
-import vorez.lib.SimpleShareSystem;
 
 import java.io.IOException;
 import java.nio.file.Files;

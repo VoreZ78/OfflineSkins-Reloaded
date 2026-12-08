@@ -1,7 +1,6 @@
 package vorez.lib;
 
 import net.minecraft.server.MinecraftServer;
-import vorez.mods.server.api.Server;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;

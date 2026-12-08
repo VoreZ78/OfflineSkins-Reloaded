@@ -16,7 +16,7 @@ public class Server {
     private static volatile boolean canLog = false;
     private static final Logger LOG = LogUtils.getLogger();
 
-    public static void registerServer() {
+    public static void registerModLogs() {
 
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             currentServer = server;

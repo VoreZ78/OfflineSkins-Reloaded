@@ -12,9 +12,12 @@ public class ServerOfflineSkinsReloaded implements ModInitializer {
     public void onInitialize() {
         ShareNetwork.registerSkinsPayloads();
         ShareNetwork.registerCapesPayloads();
+
         ServerSkinShare.registerSkin();
         ServerCapeShare.registerCape();
-        Server.registerServer();
+
+        Server.registerModLogs();
+
         ShareNetwork.pingShareSystem();
     }
 }
