@@ -1,10 +1,19 @@
 {
+  "modmenu.nameTranslation.offlineskins-reloaded": "OfflineSkins Reloaded",
+  "modmenu.summaryTranslation.offlineskins-reloaded": "Кешує скіни та плащі гравців для офлайн-використання.",
+  "modmenu.descriptionTranslation.offlineskins-reloaded": "OfflineSkins Reloaded для Fabric. Кешує скіни та плащі гравців для офлайн-використання.\nЗі зручним меню!",
   "menu.offlineskins-reloaded.network": "Мережа OfflineSkins Reloaded",
   "category.offlineskins-reloaded.general": "Загальні",
   "options.DisablePlayerHeads": "Вимкнути голови гравців",
   "tooltip.DisablePlayerHeads": "Приховує голови гравців у списку гравців.",
   "options.shareCached": "Ділитися кешованими зображеннями",
   "tooltip.shareCached": "Ділиться вашими кешованими скінами та плащами з іншими гравцями, у яких також установлено мод OfflineSkins Reloaded.\n\nПримітка:\n\nНаразі це працює лише у світах LAN, де хост також має встановлений мод (це необхідно для системи обміну).",
+  "options.check.shareSystem": "Перевірити підтримку системи обміну",
+  "tooltip.check.shareSystem": "Перевіряє, чи підтримує сервер систему обміну",
+  "button.check.shareSystem": "Перевірити",
+  "notification.shareSystem.supported": "Цей сервер підтримує систему обміну.",
+  "notification.shareSystem.unsupported": "Цей сервер не підтримує систему обміну.",
+  "notification.shareSystem.notification": "Система обміну",
   "options.use.cachedSkin.players": "Використовувати кешовані скіни",
   "tooltip.use.cachedSkin.players": "Використовувати скіни з cachedImages",
   "options.use.cachedCape.players": "Використовувати кешовані плащі",
@@ -15,6 +24,7 @@
   "tooltip.use.directMojangTextureLookup": "Може допомогти, якщо скіни та плащі Mojang не завантажуються, наприклад, під час використання Ely.by або інших сторонніх служб автентифікації, налаштованих у вашому лаунчері. \n\nЦей параметр обходить службу сесій вашого лаунчера та підключається безпосередньо до Mojang.\n\nНе рекомендується використовувати, якщо все працює належним чином.",
   "options.Crafatar": "Використовувати Crafatar",
   "tooltip.use.Crafatar": "Використовується, коли сервери Mojang не відповідають і не надають скіни або плащі.",
+  "category.offlineskins-reloaded.shareSystem": "Система обміну",
   "options.CustomServer": "Власний сервер",
   "options.use.CustomServer": "Використовувати власний сервер",
   "tooltip.use.CustomServer": "Вмикає користувацький сервер для скінів і плащів.\n\nНаведені нижче URL застосовуються як до скінів, так і до плащів.",
@@ -151,5 +161,8 @@
   "offlineskins-reloaded.YACL.refresh.screen.Group": "Оновити меню",
   "offlineskins-reloaded.YACL.refresh.screen": "Оновити меню конфігурації",
   "offlineskins-reloaded.YACL.refresh.screen.d": "Оновлює меню конфігурації, щоб кешовані скіни або плащі з’явилися у списку для вибору",
-  "offlineskins-reloaded.YACL.refresh.screen.t": "Оновити"
+  "offlineskins-reloaded.YACL.refresh.screen.t": "Оновити",
+  "offlineskins-reloaded.narrator.for.config.button": "Відкрити меню OfflineSkins Reloaded",
+  "nice.try": "Гарна спроба. Спочатку приєднайтеся до сервера!",
+  "nothing.to.share": "Сервер наразі не відкрито, тому він залишається в режимі одиночної гри."
 }

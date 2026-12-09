@@ -1,10 +1,19 @@
 {
+  "modmenu.nameTranslation.offlineskins-reloaded": "OfflineSkins Reloaded",
+  "modmenu.summaryTranslation.offlineskins-reloaded": "Oyunçu skinlərini və pelerinlərini oflayn istifadə üçün keşləyir.",
+  "modmenu.descriptionTranslation.offlineskins-reloaded": "OfflineSkins Reloaded Fabric üçün. Oyunçuların skinlərini və pelerinlərini oflayn istifadə üçün keşləyir.\nİstifadəçi üçün rahat menyu ilə!",
   "menu.offlineskins-reloaded.network": "OfflineSkins Reloaded şəbəkəsi",
   "category.offlineskins-reloaded.general": "Ümumi",
   "options.DisablePlayerHeads": "Oyunçu başlarını söndür",
   "tooltip.DisablePlayerHeads": "Oyunçu siyahısında oyunçu başlarını gizlədir.",
   "options.shareCached": "Keşlənmiş şəkilləri paylaş",
   "tooltip.shareCached": "Keşlənmiş skin və pelerinlərinizi OfflineSkins Reloaded modunu da quraşdırmış digər oyunçularla paylaşır.\n\nQeyd:\n\nBu funksiya hazırda yalnız ev sahibində də modun quraşdırıldığı LAN dünyalarında işləyir (Paylaşım Sistemi üçün bu tələb olunur).",
+  "options.check.shareSystem": "Paylaşım Sistemi dəstəyini yoxla",
+  "tooltip.check.shareSystem": "Serverin Paylaşım Sistemini dəstəkləyib-dəstəkləmədiyini yoxlayır",
+  "button.check.shareSystem": "Yoxla",
+  "notification.shareSystem.supported": "Bu server Paylaşım Sistemini dəstəkləyir.",
+  "notification.shareSystem.unsupported": "Bu server Paylaşım Sistemini dəstəkləmir.",
+  "notification.shareSystem.notification": "Paylaşım Sistemi",
   "options.use.cachedSkin.players": "Keşlənmiş skinlərdən istifadə et",
   "tooltip.use.cachedSkin.players": "cachedImages qovluğundakı skinlərdən istifadə edir",
   "options.use.cachedCape.players": "Keşlənmiş cape-lərdən istifadə et",
@@ -15,6 +24,7 @@
   "tooltip.use.directMojangTextureLookup": "Mojang skinləri və pelerinləri yüklənmədikdə kömək edə bilər. Məsələn, başlatma proqramınızda konfiqurasiya edilmiş Ely.by və ya digər üçüncü tərəf autentifikasiya xidmətlərindən istifadə edərkən. \n\nBu seçim başlatma proqramınızın Sessiya Xidmətindən yan keçir və birbaşa Mojang-a qoşulur.\n\nHər şey qaydasındadırsa, istifadə etmək tövsiyə edilmir.",
   "options.Crafatar": "Crafatar istifadə et",
   "tooltip.use.Crafatar": "Mojang serverləri cavab vermədikdə və skin və ya plaş təqdim etmədikdə istifadə edin.",
+  "category.offlineskins-reloaded.shareSystem": "Paylaşım Sistemi",
   "options.CustomServer": "Fərdi server",
   "options.use.CustomServer": "Fərdi serverdən istifadə et",
   "tooltip.use.CustomServer": "Skinlər və pelerinlər üçün fərdi serveri aktiv edir.\n\nAşağıda sadalanan URL-lər həm skinlərə, həm də pelerinlərə tətbiq olunur.",
@@ -151,5 +161,8 @@
   "offlineskins-reloaded.YACL.refresh.screen.Group": "Menyunu yenilə",
   "offlineskins-reloaded.YACL.refresh.screen": "Konfiqurasiya menyusunu yenilə",
   "offlineskins-reloaded.YACL.refresh.screen.d": "Keşlənmiş skin və ya pelerinlərin seçim üçün siyahıda görünməsi üçün konfiqurasiya menyusunu yeniləyir",
-  "offlineskins-reloaded.YACL.refresh.screen.t": "Yenilə"
+  "offlineskins-reloaded.YACL.refresh.screen.t": "Yenilə",
+  "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded menyusunu aç",
+  "nice.try": "Yaxşı cəhd. Əvvəlcə serverə qoşul!",
+  "nothing.to.share": "Server hazırda yayımlanmayıb və tək oyunçu rejimində qalır."
 }

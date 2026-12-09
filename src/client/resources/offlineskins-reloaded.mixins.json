@@ -4,11 +4,9 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "PlayerListEntryMixin",
-    "SkullBlockRendererMixin",
-    "SkullBlockItemRendererMixin",
     "PlayerListHudMixin",
-    "TitleScreenMixin",
-    "PauseScreenMixin"
+    "SkullBlockItemRendererMixin",
+    "SkullBlockRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

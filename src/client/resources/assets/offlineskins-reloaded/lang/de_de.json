@@ -1,10 +1,19 @@
 {
+  "modmenu.nameTranslation.offlineskins-reloaded": "OfflineSkins Reloaded",
+  "modmenu.summaryTranslation.offlineskins-reloaded": "Speichert Spieler-Skins und -Umhänge für die Offline-Nutzung zwischen.",
+  "modmenu.descriptionTranslation.offlineskins-reloaded": "OfflineSkins Reloaded für Fabric. Speichert Spieler-Skins und -Umhänge für die Offline-Nutzung zwischen.\nMit einem benutzerfreundlichen Menü!",
   "menu.offlineskins-reloaded.network": "OfflineSkins Reloaded-Netzwerk",
   "category.offlineskins-reloaded.general": "Allgemein",
   "options.DisablePlayerHeads": "Spielerköpfe deaktivieren",
   "tooltip.DisablePlayerHeads": "Blendet Spielerköpfe in der Spielerliste aus.",
   "options.shareCached": "Zwischengespeicherte Bilder teilen",
   "tooltip.shareCached": "Teilt deine zwischengespeicherten Skins und Umhänge mit anderen Spielern, bei denen ebenfalls die Mod OfflineSkins Reloaded installiert ist.\n\nHinweis:\n\nDiese Funktion funktioniert derzeit nur in LAN-Welten, in denen auch der Host die Mod installiert hat (dies ist für das Freigabesystem erforderlich).",
+  "options.check.shareSystem": "Unterstützung des Freigabesystems prüfen",
+  "tooltip.check.shareSystem": "Prüft, ob der Server das Freigabesystem unterstützt",
+  "button.check.shareSystem": "Prüfen",
+  "notification.shareSystem.supported": "Das Freigabesystem wird von diesem Server unterstützt.",
+  "notification.shareSystem.unsupported": "Das Freigabesystem wird von diesem Server nicht unterstützt.",
+  "notification.shareSystem.notification": "Freigabesystem",
   "options.use.cachedSkin.players": "Gecachte Skins verwenden",
   "tooltip.use.cachedSkin.players": "Skins aus cachedImages verwenden",
   "options.use.cachedCape.players": "Gecachte Capes verwenden",
@@ -15,6 +24,7 @@
   "tooltip.use.directMojangTextureLookup": "Kann helfen, wenn Mojang-Skins und -Umhänge nicht geladen werden, zum Beispiel bei Verwendung von Ely.by oder anderen in deinem Launcher konfigurierten Authentifizierungsdiensten von Drittanbietern. \n\nDiese Option umgeht den Session Service deines Launchers und verbindet sich direkt mit Mojang.\n\nNicht empfohlen, wenn alles ordnungsgemäß funktioniert.",
   "options.Crafatar": "Crafatar verwenden",
   "tooltip.use.Crafatar": "Verwenden Sie dies, wenn die Mojang-Server nicht reagieren und keine Skins oder Capes bereitstellen.",
+  "category.offlineskins-reloaded.shareSystem": "Freigabesystem",
   "options.CustomServer": "Benutzerdefinierter Server",
   "options.use.CustomServer": "Benutzerdefinierten Server verwenden",
   "tooltip.use.CustomServer": "Aktiviert den benutzerdefinierten Server für Skins und Umhänge.\n\nDie unten aufgeführten URLs gelten sowohl für Skins als auch für Umhänge.",
@@ -151,5 +161,8 @@
   "offlineskins-reloaded.YACL.refresh.screen.Group": "Menü aktualisieren",
   "offlineskins-reloaded.YACL.refresh.screen": "Konfigurationsmenü aktualisieren",
   "offlineskins-reloaded.YACL.refresh.screen.d": "Aktualisiert das Konfigurationsmenü, damit zwischengespeicherte Skins oder Umhänge zur Auswahl in der Liste erscheinen",
-  "offlineskins-reloaded.YACL.refresh.screen.t": "Aktualisieren"
+  "offlineskins-reloaded.YACL.refresh.screen.t": "Aktualisieren",
+  "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded-Menü öffnen",
+  "nice.try": "Netter Versuch. Tritt zuerst einem Server bei!",
+  "nothing.to.share": "Der Server ist derzeit nicht freigegeben und bleibt im Einzelspielermodus."
 }
