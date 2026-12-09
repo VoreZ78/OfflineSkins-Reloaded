@@ -23,7 +23,7 @@
       "update_checker": true
     }
   },
-  "license": "MIT",
+  "license": "Custom MIT",
   "icon": "assets/offlineskins-reloaded/icon.png",
   "environment": "client",
   "entrypoints": {
@@ -38,7 +38,7 @@
     ]
   },
   "mixins": [
-    "offlineskins-reloaded-mixins.json"
+    "offlineskins-reloaded.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.19.3",

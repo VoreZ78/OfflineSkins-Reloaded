@@ -30,20 +30,20 @@ public abstract class SkullBlockRendererMixin {
             return original;
         }
 
-        ResourceLocation loc = FabricOfflineSkinsReloaded.getUnofficialLocationSkin(
-                resolvableProfile.partialProfile()
-        );
-
-        if (loc != null) {
-            return RenderType.entityTranslucent(loc);
-        }
-
         ResourceLocation sharedLoc = FabricOfflineSkinsReloaded.getSharedSkin(
                 resolvableProfile.partialProfile()
         );
 
         if (sharedLoc != null) {
             return RenderType.entityTranslucent(sharedLoc);
+        }
+
+        ResourceLocation loc = FabricOfflineSkinsReloaded.getUnofficialLocationSkin(
+                resolvableProfile.partialProfile()
+        );
+
+        if (loc != null) {
+            return RenderType.entityTranslucent(loc);
         }
 
         return original;
