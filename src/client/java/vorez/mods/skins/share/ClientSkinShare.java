@@ -1,4 +1,4 @@
-package vorez.mods.skins.providers.shareSystem;
+package vorez.mods.skins.share;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import vorez.lib.SimpleShareSystem;

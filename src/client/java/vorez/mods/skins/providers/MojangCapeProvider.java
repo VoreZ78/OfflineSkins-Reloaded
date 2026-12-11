@@ -1,7 +1,5 @@
 package vorez.mods.skins.providers;
 
-import com.mojang.authlib.minecraft.MinecraftProfileTexture;
-import com.mojang.authlib.minecraft.MinecraftProfileTextures;
 import vorez.lib.SharedPool;
 import vorez.mods.skins.api.interfaces.IPlayerProfile;
 import vorez.mods.skins.api.interfaces.ISkin;

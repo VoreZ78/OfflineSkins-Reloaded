@@ -1,10 +1,19 @@
 {
+  "modmenu.nameTranslation.offlineskins-reloaded": "OfflineSkins Reloaded",
+  "modmenu.summaryTranslation.offlineskins-reloaded": "Ukládá skiny a pláště hráčů pro offline použití.",
+  "modmenu.descriptionTranslation.offlineskins-reloaded": "OfflineSkins Reloaded pro Fabric. Ukládá skiny a pláště hráčů pro offline použití.\nS uživatelsky přívětivým menu!",
   "menu.offlineskins-reloaded.network": "Síť OfflineSkins Reloaded",
   "category.offlineskins-reloaded.general": "Obecné",
   "options.DisablePlayerHeads": "Vypnout hlavy hráčů",
   "tooltip.DisablePlayerHeads": "Skryje hlavy hráčů v seznamu hráčů.",
   "options.shareCached": "Sdílet obrázky z mezipaměti",
   "tooltip.shareCached": "Sdílí vaše skiny a pláště s ostatními hráči, kteří mají také nainstalovaný mod OfflineSkins Reloaded.\n\nPoznámka:\n\nTato funkce momentálně funguje pouze ve světech LAN, ve kterých má mod nainstalovaný také hostitel (to je vyžadováno pro systém sdílení).",
+  "options.check.shareSystem": "Ověřit podporu systému sdílení",
+  "tooltip.check.shareSystem": "Zjišťuje, zda server podporuje systém sdílení",
+  "button.check.shareSystem": "Ověřit",
+  "notification.shareSystem.supported": "Systém sdílení je na tomto serveru podporován.",
+  "notification.shareSystem.unsupported": "Systém sdílení není na tomto serveru podporován.",
+  "notification.shareSystem.notification": "Systém sdílení",
   "options.use.cachedSkin.players": "Používat skin z mezipaměti",
   "tooltip.use.cachedSkin.players": "Používat skiny ze složky cachedImages",
   "options.use.cachedCape.players": "Používat cape z mezipaměti",
@@ -15,6 +24,7 @@
   "tooltip.use.directMojangTextureLookup": "Může pomoci, pokud se nenačítají skiny a pláště Mojang, například při používání Ely.by nebo jiných ověřovacích služeb třetích stran nakonfigurovaných ve vašem launcheru. \n\nTato možnost obejde Session Service vašeho launcheru a připojí se přímo k Mojangu.\n\nPokud vše funguje správně, nedoporučuje se tuto možnost používat.",
   "options.Crafatar": "Používat Crafatar",
   "tooltip.use.Crafatar": "Použijte, když servery Mojang neodpovídají a neposkytují skiny ani pláště.",
+  "category.offlineskins-reloaded.shareSystem": "Systém sdílení",
   "options.CustomServer": "Vlastní server",
   "options.use.CustomServer": "Použít vlastní server",
   "tooltip.use.CustomServer": "Povolí vlastní server pro skiny a pláště.\n\nNíže uvedené adresy URL platí pro skiny i pláště.",
@@ -151,5 +161,8 @@
   "offlineskins-reloaded.YACL.refresh.screen.Group": "Aktualizovat nabídku",
   "offlineskins-reloaded.YACL.refresh.screen": "Aktualizovat nabídku konfigurace",
   "offlineskins-reloaded.YACL.refresh.screen.d": "Aktualizuje nabídku konfigurace, aby se kešované skiny nebo pláště zobrazily v seznamu pro výběr",
-  "offlineskins-reloaded.YACL.refresh.screen.t": "Aktualizovat"
+  "offlineskins-reloaded.YACL.refresh.screen.t": "Aktualizovat",
+  "offlineskins-reloaded.narrator.for.config.button": "Otevřít nabídku OfflineSkins Reloaded",
+  "nice.try": "Hezký pokus. Nejprve se připoj k serveru!",
+  "nothing.to.share": "Server momentálně není zpřístupněn a zůstává v režimu pro jednoho hráče."
 }

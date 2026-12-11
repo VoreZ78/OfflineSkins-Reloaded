@@ -84,3 +84,44 @@ publishing {
         // Publishing repositories go here.
     }
 }
+
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+tasks.register('serverJar', Jar) {
+    dependsOn classes
+    archiveBaseName.set("${project.archives_base_name}-server")
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    from(sourceSets.main.output) {
+        exclude 'fabric.mod.json'
+    }
+
+    doFirst {
+        def origJson = new File(sourceSets.main.output.resourcesDir, 'fabric.mod.json')
+        def data = new JsonSlurper().parse(origJson)
+        data.name = "${data.name} (Server)"
+        data.environment = 'server'
+        data.entrypoints.remove('client')
+        data.entrypoints.remove('modmenu')
+        data.remove('icon')
+        data.remove('recommends')
+        data.remove('custom')
+        data.remove('mixins')
+        data.depends?.remove('yet_another_config_lib_v3')
+
+        def tempDir = file("${buildDir}/tmp/serverModJson")
+        tempDir.mkdirs()
+        new File(tempDir, 'fabric.mod.json').text = JsonOutput.prettyPrint(JsonOutput.toJson(data))
+    }
+
+    from("${buildDir}/tmp/serverModJson") {
+        include 'fabric.mod.json'
+    }
+
+    from('LICENSE.txt') {
+        rename { "LICENSE_${project.archives_base_name}" }
+    }
+}
+
+build.dependsOn serverJar

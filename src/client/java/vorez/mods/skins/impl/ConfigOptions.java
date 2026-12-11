@@ -147,7 +147,7 @@ public class ConfigOptions {
             maxHDResolution = 128;
             any = true;
         }
-
+        
         return any;
     }
 
