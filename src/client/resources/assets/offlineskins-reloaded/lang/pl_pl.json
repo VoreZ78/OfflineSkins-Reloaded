@@ -1,10 +1,19 @@
 {
+  "modmenu.nameTranslation.offlineskins-reloaded": "OfflineSkins Reloaded",
+  "modmenu.summaryTranslation.offlineskins-reloaded": "Buforuje skiny i peleryny graczy do użycia offline.",
+  "modmenu.descriptionTranslation.offlineskins-reloaded": "OfflineSkins Reloaded dla Fabric. Buforuje skiny i peleryny graczy do użycia offline.\nZ przyjaznym dla użytkownika menu!",
   "menu.offlineskins-reloaded.network": "Sieć OfflineSkins Reloaded",
   "category.offlineskins-reloaded.general": "Ogólne",
   "options.DisablePlayerHeads": "Wyłącz głowy graczy",
   "tooltip.DisablePlayerHeads": "Ukrywa głowy graczy na liście graczy.",
   "options.shareCached": "Udostępniaj obrazy z pamięci podręcznej",
   "tooltip.shareCached": "Udostępnia twoje skiny i peleryny zapisane w pamięci podręcznej innym graczom, którzy również mają zainstalowany mod OfflineSkins Reloaded.\n\nUwaga:\n\nObecnie działa to tylko w światach LAN, w których host również ma zainstalowany mod (jest to wymagane przez system udostępniania).",
+  "options.check.shareSystem": "Sprawdź obsługę systemu udostępniania",
+  "tooltip.check.shareSystem": "Sprawdza, czy serwer obsługuje system udostępniania",
+  "button.check.shareSystem": "Sprawdź",
+  "notification.shareSystem.supported": "Ten serwer obsługuje system udostępniania.",
+  "notification.shareSystem.unsupported": "Ten serwer nie obsługuje systemu udostępniania.",
+  "notification.shareSystem.notification": "System udostępniania",
   "options.use.cachedSkin.players": "Używaj zapisanych skinów",
   "tooltip.use.cachedSkin.players": "Używaj skinów z folderu cachedImages",
   "options.use.cachedCape.players": "Używaj zapisanych peleryn",
@@ -15,6 +24,7 @@
   "tooltip.use.directMojangTextureLookup": "Może pomóc, jeśli skórki i peleryny Mojang się nie ładują, na przykład podczas korzystania z Ely.by lub innych usług uwierzytelniania firm trzecich skonfigurowanych w launcherze. \n\nTa opcja omija Session Service launchera i łączy się bezpośrednio z Mojang.\n\nNie zaleca się korzystania z tej opcji, jeśli wszystko działa prawidłowo.",
   "options.Crafatar": "Używaj Crafatar",
   "tooltip.use.Crafatar": "Używaj, gdy serwery Mojang nie odpowiadają i nie dostarczają skinów ani peleryn.",
+  "category.offlineskins-reloaded.shareSystem": "System udostępniania",
   "options.CustomServer": "Niestandardowy serwer",
   "options.use.CustomServer": "Użyj niestandardowego serwera",
   "tooltip.use.CustomServer": "Włącza niestandardowy serwer dla skinów i peleryn.\n\nPoniższe adresy URL dotyczą zarówno skinów, jak i peleryn.",
@@ -151,5 +161,8 @@
   "offlineskins-reloaded.YACL.refresh.screen.Group": "Aktualizuj menu",
   "offlineskins-reloaded.YACL.refresh.screen": "Aktualizuj menu konfiguracji",
   "offlineskins-reloaded.YACL.refresh.screen.d": "Aktualizuje menu konfiguracji, aby zapisane w pamięci podręcznej skiny lub peleryny pojawiły się na liście do wyboru",
-  "offlineskins-reloaded.YACL.refresh.screen.t": "Aktualizuj"
+  "offlineskins-reloaded.YACL.refresh.screen.t": "Aktualizuj",
+  "offlineskins-reloaded.narrator.for.config.button": "Otwórz menu OfflineSkins Reloaded",
+  "nice.try": "Niezła próba. Najpierw dołącz do serwera!",
+  "nothing.to.share": "Serwer nie został obecnie udostępniony i pozostaje w trybie dla jednego gracza."
 }

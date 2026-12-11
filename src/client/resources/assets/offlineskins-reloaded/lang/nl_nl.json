@@ -1,10 +1,19 @@
 {
+  "modmenu.nameTranslation.offlineskins-reloaded": "OfflineSkins Reloaded",
+  "modmenu.summaryTranslation.offlineskins-reloaded": "Cachet spelersskins en capes voor offline gebruik.",
+  "modmenu.descriptionTranslation.offlineskins-reloaded": "OfflineSkins Reloaded voor Fabric. Cachet spelersskins en capes voor offline gebruik.\nMet een gebruiksvriendelijk menu!",
   "menu.offlineskins-reloaded.network": "OfflineSkins Reloaded-netwerk",
   "category.offlineskins-reloaded.general": "Algemeen",
   "options.DisablePlayerHeads": "Spelerhoofden uitschakelen",
   "tooltip.DisablePlayerHeads": "Verbergt spelerhoofden in de tablijst.",
   "options.shareCached": "Gecachete afbeeldingen delen",
   "tooltip.shareCached": "Deelt je gecachete skins en capes met andere spelers die de OfflineSkins Reloaded-mod ook hebben geïnstalleerd.\n\nOpmerking:\n\nDit werkt momenteel alleen in LAN-werelden waarin de host de mod ook heeft geïnstalleerd (vereist voor het deelsysteem).",
+  "options.check.shareSystem": "Ondersteuning voor het deelsysteem controleren",
+  "tooltip.check.shareSystem": "Controleert of de server het deelsysteem ondersteunt",
+  "button.check.shareSystem": "Controleren",
+  "notification.shareSystem.supported": "Het deelsysteem wordt ondersteund door deze server.",
+  "notification.shareSystem.unsupported": "Het deelsysteem wordt niet ondersteund door deze server.",
+  "notification.shareSystem.notification": "Deelsysteem",
   "options.use.cachedSkin.players": "Gecachte skins gebruiken",
   "tooltip.use.cachedSkin.players": "Skins uit cachedImages gebruiken",
   "options.use.cachedCape.players": "Gecachte capes gebruiken",
@@ -15,6 +24,7 @@
   "tooltip.use.directMojangTextureLookup": "Kan helpen als Mojang-skins en -capes niet worden geladen, bijvoorbeeld bij gebruik van Ely.by of andere externe authenticatiediensten die in je launcher zijn ingesteld. \n\nDeze optie omzeilt de Session Service van je launcher en maakt rechtstreeks verbinding met Mojang.\n\nNiet aanbevolen als alles goed werkt.",
   "options.Crafatar": "Crafatar gebruiken",
   "tooltip.use.Crafatar": "Gebruik dit wanneer Mojang-servers niet reageren en geen skins of capes leveren.",
+  "category.offlineskins-reloaded.shareSystem": "Deelsysteem",
   "options.CustomServer": "Aangepaste server",
   "options.use.CustomServer": "Aangepaste server gebruiken",
   "tooltip.use.CustomServer": "Schakelt de aangepaste server in voor skins en capes.\n\nDe hieronder vermelde URL's gelden zowel voor skins als voor capes.",
@@ -151,5 +161,8 @@
   "offlineskins-reloaded.YACL.refresh.screen.Group": "Menu bijwerken",
   "offlineskins-reloaded.YACL.refresh.screen": "Configuratiemenu bijwerken",
   "offlineskins-reloaded.YACL.refresh.screen.d": "Werkt het configuratiemenu bij zodat gecachte skins of capes in de lijst verschijnen om te selecteren",
-  "offlineskins-reloaded.YACL.refresh.screen.t": "Bijwerken"
+  "offlineskins-reloaded.YACL.refresh.screen.t": "Bijwerken",
+  "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded-menu openen",
+  "nice.try": "Leuke poging. Ga eerst naar een server!",
+  "nothing.to.share": "De server is momenteel niet opengesteld en blijft in de singleplayermodus."
 }
