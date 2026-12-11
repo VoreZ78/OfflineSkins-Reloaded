@@ -17,7 +17,7 @@ import vorez.mods.skins.impl.SkinData;
 import vorez.mods.skins.impl.Utils.ImageUtils;
 import vorez.mods.skins.impl.Utils.SkinUtils;
 import vorez.mods.skins.init.fabric.FabricOfflineSkinsReloaded;
-import vorez.mods.skins.providers.shareSystem.ClientCapeShare;
+import vorez.mods.skins.share.ClientCapeShare;
 
 import java.nio.ByteBuffer;
 import java.util.Arrays;
@@ -58,7 +58,7 @@ public class ShareCapeProvider implements ISkinProvider {
         if (profile == null)
             return;
 
-        if (!options.shareCached || !options.useCachedCape) {
+        if (!options.shareCached || ! options.useCachedCape) {
             if (sharedCapeApplied && ClientCapeShare.removeCape()) {
                 sharedCapeApplied = false;
                 lastSharedCapeData = null;

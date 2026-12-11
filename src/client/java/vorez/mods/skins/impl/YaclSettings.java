@@ -4,14 +4,18 @@ import com.mojang.logging.LogUtils;
 import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.*;
 import dev.isxander.yacl3.gui.controllers.LabelController;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import org.slf4j.Logger;
+import vorez.lib.SimpleShareSystem;
+import vorez.mods.server.network.ShareSystemPingPayload;
 import vorez.mods.skins.api.SkinProviderAPI;
 import vorez.mods.skins.impl.CustomServersList.CustomServersList;
 import vorez.mods.skins.impl.Utils.SkinUtils;
@@ -151,16 +155,6 @@ public final class YaclSettings {
                 .controller(TickBoxControllerBuilder::create)
                 .build();
 
-        Option<Boolean> shareCached = Option.<Boolean>createBuilder()
-                .name(Component.translatable("options.shareCached"))
-                .description(OptionDescription.of(Component.translatable("tooltip.shareCached")))
-                .binding(
-                        defaults.shareCached,
-                        () -> options.shareCached,
-                        value -> options.shareCached = value
-                )
-                .controller(TickBoxControllerBuilder::create)
-                .build();
 
         Option<Boolean> useMojang = Option.<Boolean>createBuilder()
                 .name(Component.translatable("options.Mojang"))
@@ -215,6 +209,50 @@ public final class YaclSettings {
                                     )
                             )
                     ));
+                })
+                .build();
+
+        Option<Boolean> shareCached = Option.<Boolean>createBuilder()
+                .name(Component.translatable("options.shareCached"))
+                .description(OptionDescription.of(Component.translatable("tooltip.shareCached")))
+                .binding(
+                        defaults.shareCached,
+                        () -> options.shareCached,
+                        value -> options.shareCached = value
+                )
+                .controller(TickBoxControllerBuilder::create)
+                .build();
+
+        ButtonOption checkShareSystemOnServer = ButtonOption.createBuilder()
+                .name(Component.translatable("options.check.shareSystem"))
+                .description(OptionDescription.of(Component.translatable("tooltip.check.shareSystem")))
+                .text(Component.translatable("button.check.shareSystem"))
+                .action((screen, option) -> {
+                    IntegratedServer server = Minecraft.getInstance().getSingleplayerServer();
+                    boolean supported = client.getConnection() != null && ClientPlayNetworking.canSend(ShareSystemPingPayload.TYPE);
+
+                    SimpleShareSystem.ServerType serverType = SimpleShareSystem.judgeServerType(server);
+                    boolean isSingleplayerNotPublished = serverType == SimpleShareSystem.ServerType.SINGLEPLAYER;
+
+                    String translationKey;
+                    if (client.player == null) {
+                        translationKey = "nice.try";
+                    } else if (isSingleplayerNotPublished) {
+                        translationKey = "nothing.to.share";
+                    } else {
+                        translationKey = supported ? "notification.shareSystem.supported" : "notification.shareSystem.unsupported";
+                    }
+
+                    client.execute(() ->
+                            client.getToastManager().addToast(
+                                    SystemToast.multiline(
+                                            client,
+                                            SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
+                                            Component.translatable("notification.shareSystem.notification"),
+                                            Component.translatable(translationKey)
+                                    )
+                            )
+                    );
                 })
                 .build();
 
@@ -738,11 +776,17 @@ public final class YaclSettings {
                 .collapsed(false)
                 .option(disablePlayerHeads)
                 .option(smartInternetCheck)
-                .option(shareCached)
                 .option(useMojang)
                 .option(useDirectMojangTextureLookup)
                 .option(useCrafatar)
                 .option(reloadProviders)
+                .build();
+
+        OptionGroup ShareSystemGroup = OptionGroup.createBuilder()
+                .name(Component.translatable("category.offlineskins-reloaded.shareSystem"))
+                .collapsed(false)
+                .option(shareCached)
+                .option(checkShareSystemOnServer)
                 .build();
 
         OptionGroup customServerGroup = OptionGroup.createBuilder()
@@ -793,6 +837,7 @@ public final class YaclSettings {
         ConfigCategory NetworkCategory = ConfigCategory.createBuilder()
                 .name(Component.translatable("menu.offlineskins-reloaded.network"))
                 .group(NetworkGeneralGroup)
+                .group(ShareSystemGroup)
                 .group(customServerGroup)
                 .group(recacheGroup)
                 .group(copyLinks)

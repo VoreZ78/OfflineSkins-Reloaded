@@ -27,7 +27,7 @@ public class  KeyBindsAndCommands {
 
         private static final KeyMapping.Category OfflineSkinsReloadedCategory =
                 KeyMapping.Category.register(Identifier.fromNamespaceAndPath("offlineskins-reloaded", "main")
-        );
+                );
 
         public static void register() {
             OPEN_CONFIG = KeyBindingHelper.registerKeyBinding(
@@ -85,18 +85,12 @@ public class  KeyBindsAndCommands {
 
             while (OPEN_CONFIG.consumeClick()) {
                 Screen current = client.screen;
-
-                client.setScreen(
-                        YaclSettings.createConfigScreen(current)
-                );
+                client.setScreen(YaclSettings.createConfigScreen(current));
             }
 
             if (openConfigNextTick) {
                 openConfigNextTick = false;
-
-                client.setScreen(
-                        YaclSettings.createConfigScreen(null)
-                );
+                client.setScreen(YaclSettings.createConfigScreen(null));
             }
         }
     }

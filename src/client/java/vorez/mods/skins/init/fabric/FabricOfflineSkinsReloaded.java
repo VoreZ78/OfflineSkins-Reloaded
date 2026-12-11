@@ -18,15 +18,12 @@ import org.slf4j.Logger;
 import vorez.mods.server.network.ShareNetwork;
 import vorez.mods.skins.api.SkinProviderAPI;
 import vorez.mods.skins.api.interfaces.ISkin;
-import vorez.mods.skins.impl.ConfigOptions;
-import vorez.mods.skins.impl.GameProfileCompat;
-import vorez.mods.skins.impl.KeyBindsAndCommands;
-import vorez.mods.skins.impl.PlayerProfile;
+import vorez.mods.skins.impl.*;
 import vorez.mods.skins.impl.Utils.ImageUtils;
 import vorez.mods.skins.impl.Utils.SkinUtils;
 import vorez.mods.skins.providers.*;
-import vorez.mods.skins.providers.shareSystem.ClientCapeShare;
-import vorez.mods.skins.providers.shareSystem.ClientSkinShare;
+import vorez.mods.skins.share.ClientCapeShare;
+import vorez.mods.skins.share.ClientSkinShare;
 import vorez.network.SmartInternetCheck;
 
 import java.io.IOException;
@@ -574,6 +571,7 @@ public class FabricOfflineSkinsReloaded implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        ConfigButton.registerButton();
         KeyBindsAndCommands.ModKeyBindings.register();
 
         ClientSkinShare.registerReceiver();

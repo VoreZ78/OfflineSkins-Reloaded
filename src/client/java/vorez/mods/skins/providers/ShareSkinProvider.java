@@ -17,7 +17,7 @@ import vorez.mods.skins.impl.SkinData;
 import vorez.mods.skins.impl.Utils.ImageUtils;
 import vorez.mods.skins.impl.Utils.SkinUtils;
 import vorez.mods.skins.init.fabric.FabricOfflineSkinsReloaded;
-import vorez.mods.skins.providers.shareSystem.ClientSkinShare;
+import vorez.mods.skins.share.ClientSkinShare;
 
 import java.nio.ByteBuffer;
 import java.util.Arrays;
