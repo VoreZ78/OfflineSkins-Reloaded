@@ -27,7 +27,7 @@ public class  KeyBindsAndCommands {
 
         private static final KeyMapping.Category OfflineSkinsReloadedCategory =
                 KeyMapping.Category.register(ResourceLocation.fromNamespaceAndPath("offlineskins-reloaded", "main")
-                );
+        );
 
         public static void register() {
             OPEN_CONFIG = KeyBindingHelper.registerKeyBinding(
