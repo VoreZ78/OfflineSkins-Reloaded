@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "vorez.mods.skins.init.fabric.mixins",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "PlayerListEntryMixin",
+    "PlayerListHudMixin",
+    "SkullBlockItemRendererMixin",
+    "SkullBlockRendererMixin",
+    "SkullBlockWornRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
