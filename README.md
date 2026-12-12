@@ -4,7 +4,7 @@
 
 **Offline skins & capes for Minecraft**
 
-Fabric · 26.1-26.1.2
+Fabric · 26.2
 
 <br>
 
