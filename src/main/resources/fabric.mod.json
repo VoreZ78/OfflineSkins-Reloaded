@@ -23,7 +23,7 @@
       "update_checker": true
     }
   },
-  "license": "MIT",
+  "license": "Custom MIT",
   "icon": "assets/offlineskins-reloaded/icon.png",
   "environment": "client",
   "entrypoints": {
@@ -38,17 +38,17 @@
     ]
   },
   "mixins": [
-    "offlineskins-reloaded-mixins.json"
+    "offlineskins-reloaded.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.19.5",
+    "fabricloader": ">=0.19.3",
     "minecraft": "26.3",
     "yet_another_config_lib_v3": ">=3.9.6+26.3-fabric",
     "java": ">=25",
-    "fabric-api": ">=0.162.0+26.3"
+    "fabric-api": ">=0.166.2+26.3"
   },
   "recommends": {
-    "modmenu": ">=21.0.1",
-    "yet_another_config_lib_v3": ">=3.9.7+26.2-fabric"
+    "modmenu": ">=21.0.3",
+    "yet_another_config_lib_v3": ">=3.9.6+26.3-fabric"
   }
 }

@@ -1,10 +1,19 @@
 {
+  "modmenu.nameTranslation.offlineskins-reloaded": "OfflineSkins Reloaded",
+  "modmenu.summaryTranslation.offlineskins-reloaded": "プレイヤーのスキンとマントをオフライン用にキャッシュします。",
+  "modmenu.descriptionTranslation.offlineskins-reloaded": "Fabric 向けの OfflineSkins Reloaded。プレイヤーのスキンとマントをオフライン用にキャッシュします。\n使いやすいメニュー付き！",
   "menu.offlineskins-reloaded.network": "OfflineSkins Reloaded ネットワーク",
   "category.offlineskins-reloaded.general": "一般",
   "options.DisablePlayerHeads": "プレイヤーの頭を無効化",
   "tooltip.DisablePlayerHeads": "プレイヤーリストでプレイヤーの頭を非表示にします。",
   "options.shareCached": "キャッシュ済み画像を共有",
   "tooltip.shareCached": "キャッシュされたスキンとマントを、OfflineSkins Reloaded modもインストールしている他のプレイヤーと共有します。\n\n注意：\n\n現在、この機能はホスト側にもmodがインストールされているLANワールドでのみ動作します（共有システムに必要です）。",
+  "options.check.shareSystem": "共有システムの対応状況を確認",
+  "tooltip.check.shareSystem": "サーバーが共有システムに対応しているか確認します",
+  "button.check.shareSystem": "確認",
+  "notification.shareSystem.supported": "このサーバーは共有システムに対応しています。",
+  "notification.shareSystem.unsupported": "このサーバーは共有システムに対応していません。",
+  "notification.shareSystem.notification": "共有システム",
   "options.use.cachedSkin.players": "キャッシュ済みスキンを使用",
   "tooltip.use.cachedSkin.players": "cachedImages のスキンを使用します",
   "options.use.cachedCape.players": "キャッシュ済みケープを使用",
@@ -15,6 +24,7 @@
   "tooltip.use.directMojangTextureLookup": "Mojang のスキンやマントが読み込まれない場合に役立つことがあります。たとえば、ランチャーで設定された Ely.by などのサードパーティ認証サービスを使用している場合です。\n\nこのオプションはランチャーの Session Service を経由せず、Mojang に直接接続します。\n\nすべて正常に動作している場合は、使用をおすすめしません。",
   "options.Crafatar": "Crafatar を使う",
   "tooltip.use.Crafatar": "Mojang サーバーが応答せず、スキンやケープを提供しない場合に使用します。",
+  "category.offlineskins-reloaded.shareSystem": "共有システム",
   "options.CustomServer": "カスタムサーバー",
   "options.use.CustomServer": "カスタムサーバーを使用",
   "tooltip.use.CustomServer": "スキンとマントにカスタムサーバーを使用します。\n\n以下に記載されたURLは、スキンとマントの両方に適用されます。",
@@ -151,5 +161,8 @@
   "offlineskins-reloaded.YACL.refresh.screen.Group": "メニューを更新",
   "offlineskins-reloaded.YACL.refresh.screen": "設定メニューを更新",
   "offlineskins-reloaded.YACL.refresh.screen.d": "キャッシュされたスキンやケープを選択できるよう、設定メニューを更新して一覧に表示します",
-  "offlineskins-reloaded.YACL.refresh.screen.t": "更新"
+  "offlineskins-reloaded.YACL.refresh.screen.t": "更新",
+  "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded メニューを開く",
+  "nice.try": "いい試みです。まずサーバーに参加してください！",
+  "nothing.to.share": "サーバーは現在公開されておらず、シングルプレイモードのままです。"
 }
