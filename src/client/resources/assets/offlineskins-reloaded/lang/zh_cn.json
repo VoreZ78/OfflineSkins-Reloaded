@@ -1,10 +1,19 @@
 {
+  "modmenu.nameTranslation.offlineskins-reloaded": "OfflineSkins Reloaded",
+  "modmenu.summaryTranslation.offlineskins-reloaded": "缓存玩家皮肤和披风，以便离线使用。",
+  "modmenu.descriptionTranslation.offlineskins-reloaded": "适用于 Fabric 的 OfflineSkins Reloaded。缓存玩家皮肤和披风，以便离线使用。\n配备易于使用的菜单！",
   "menu.offlineskins-reloaded.network": "OfflineSkins Reloaded 网络",
   "category.offlineskins-reloaded.general": "常规",
   "options.DisablePlayerHeads": "禁用玩家头颅",
   "tooltip.DisablePlayerHeads": "隐藏玩家列表中的玩家头颅。",
   "options.shareCached": "分享缓存的图片",
   "tooltip.shareCached": "将你缓存的皮肤和披风分享给同样安装了 OfflineSkins Reloaded 模组的其他玩家。\n\n注意：\n\n目前此功能仅在主机也安装了该模组的 LAN 世界中有效（这是分享系统正常运行所必需的）。",
+  "options.check.shareSystem": "检查共享系统支持情况",
+  "tooltip.check.shareSystem": "检查服务器是否支持共享系统",
+  "button.check.shareSystem": "检查",
+  "notification.shareSystem.supported": "此服务器支持共享系统。",
+  "notification.shareSystem.unsupported": "此服务器不支持共享系统。",
+  "notification.shareSystem.notification": "共享系统",
   "options.use.cachedSkin.players": "使用缓存的皮肤",
   "tooltip.use.cachedSkin.players": "使用 cachedImages 中的皮肤",
   "options.use.cachedCape.players": "使用缓存的披风",
@@ -15,6 +24,7 @@
   "tooltip.use.directMojangTextureLookup": "如果 Mojang 皮肤和披风无法加载，此选项可能会有所帮助，例如使用启动器中配置的 Ely.by 或其他第三方身份验证服务时。\n\n此选项会绕过启动器的 Session Service，直接连接到 Mojang。\n\n如果一切正常，则不建议使用此选项。",
   "options.Crafatar": "使用 Crafatar",
   "tooltip.use.Crafatar": "当 Mojang 服务器没有响应且不提供皮肤或披风时使用。",
+  "category.offlineskins-reloaded.shareSystem": "共享系统",
   "options.CustomServer": "自定义服务器",
   "options.use.CustomServer": "使用自定义服务器",
   "tooltip.use.CustomServer": "为皮肤和披风启用自定义服务器。\n\n下面列出的 URL 同时适用于皮肤和披风。",
@@ -151,5 +161,8 @@
   "offlineskins-reloaded.YACL.refresh.screen.Group": "更新菜单",
   "offlineskins-reloaded.YACL.refresh.screen": "更新配置菜单",
   "offlineskins-reloaded.YACL.refresh.screen.d": "更新配置菜单，使缓存的皮肤或披风出现在列表中供选择",
-  "offlineskins-reloaded.YACL.refresh.screen.t": "更新"
+  "offlineskins-reloaded.YACL.refresh.screen.t": "更新",
+  "offlineskins-reloaded.narrator.for.config.button": "打开 OfflineSkins Reloaded 菜单",
+  "nice.try": "不错的尝试。请先加入一个服务器！",
+  "nothing.to.share": "服务器目前尚未开放，仍处于单人游戏模式。"
 }

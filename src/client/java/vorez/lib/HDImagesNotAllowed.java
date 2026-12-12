@@ -19,10 +19,10 @@ public final class HDImagesNotAllowed {
     }
 
     public static byte[] skin() {
-        return load("/assets/offlineskins.reloaded/SkinHDNotAllowed.png");
+        return load("/assets/offlineskins-reloaded/SkinHDNotAllowed.png");
     }
 
     public static byte[] cape() {
-        return load("/assets/offlineskins.reloaded/CapeHDNotAllowed.png");
+        return load("/assets/offlineskins-reloaded/CapeHDNotAllowed.png");
     }
 }

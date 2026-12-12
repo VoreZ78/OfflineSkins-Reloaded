@@ -23,8 +23,8 @@ public abstract class SkullBlockItemRendererMixin {
     private PlayerSkinRenderCache playerSkinRenderCache;
 
     @ModifyReturnValue(method = "extractArgument(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/client/renderer/PlayerSkinRenderCache$RenderInfo;", at = @At("RETURN"))
-    private PlayerSkinRenderCache.RenderInfo offlineSkinsUseCustomPlayerHeadSkin(PlayerSkinRenderCache.RenderInfo original, ItemStack stack) {
-        ResolvableProfile resolvableProfile = stack.get(DataComponents.PROFILE);
+    private PlayerSkinRenderCache.RenderInfo offlineSkinsUseCustomPlayerHeadSkin(PlayerSkinRenderCache.RenderInfo original, ItemStack itemStack) {
+        ResolvableProfile resolvableProfile = itemStack.get(DataComponents.PROFILE);
 
         if (resolvableProfile == null || original == null) {
             return original;

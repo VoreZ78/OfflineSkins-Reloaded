@@ -66,6 +66,18 @@ public class ShareNetwork {
         );
     }
 
+    public static void pingShareSystem() {
+        PayloadTypeRegistry.serverboundPlay().register(
+                ShareSystemPingPayload.TYPE,
+                ShareSystemPingPayload.CODEC
+        );
+
+        ServerPlayNetworking.registerGlobalReceiver(
+                ShareSystemPingPayload.TYPE,
+                (payload, context) -> {}
+        );
+    }
+
     public static void sendSkin(MinecraftServer server, ServerPlayer owner, SkinPayloadSync payload) {
         if (server == null || owner == null || payload == null)
             return;

@@ -1,10 +1,19 @@
 {
+  "modmenu.nameTranslation.offlineskins-reloaded": "OfflineSkins Reloaded",
+  "modmenu.summaryTranslation.offlineskins-reloaded": "Met en cache les skins et les capes des joueurs pour une utilisation hors ligne.",
+  "modmenu.descriptionTranslation.offlineskins-reloaded": "OfflineSkins Reloaded pour Fabric. Met en cache les skins et les capes des joueurs pour une utilisation hors ligne.\nAvec un menu convivial !",
   "menu.offlineskins-reloaded.network": "Réseau OfflineSkins Reloaded",
   "category.offlineskins-reloaded.general": "Général",
   "options.DisablePlayerHeads": "Désactiver les têtes des joueurs",
   "tooltip.DisablePlayerHeads": "Masque les têtes des joueurs dans la liste des joueurs.",
   "options.shareCached": "Partager les images en cache",
   "tooltip.shareCached": "Partage vos skins et capes mis en cache avec les autres joueurs qui ont également installé le mod OfflineSkins Reloaded.\n\nRemarque :\n\nCette fonctionnalité ne fonctionne actuellement que dans les mondes LAN où l’hôte a également installé le mod (ce qui est nécessaire au système de partage).",
+  "options.check.shareSystem": "Vérifier la prise en charge du système de partage",
+  "tooltip.check.shareSystem": "Vérifie si le serveur prend en charge le système de partage",
+  "button.check.shareSystem": "Vérifier",
+  "notification.shareSystem.supported": "Le système de partage est pris en charge par ce serveur.",
+  "notification.shareSystem.unsupported": "Le système de partage n’est pas pris en charge par ce serveur.",
+  "notification.shareSystem.notification": "Système de partage",
   "options.use.cachedSkin.players": "Utiliser les skins en cache",
   "tooltip.use.cachedSkin.players": "Utiliser les skins du dossier cachedImages",
   "options.use.cachedCape.players": "Utiliser les capes en cache",
@@ -15,6 +24,7 @@
   "tooltip.use.directMojangTextureLookup": "Peut aider si les skins et les capes Mojang ne se chargent pas, par exemple lorsque vous utilisez Ely.by ou d'autres services d'authentification tiers configurés dans votre lanceur. \n\nCette option contourne le Session Service de votre lanceur et se connecte directement à Mojang.\n\nSon utilisation n’est pas recommandée si tout fonctionne correctement.",
   "options.Crafatar": "Utiliser Crafatar",
   "tooltip.use.Crafatar": "À utiliser lorsque les serveurs Mojang ne répondent pas et ne fournissent ni skins ni capes.",
+  "category.offlineskins-reloaded.shareSystem": "Système de partage",
   "options.CustomServer": "Serveur personnalisé",
   "options.use.CustomServer": "Utiliser un serveur personnalisé",
   "tooltip.use.CustomServer": "Active le serveur personnalisé pour les skins et les capes.\n\nLes URL indiquées ci-dessous s’appliquent aux skins comme aux capes.",
@@ -151,5 +161,8 @@
   "offlineskins-reloaded.YACL.refresh.screen.Group": "Mettre à jour le menu",
   "offlineskins-reloaded.YACL.refresh.screen": "Mettre à jour le menu de configuration",
   "offlineskins-reloaded.YACL.refresh.screen.d": "Met à jour le menu de configuration afin que les skins ou capes mises en cache apparaissent dans la liste pour être sélectionnées",
-  "offlineskins-reloaded.YACL.refresh.screen.t": "Mettre à jour"
+  "offlineskins-reloaded.YACL.refresh.screen.t": "Mettre à jour",
+  "offlineskins-reloaded.narrator.for.config.button": "Ouvrir le menu OfflineSkins Reloaded",
+  "nice.try": "Bien essayé. Rejoins d’abord un serveur !",
+  "nothing.to.share": "Le serveur n’est actuellement pas ouvert et reste en mode solo."
 }

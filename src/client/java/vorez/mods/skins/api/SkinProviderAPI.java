@@ -13,7 +13,9 @@ import vorez.mods.skins.api.interfaces.ISkinProvider;
 import vorez.mods.skins.api.interfaces.ISkinProviderService;
 
 import java.nio.ByteBuffer;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.ForkJoinPool.ManagedBlocker;

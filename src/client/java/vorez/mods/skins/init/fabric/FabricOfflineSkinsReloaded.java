@@ -11,22 +11,20 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import org.slf4j.Logger;
 import vorez.mods.server.network.ShareNetwork;
 import vorez.mods.skins.api.SkinProviderAPI;
 import vorez.mods.skins.api.interfaces.ISkin;
-import vorez.mods.skins.impl.ConfigOptions;
-import vorez.mods.skins.impl.GameProfileCompat;
-import vorez.mods.skins.impl.KeyBindsAndCommands;
-import vorez.mods.skins.impl.PlayerProfile;
+import vorez.mods.skins.impl.*;
 import vorez.mods.skins.impl.Utils.ImageUtils;
 import vorez.mods.skins.impl.Utils.SkinUtils;
 import vorez.mods.skins.providers.*;
-import vorez.mods.skins.providers.shareSystem.ClientCapeShare;
-import vorez.mods.skins.providers.shareSystem.ClientSkinShare;
+import vorez.mods.skins.share.ClientCapeShare;
+import vorez.mods.skins.share.ClientSkinShare;
 import vorez.network.SmartInternetCheck;
 
 import java.io.IOException;
@@ -235,9 +233,12 @@ public class FabricOfflineSkinsReloaded implements ClientModInitializer {
         Identifier location = generateRandomLocation();
         ByteBuffer readBuffer = data.asReadOnlyBuffer();
         readBuffer.rewind();
-        DynamicTexture texture = new DynamicTexture(location::toString, NativeImage.read(readBuffer));
+        TextureResources resources;
+        try (NativeImage image = NativeImage.read(readBuffer)) {
+            resources = TextureResources.from2dImage(location::toString, image);
+        }
         Minecraft client = Minecraft.getInstance();
-        client.getTextureManager().register(location, texture);
+        client.getTextureManager().registerProvider(location, new ExternalTextureProvider(resources));
         textures.put(key, location);
 
         if (skin != null) {
@@ -246,6 +247,7 @@ public class FabricOfflineSkinsReloaded implements ClientModInitializer {
                 if (removedData != null && key.equals(textureKey(removedData))) {
                     client.execute(() -> {
                         client.getTextureManager().release(location);
+                        resources.close();
                         textures.remove(key, location);
                     });
                 }
@@ -574,6 +576,7 @@ public class FabricOfflineSkinsReloaded implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        ConfigButton.registerButton();
         KeyBindsAndCommands.ModKeyBindings.register();
 
         ClientSkinShare.registerReceiver();

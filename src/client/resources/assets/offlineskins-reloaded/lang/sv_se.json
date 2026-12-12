@@ -1,10 +1,19 @@
 {
+  "modmenu.nameTranslation.offlineskins-reloaded": "OfflineSkins Reloaded",
+  "modmenu.summaryTranslation.offlineskins-reloaded": "Cachar spelares skins och capes för offlineanvändning.",
+  "modmenu.descriptionTranslation.offlineskins-reloaded": "OfflineSkins Reloaded för Fabric. Cachar spelares skins och capes för offlineanvändning.\nMed en användarvänlig meny!",
   "menu.offlineskins-reloaded.network": "OfflineSkins Reloaded-nätverk",
   "category.offlineskins-reloaded.general": "Allmänt",
   "options.DisablePlayerHeads": "Inaktivera spelhuvuden",
   "tooltip.DisablePlayerHeads": "Döljer spelhuvuden i spelarlistan.",
   "options.shareCached": "Dela cachade bilder",
   "tooltip.shareCached": "Delar dina cachade skins och mantlar med andra spelare som också har modden OfflineSkins Reloaded installerad.\n\nObs!\n\nDet här fungerar för närvarande endast i LAN-världar där värden också har modden installerad (det krävs för delningssystemet).",
+  "options.check.shareSystem": "Kontrollera stöd för delningssystemet",
+  "tooltip.check.shareSystem": "Kontrollerar om servern stöder delningssystemet",
+  "button.check.shareSystem": "Kontrollera",
+  "notification.shareSystem.supported": "Delningssystemet stöds av den här servern.",
+  "notification.shareSystem.unsupported": "Delningssystemet stöds inte av den här servern.",
+  "notification.shareSystem.notification": "Delningssystem",
   "options.use.cachedSkin.players": "Använd cachade skins",
   "tooltip.use.cachedSkin.players": "Använd skins från cachedImages",
   "options.use.cachedCape.players": "Använd cachade capes",
@@ -15,6 +24,7 @@
   "tooltip.use.directMojangTextureLookup": "Kan hjälpa om Mojangs skins och kappor inte läses in, till exempel när du använder Ely.by eller andra tredjepartstjänster för autentisering som har konfigurerats i din launcher. \n\nDet här alternativet kringgår launcherns Session Service och ansluter direkt till Mojang.\n\nRekommenderas inte om allt fungerar som det ska.",
   "options.Crafatar": "Använd Crafatar",
   "tooltip.use.Crafatar": "Används när Mojang-servrarna inte svarar och inte tillhandahåller skins eller capes.",
+  "category.offlineskins-reloaded.shareSystem": "Delningssystem",
   "options.CustomServer": "Anpassad server",
   "options.use.CustomServer": "Använd anpassad server",
   "tooltip.use.CustomServer": "Aktiverar den anpassade servern för skins och capes.\n\nDe URL:er som anges nedan gäller både skins och capes.",
@@ -151,5 +161,8 @@
   "offlineskins-reloaded.YACL.refresh.screen.Group": "Uppdatera menyn",
   "offlineskins-reloaded.YACL.refresh.screen": "Uppdatera konfigurationsmenyn",
   "offlineskins-reloaded.YACL.refresh.screen.d": "Uppdaterar konfigurationsmenyn så att cachade skins eller mantlar visas i listan för val",
-  "offlineskins-reloaded.YACL.refresh.screen.t": "Uppdatera"
+  "offlineskins-reloaded.YACL.refresh.screen.t": "Uppdatera",
+  "offlineskins-reloaded.narrator.for.config.button": "Öppna OfflineSkins Reloaded-menyn",
+  "nice.try": "Bra försök. Anslut till en server först!",
+  "nothing.to.share": "Servern är för närvarande inte öppen och förblir i enspelarläge."
 }

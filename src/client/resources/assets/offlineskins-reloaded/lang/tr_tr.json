@@ -1,10 +1,19 @@
 {
+  "modmenu.nameTranslation.offlineskins-reloaded": "OfflineSkins Reloaded",
+  "modmenu.summaryTranslation.offlineskins-reloaded": "Oyuncu skinlerini ve pelerinlerini çevrimdışı kullanım için önbelleğe alır.",
+  "modmenu.descriptionTranslation.offlineskins-reloaded": "Fabric için OfflineSkins Reloaded. Oyuncu skinlerini ve pelerinlerini çevrimdışı kullanım için önbelleğe alır.\nKullanıcı dostu bir menüyle!",
   "menu.offlineskins-reloaded.network": "OfflineSkins Reloaded Ağı",
   "category.offlineskins-reloaded.general": "Genel",
   "options.DisablePlayerHeads": "Oyuncu kafalarını devre dışı bırak",
   "tooltip.DisablePlayerHeads": "Oyuncu listesindeki oyuncu kafalarını gizler.",
   "options.shareCached": "Önbelleğe alınan görselleri paylaş",
   "tooltip.shareCached": "Önbelleğe alınan skin ve pelerinlerinizi OfflineSkins Reloaded modunu da yüklemiş olan diğer oyuncularla paylaşır.\n\nNot:\n\nBu özellik şu anda yalnızca dünya sahibinde de modun yüklü olduğu LAN dünyalarında çalışır (Paylaşım Sistemi için bu gereklidir).",
+  "options.check.shareSystem": "Paylaşım Sistemi Desteğini Kontrol Et",
+  "tooltip.check.shareSystem": "Sunucunun Paylaşım Sistemini destekleyip desteklemediğini kontrol eder",
+  "button.check.shareSystem": "Kontrol Et",
+  "notification.shareSystem.supported": "Paylaşım Sistemi bu sunucu tarafından destekleniyor.",
+  "notification.shareSystem.unsupported": "Paylaşım Sistemi bu sunucu tarafından desteklenmiyor.",
+  "notification.shareSystem.notification": "Paylaşım Sistemi",
   "options.use.cachedSkin.players": "Önbelleğe alınmış skinleri kullan",
   "tooltip.use.cachedSkin.players": "cachedImages klasöründeki skinleri kullan",
   "options.use.cachedCape.players": "Önbelleğe alınmış pelerinleri kullan",
@@ -15,6 +24,7 @@
   "tooltip.use.directMojangTextureLookup": "Mojang skinleri ve pelerinleri yüklenmediğinde yardımcı olabilir. Örneğin, başlatıcınızda yapılandırılmış Ely.by veya diğer üçüncü taraf kimlik doğrulama hizmetlerini kullanırken işe yarayabilir. \n\nBu seçenek, başlatıcınızın Session Service hizmetini atlayarak doğrudan Mojang'a bağlanır.\n\nHer şey düzgün çalışıyorsa kullanılması önerilmez.",
   "options.Crafatar": "Crafatar kullan",
   "tooltip.use.Crafatar": "Mojang sunucuları yanıt vermediğinde ve skinler ya da pelerinler sağlamadığında kullanın.",
+  "category.offlineskins-reloaded.shareSystem": "Paylaşım Sistemi",
   "options.CustomServer": "Özel sunucu",
   "options.use.CustomServer": "Özel sunucuyu kullan",
   "tooltip.use.CustomServer": "Skinler ve pelerinler için özel sunucuyu etkinleştirir.\n\nAşağıda listelenen URL'ler hem skinler hem de pelerinler için geçerlidir.",
@@ -151,5 +161,8 @@
   "offlineskins-reloaded.YACL.refresh.screen.Group": "Menüyü güncelle",
   "offlineskins-reloaded.YACL.refresh.screen": "Yapılandırma menüsünü güncelle",
   "offlineskins-reloaded.YACL.refresh.screen.d": "Önbelleğe alınmış skin veya pelerinlerin seçim listesinde görünmesi için yapılandırma menüsünü günceller",
-  "offlineskins-reloaded.YACL.refresh.screen.t": "Güncelle"
+  "offlineskins-reloaded.YACL.refresh.screen.t": "Güncelle",
+  "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded menüsünü aç",
+  "nice.try": "İyi deneme. Önce bir sunucuya katıl!",
+  "nothing.to.share": "Sunucu şu anda paylaşıma açılmadı ve tek oyunculu modda kalıyor."
 }
