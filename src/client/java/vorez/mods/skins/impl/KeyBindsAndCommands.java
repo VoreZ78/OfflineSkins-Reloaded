@@ -33,8 +33,7 @@ public class  KeyBindsAndCommands {
             OPEN_CONFIG = KeyMappingHelper.registerKeyMapping(
                     new KeyMapping(
                             "key.offlineskins-reloaded",
-                            InputConstants.Type.KEYSYM,
-                            GLFW.GLFW_KEY_U,
+                            InputConstants.KEY_U,
                             OfflineSkinsReloadedCategory
                     )
             );
