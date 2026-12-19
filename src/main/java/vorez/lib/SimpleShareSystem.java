@@ -4,9 +4,17 @@ import net.minecraft.server.MinecraftServer;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.*;
 
 public class SimpleShareSystem {
     private static final int MAXIMUM_HD_RESOLUTION = 4096;
+    public static final int ABSOLUTE_WEIGHT = 28 * 1024;
+    public static final int THRESHOLD_TIME = 75;
+    public static Map<String, Long> THRESHOLD = new ConcurrentHashMap<>();
 
     public static byte[] copyBuffer(ByteBuffer data) {
         ByteBuffer buffer = data.asReadOnlyBuffer();
@@ -26,8 +34,17 @@ public class SimpleShareSystem {
     }
 
     public static boolean isValidData(byte[] data) {
-        return data != null && data.length > 0;
+        return data != null && data.length > 0 && data.length <= 4 * 1024 * 1024;
     }
+
+    public static boolean isValidChunk(byte[] data, int index, int totalChunks) {
+        return data != null
+                && data.length <= ABSOLUTE_WEIGHT
+                && totalChunks <= 150
+                && index >= 0
+                && index < totalChunks;
+    }
+
 
     public static boolean validateData(ByteBuffer buffer) {
         if (buffer == null || buffer.remaining() < 8)
@@ -158,4 +175,41 @@ public class SimpleShareSystem {
 
         return server.getPlayerList().getPlayers().size() > 1;
     }
+
+    public static boolean checkThreshold(String key) {
+        if (key == null) return false;
+
+        long now = System.currentTimeMillis();
+        long last = THRESHOLD.getOrDefault(key, 0L);
+
+        if (now - last < (THRESHOLD_TIME - 35)) {
+            return false;
+        }
+        THRESHOLD.put(key, now);
+        return true;
+    }
+
+    public static void removeThreshold(UUID playerId) {
+        if (playerId == null) return;
+        String prefix = playerId.toString();
+        THRESHOLD.keySet().removeIf(k -> k.startsWith(prefix));
+    }
+
+    private static final ScheduledExecutorService CHUNK_SCHEDULER =
+            Executors.newSingleThreadScheduledExecutor(r -> {
+                Thread t = new Thread(r, "OfflineSkins-Chunk-Sender");
+                t.setDaemon(true);
+                return t;
+            });
+
+    public static List<ScheduledFuture<?>> scheduleChunks(List<Runnable> sendTasks) {
+        List<ScheduledFuture<?>> futures = new ArrayList<>(sendTasks.size());
+        for (int i = 0; i < sendTasks.size(); i++) {
+            Runnable task = sendTasks.get(i);
+            long delayMs = (long) (i + 1) * THRESHOLD_TIME;
+            futures.add(CHUNK_SCHEDULER.schedule(task, delayMs, TimeUnit.MILLISECONDS));
+        }
+        return futures;
+    }
+
 }

@@ -91,7 +91,7 @@ import groovy.json.JsonSlurper
 import net.fabricmc.loom.task.RemapJarTask
 
 tasks.register('serverJar', Jar) {
-    dependsOn processResources
+    dependsOn classes
     archiveBaseName.set("${project.archives_base_name}-server")
     archiveClassifier.set('dev')
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE

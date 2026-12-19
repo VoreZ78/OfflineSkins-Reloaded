@@ -12,34 +12,54 @@ public class ServerSkinShare {
     private static void handleSkinUpload(SkinPayloadUpload payload, ServerPlayNetworking.Context context) {
         ServerPlayer owner = context.player();
         byte[] data = payload.data();
-        if (data == null)
+        if (!SimpleShareSystem.isValidChunk(data, payload.index(), payload.totalChunks()))
             return;
 
-        if (data.length == 0) {
-            ShareNetwork.sendSkin(context.server(), owner, new SkinPayloadSync(owner.getUUID(), new byte[0]));
+        if (data.length == 0 && payload.totalChunks() == 1) {
+            ShareNetwork.sendSkin(context.server(), owner, new SkinPayloadSync(owner.getUUID(), 0, 1, new byte[0]));
             return;
         }
-        if (!SimpleShareSystem.isSkinValidResolution(ByteBuffer.wrap(data)))
+
+        if (!SimpleShareSystem.checkThreshold(owner.getUUID() + ":skin_upload"))
             return;
 
-        SkinPayloadSync sync = new SkinPayloadSync(owner.getUUID(), data);
+        if (payload.index() == 0 && !SimpleShareSystem.isSkinValidResolution(ByteBuffer.wrap(data)))
+            return;
+
+        SkinPayloadSync sync = new SkinPayloadSync(owner.getUUID(), payload.index(), payload.totalChunks(), data);
         ShareNetwork.sendSkin(context.server(), owner, sync);
     }
+
     private static void handleSkinResponse(SkinPayloadResponse payload, ServerPlayNetworking.Context context) {
         ServerPlayer owner = context.player();
         byte[] data = payload.data();
-
-        if (data == null || !SimpleShareSystem.isSkinValidResolution(ByteBuffer.wrap(data)))
+        if (!SimpleShareSystem.isValidChunk(data, payload.index(), payload.totalChunks()))
             return;
 
         if (payload.recipientId() == null || payload.recipientId().equals(owner.getUUID()))
             return;
 
-        if (!ShareNetwork.consumeSkinRequest(owner.getUUID(), payload.recipientId()))
+        if (!SimpleShareSystem.checkThreshold(owner.getUUID() + ":skin_response:" + payload.recipientId()))
             return;
 
-        ShareNetwork.sendSkinToPlayer(context.server(), payload.recipientId(), new SkinPayloadSync(owner.getUUID(), data));
+        if (payload.index() == 0 && !SimpleShareSystem.isSkinValidResolution(ByteBuffer.wrap(data)))
+            return;
+
+        boolean isLastChunk = (payload.index() == payload.totalChunks() - 1);
+        boolean allowed = isLastChunk
+                ? ShareNetwork.consumeSkinRequest(owner.getUUID(), payload.recipientId())
+                : ShareNetwork.hasSkinRequest(owner.getUUID(), payload.recipientId());
+
+        if (!allowed)
+            return;
+
+        ShareNetwork.sendSkinToPlayer(context.server(),
+                payload.recipientId(),
+                new SkinPayloadSync(owner.getUUID(),
+                        payload.index(), payload.totalChunks(), data)
+        );
     }
+
     public static void registerSkin() {
         ServerPlayNetworking.registerGlobalReceiver(
                 SkinPayloadUpload.TYPE,
@@ -50,8 +70,9 @@ public class ServerSkinShare {
                 ServerSkinShare::handleSkinResponse
         );
         ServerPlayerEvents.LEAVE.register(player -> {
-            ShareNetwork.sendSkin(player.level().getServer(), player, new SkinPayloadSync(player.getUUID(), new byte[0]));
+            ShareNetwork.sendSkin(player.level().getServer(), player, new SkinPayloadSync(player.getUUID(), 0, 1, new byte[0]));
             ShareNetwork.clearSkinRequests(player.getUUID());
+            SimpleShareSystem.removeThreshold(player.getUUID());
         });
         ServerPlayerEvents.JOIN.register(player ->
                 ShareNetwork.requestPlayerSkins(player.level().getServer(), player));
