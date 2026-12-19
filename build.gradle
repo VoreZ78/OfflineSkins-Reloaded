@@ -15,7 +15,7 @@ repositories {
         name = "Xander Maven"
         url = "https://maven.isxander.dev/releases"
     }
-    maven { url "https://maven.terraformersmc.com/releases/" }
+    maven {url "https://maven.terraformersmc.com/releases/" }
     // Loom automatically adds the required repositories.
     // Add custom repositories here only if you depend on external mods.
 }
@@ -91,7 +91,7 @@ import groovy.json.JsonSlurper
 import net.fabricmc.loom.task.RemapJarTask
 
 tasks.register('serverJar', Jar) {
-    dependsOn processResources
+    dependsOn classes
     archiveBaseName.set("${project.archives_base_name}-server")
     archiveClassifier.set('dev')
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE

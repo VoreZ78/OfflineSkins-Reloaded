@@ -12,34 +12,54 @@ public class ServerCapeShare {
     private static void handleCapeUpload(CapePayloadUpload payload, ServerPlayNetworking.Context context) {
         ServerPlayer owner = context.player();
         byte[] data = payload.data();
-        if (data == null)
+        if (!SimpleShareSystem.isValidChunk(data, payload.index(), payload.totalChunks()))
             return;
 
-        if (data.length == 0) {
-            ShareNetwork.sendCape(context.server(), owner, new CapePayloadSync(owner.getUUID(), new byte[0]));
+        if (data.length == 0 && payload.totalChunks() == 1) {
+            ShareNetwork.sendCape(context.server(), owner, new CapePayloadSync(owner.getUUID(), 0, 1, new byte[0]));
             return;
         }
-        if (!SimpleShareSystem.isCapeValidResolution(ByteBuffer.wrap(data)))
+
+        if (!SimpleShareSystem.checkThreshold(owner.getUUID() + ":cape_upload"))
             return;
 
-        CapePayloadSync sync = new CapePayloadSync(owner.getUUID(), data);
+        if (payload.index() == 0 && !SimpleShareSystem.isCapeValidResolution(ByteBuffer.wrap(data)))
+            return;
+
+        CapePayloadSync sync = new CapePayloadSync(owner.getUUID(), payload.index(), payload.totalChunks(), data);
         ShareNetwork.sendCape(context.server(), owner, sync);
     }
+
     private static void handleCapeResponse(CapePayloadResponse payload, ServerPlayNetworking.Context context) {
         ServerPlayer owner = context.player();
         byte[] data = payload.data();
-
-        if (data == null || !SimpleShareSystem.isCapeValidResolution(ByteBuffer.wrap(data)))
+        if (!SimpleShareSystem.isValidChunk(data, payload.index(), payload.totalChunks()))
             return;
 
         if (payload.recipientId() == null || payload.recipientId().equals(owner.getUUID()))
             return;
 
-        if (!ShareNetwork.consumeCapeRequest(owner.getUUID(), payload.recipientId()))
+        if (!SimpleShareSystem.checkThreshold(owner.getUUID() + ":cape_response:" + payload.recipientId()))
             return;
 
-        ShareNetwork.sendCapeToPlayer(context.server(), payload.recipientId(), new CapePayloadSync(owner.getUUID(), data));
+        if (payload.index() == 0 && !SimpleShareSystem.isCapeValidResolution(ByteBuffer.wrap(data)))
+            return;
+
+        boolean isLastChunk = (payload.index() == payload.totalChunks() - 1);
+        boolean allowed = isLastChunk
+                ? ShareNetwork.consumeCapeRequest(owner.getUUID(), payload.recipientId())
+                : ShareNetwork.hasCapeRequest(owner.getUUID(), payload.recipientId());
+
+        if (!allowed)
+            return;
+
+        ShareNetwork.sendCapeToPlayer(context.server(),
+                payload.recipientId(),
+                new CapePayloadSync(owner.getUUID(),
+                        payload.index(), payload.totalChunks(), data)
+        );
     }
+
     public static void registerCape() {
         ServerPlayNetworking.registerGlobalReceiver(
                 CapePayloadUpload.TYPE,
@@ -50,8 +70,9 @@ public class ServerCapeShare {
                 ServerCapeShare::handleCapeResponse
         );
         ServerPlayerEvents.LEAVE.register(player -> {
-            ShareNetwork.sendCape(player.getServer(), player, new CapePayloadSync(player.getUUID(), new byte[0]));
+            ShareNetwork.sendCape(player.getServer(), player, new CapePayloadSync(player.getUUID(), 0, 1, new byte[0]));
             ShareNetwork.clearCapeRequests(player.getUUID());
+            SimpleShareSystem.removeThreshold(player.getUUID());
         });
         ServerPlayerEvents.JOIN.register(player ->
                 ShareNetwork.requestPlayerCapes(player.getServer(), player));

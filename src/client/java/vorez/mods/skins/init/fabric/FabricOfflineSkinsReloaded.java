@@ -1,9 +1,7 @@
 package vorez.mods.skins.init.fabric;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
+import com.google.gson.*;
+import com.google.gson.stream.JsonReader;
 import com.mojang.authlib.GameProfile;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
@@ -27,7 +25,8 @@ import vorez.mods.skins.share.ClientSkinShare;
 import vorez.network.SmartInternetCheck;
 
 import java.io.IOException;
-import java.io.Writer;
+import java.io.StringReader;
+import java.lang.reflect.Field;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -35,9 +34,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
@@ -47,7 +44,7 @@ import java.util.concurrent.atomic.AtomicReference;
 public class FabricOfflineSkinsReloaded implements ClientModInitializer {
 
     private static final Logger LOG = LogUtils.getLogger();
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().setStrictness(Strictness.LENIENT).create();
     private static final Path CONFIG_PATH = Paths.get(".", "config", "offlineskins-reloaded.json");
     private static final Map<String, ResourceLocation> textures = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> skinAppearanceDelayUntil = new ConcurrentHashMap<>();
@@ -320,23 +317,6 @@ public class FabricOfflineSkinsReloaded implements ClientModInitializer {
         return config;
     }
 
-    public static synchronized void saveConfigFile(ConfigOptions config) {
-        if (config == null) {
-            config = new ConfigOptions().defaultOptions();
-        }
-        config.validate();
-
-        try {
-            Files.createDirectories(CONFIG_PATH.getParent());
-
-            try (Writer writer = Files.newBufferedWriter(CONFIG_PATH, StandardCharsets.UTF_8)) {
-                GSON.toJson(config, writer);
-            }
-        } catch (Exception e) {
-            LOG.error("[OfflineSkins-Reloaded] Failed to write config file.", e);
-        }
-    }
-
     public static ConfigOptions getRuntimeConfig() {
         return lastLoadedConfig;
     }
@@ -349,6 +329,46 @@ public class FabricOfflineSkinsReloaded implements ClientModInitializer {
             SmartInternetCheck.check();
         else
             SmartInternetCheck.reset();
+    }
+
+    public static synchronized void saveConfigFile(ConfigOptions config) {
+        if (config == null) {
+            config = new ConfigOptions().defaultOptions();
+        }
+        config.validate();
+
+        try {
+            Files.createDirectories(CONFIG_PATH.getParent());
+            Files.writeString(CONFIG_PATH, serializeWithComments(config), StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            LOG.error("[OfflineSkins-Reloaded] Failed to write config file.", e);
+        }
+    }
+
+    private static String serializeWithComments(ConfigOptions config) {
+        String rawJson = GSON.toJson(config);
+        String[] lines = rawJson.split("\\R");
+        List<String> outputLines = new ArrayList<>();
+
+        for (String line : lines) {
+            for (Field field : ConfigOptions.class.getDeclaredFields()) {
+                if (field.isAnnotationPresent(ConfigOptions.Comment.class)) {
+                    String keyPattern = "\"" + field.getName() + "\":";
+                    if (line.trim().startsWith(keyPattern)) {
+                        String indent = line.substring(0, line.indexOf('"'));
+                        String comment = field.getAnnotation(ConfigOptions.Comment.class).value();
+
+                        for (String commentLine : comment.split("\\R")) {
+                            outputLines.add(indent + "// " + commentLine);
+                        }
+                        break;
+                    }
+                }
+            }
+            outputLines.add(line);
+        }
+
+        return String.join(System.lineSeparator(), outputLines);
     }
 
     private static ConfigOptions loadConfigFromDisk() {
@@ -365,27 +385,23 @@ public class FabricOfflineSkinsReloaded implements ClientModInitializer {
         }
 
         try {
-            String json = Files.readString(CONFIG_PATH, StandardCharsets.UTF_8);
-            JsonObject originalJson = JsonParser.parseString(json).getAsJsonObject();
-
+            String rawContent = Files.readString(CONFIG_PATH, StandardCharsets.UTF_8);
+            JsonReader reader = new JsonReader(new StringReader(rawContent));
+            reader.setStrictness(Strictness.LENIENT);
+            JsonObject originalJson = JsonParser.parseReader(reader).getAsJsonObject();
             ConfigOptions config = GSON.fromJson(originalJson, ConfigOptions.class);
 
             if (config == null) {
                 config = new ConfigOptions().defaultOptions();
             }
 
-            config.hints();
-
             boolean changed = config.validate();
+            String expectedContent = serializeWithComments(config);
 
-            JsonObject normalizedJson = GSON.toJsonTree(config).getAsJsonObject();
+            boolean contentDiffers = !rawContent.replace("\r\n", "\n").equals(expectedContent.replace("\r\n", "\n"));
 
-            if (changed || !originalJson.equals(normalizedJson)) {
-                Files.writeString(
-                        CONFIG_PATH,
-                        GSON.toJson(normalizedJson),
-                        StandardCharsets.UTF_8
-                );
+            if (changed || contentDiffers) {
+                Files.writeString(CONFIG_PATH, expectedContent, StandardCharsets.UTF_8);
             }
 
             return config;

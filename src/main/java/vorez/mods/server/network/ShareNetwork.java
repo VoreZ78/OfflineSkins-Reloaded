@@ -9,10 +9,7 @@ import vorez.mods.server.network.capes.CapePayloadRequest;
 import vorez.mods.server.network.capes.CapePayloadResponse;
 import vorez.mods.server.network.capes.CapePayloadSync;
 import vorez.mods.server.network.capes.CapePayloadUpload;
-import vorez.mods.server.network.skins.SkinPayloadRequest;
-import vorez.mods.server.network.skins.SkinPayloadResponse;
-import vorez.mods.server.network.skins.SkinPayloadSync;
-import vorez.mods.server.network.skins.SkinPayloadUpload;
+import vorez.mods.server.network.skins.*;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentLinkedQueue;
@@ -220,6 +217,22 @@ public class ShareNetwork {
             PENDING_CAPE_REQUESTS.remove(senderId);
 
         return true;
+    }
+
+    public static boolean hasSkinRequest(UUID senderId, UUID recipientId) {
+        if (senderId == null || recipientId == null)
+            return false;
+
+        Set<UUID> recipients = PENDING_SKIN_REQUESTS.get(senderId);
+        return recipients != null && recipients.contains(recipientId);
+    }
+
+    public static boolean hasCapeRequest(UUID senderId, UUID recipientId) {
+        if (senderId == null || recipientId == null)
+            return false;
+
+        Set<UUID> recipients = PENDING_CAPE_REQUESTS.get(senderId);
+        return recipients != null && recipients.contains(recipientId);
     }
 
     public static void receiveSkin(SkinPayloadSync payload) {
