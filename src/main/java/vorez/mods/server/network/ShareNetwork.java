@@ -9,7 +9,10 @@ import vorez.mods.server.network.capes.CapePayloadRequest;
 import vorez.mods.server.network.capes.CapePayloadResponse;
 import vorez.mods.server.network.capes.CapePayloadSync;
 import vorez.mods.server.network.capes.CapePayloadUpload;
-import vorez.mods.server.network.skins.*;
+import vorez.mods.server.network.skins.SkinPayloadRequest;
+import vorez.mods.server.network.skins.SkinPayloadResponse;
+import vorez.mods.server.network.skins.SkinPayloadSync;
+import vorez.mods.server.network.skins.SkinPayloadUpload;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentLinkedQueue;
