@@ -13,7 +13,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 public class  KeyBindsAndCommands {
 
@@ -33,8 +32,7 @@ public class  KeyBindsAndCommands {
             OPEN_CONFIG = KeyBindingHelper.registerKeyBinding(
                     new KeyMapping(
                             "key.offlineskins-reloaded",
-                            InputConstants.Type.KEYSYM,
-                            GLFW.GLFW_KEY_U,
+                            InputConstants.KEY_U,
                             OfflineSkinsReloadedCategory
                     )
             );
