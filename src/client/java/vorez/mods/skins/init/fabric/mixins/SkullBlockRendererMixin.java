@@ -19,13 +19,13 @@ public abstract class SkullBlockRendererMixin {
     private static RenderType offlineSkinsResolveSkullRenderType(
             RenderType original,
             SkullBlock.Type type,
-            SkullBlockEntity blockEntity
+            SkullBlockEntity entity
     ) {
         if (type != SkullBlock.Types.PLAYER) {
             return original;
         }
 
-        ResolvableProfile resolvableProfile = blockEntity.getOwnerProfile();
+        ResolvableProfile resolvableProfile = entity.getOwnerProfile();
 
         if (resolvableProfile == null) {
             return original;

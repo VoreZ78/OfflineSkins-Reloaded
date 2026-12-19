@@ -18,14 +18,14 @@ public abstract class SkullBlockWornRendererMixin {
     @ModifyReturnValue(method = "resolveSkullRenderType", at = @At("RETURN"))
     private RenderType offlineSkinsWornPlayerHead(
             RenderType original,
-            LivingEntityRenderState livingEntityRenderState,
+            LivingEntityRenderState state,
             SkullBlock.Type type
     ) {
         if (type != SkullBlock.Types.PLAYER) {
             return original;
         }
 
-        ResolvableProfile resolvableProfile = livingEntityRenderState.wornHeadProfile;
+        ResolvableProfile resolvableProfile = state.wornHeadProfile;
 
         if (resolvableProfile == null) {
             return original;
