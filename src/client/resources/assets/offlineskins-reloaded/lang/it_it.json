@@ -112,7 +112,11 @@
   "menu.faqs.default.skin.cape.title": "Come faccio a caricare la mia skin o il mio mantello per impostazione predefinita?",
   "menu.faqs.default.skin.cape.answer": "Rinominali semplicemente usando il tuo nickname oppure attiva l'opzione Ricorda la skin selezionata o Ricorda il mantello selezionato.\n\n    Esempio:\n\n      cachedImages\\skins\\YourNickname.png \n\n    Esempio:\n\n      cachedImages\\capes\\YourNickname.png\n\n  Questa cartella può essere aperta dal menu dello spogliatoio.\n",
   "menu.faqs.cached.skin.cape.can.see.others.players.title": "Come fare in modo che gli altri giocatori vedano la mia skin o il mio mantello nella cache?",
-  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "Per permettere agli altri giocatori di vedere la tua skin o il tuo mantello nella cache, devono avere il tuo\n\n    YourSkin.png\n\n    oppure\n\n    YourCape.png\n\n nelle cartelle cachedImages.\n",
+  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "Per permettere agli altri giocatori di vedere la tua skin o il tuo mantello nella cache, tu o loro dovete attivare l'opzione Share Cached Images, oppure assegnare ai file della tua skin o del tuo mantello il tuo nome utente.\n\nTuttavia, Share Cached Images funzionerà solo se il server supporta Share System (puoi verificare il supporto di Share System del server tramite la rete di OfflineSkins Reloaded).\nSe hanno già la tua skin o il tuo mantello, devono inserire i file in una di queste cartelle:\n\n    \"skins\"\n\n      oppure\n\n    \"capes\"\n\ne rinominare ogni file con il tuo nome utente.\n\nÈ invece consigliato utilizzare Share System.\n",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.title": "Come configurare Share System sul mio server dedicato?",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer1": "Scarica per il momento la parte server della mod per Fabric (I nuovi loader saranno disponibili dopo il rilascio della versione 1.3.0)",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer2": "Oppure scarica il plugin per Paper, Purpur, Bukkit, Spigot e altri core server",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer3": "\nE inseriscilo nel server. Quando tutto sarà configurato correttamente, Share System inizierà a funzionare.\n",
   "menu.faqs.red.steve.cape.title": "Perché le skin o le mantelle degli altri giocatori vengono visualizzate come Steve rosso o come una mantella rossa con un punto esclamativo?",
   "menu.faqs.red.steve.cape.answer": "Questo accade perché altri giocatori utilizzano skin o mantelli HD.\n\nLa mod li sostituisce con una skin di Steve rosso o con un mantello rosso per ottimizzare le prestazioni della rete, ma ciò non influisce sulle immagini memorizzate nella cache.\n\nPer visualizzarli normalmente, devi autorizzare i giocatori HD nelle impostazioni della Rete di OfflineSkins Reloaded.\n",
   "menu.faqs.remember.skin.cape.title": "Perché la skin o il mantello selezionato è scomparso quando ho cambiato il mio nickname?",
@@ -164,5 +168,7 @@
   "offlineskins-reloaded.YACL.refresh.screen.t": "Aggiorna",
   "offlineskins-reloaded.narrator.for.config.button": "Apri il menu di OfflineSkins Reloaded",
   "nice.try": "Bel tentativo. Entra prima in un server!",
-  "nothing.to.share": "Il server al momento non è pubblicato e rimane in modalità giocatore singolo."
+  "nothing.to.share": "Il server al momento non è pubblicato e rimane in modalità giocatore singolo.",
+  "offlineskins-reloaded.server.link.download": "OfflineSkins Reloaded per server dedicato",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - parte server"
 }

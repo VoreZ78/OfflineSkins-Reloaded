@@ -112,7 +112,11 @@
   "menu.faqs.default.skin.cape.title": "Hur gör jag så att min skin eller mantel läses in som standard?",
   "menu.faqs.default.skin.cape.answer": "Byt helt enkelt namn på dem med ditt smeknamn eller aktivera alternativet Kom ihåg vald skin eller Kom ihåg vald mantel.\n\n    Exempel:\n\n      cachedImages\\skins\\YourNickname.png \n\n    Exempel:\n\n      cachedImages\\capes\\YourNickname.png\n\n  Den här mappen kan öppnas i omklädningsrumsmenyn.\n",
   "menu.faqs.cached.skin.cape.can.see.others.players.title": "Hur får jag andra spelare att se mitt cachade skin eller min cape?",
-  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "För att andra spelare ska kunna se ditt cachade skin eller din cape måste de ha din\n\n    YourSkin.png\n\n    eller\n\n    YourCape.png\n\n i cachedImages-mapparna.\n",
+  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "För att andra spelare ska kunna se ditt cachade skin eller din cape måste du eller de aktivera alternativet Share Cached Images, eller så måste dina skin- eller capefiler ha ditt spelarnamn som filnamn.\n\nShare Cached Images fungerar dock bara om servern stöder Share System (du kan kontrollera om servern stöder Share System via OfflineSkins Reloaded-nätverket).\nOm de redan har ditt skin eller din cape måste de placera filerna i någon av dessa mappar:\n\n    \"skins\"\n\n      eller\n\n    \"capes\"\n\noch byta namn på varje fil så att den matchar ditt spelarnamn.\n\nVi rekommenderar att du använder Share System i stället.\n",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.title": "Hur konfigurerar jag Share System på min dedikerade server?",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer1": "Ladda för närvarande ner serverdelen av modden för Fabric (Nya loaders kommer efter att version 1.3.0 har släppts)",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer2": "Eller ladda ner pluginet för Paper, Purpur, Bukkit, Spigot och andra serverkärnor",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer3": "\nPlacera det sedan på servern. När allt har konfigurerats korrekt börjar Share System fungera.\n",
   "menu.faqs.red.steve.cape.title": "Varför visas andra spelares skins eller capes som en röd Steve eller en röd cape med ett utropstecken?",
   "menu.faqs.red.steve.cape.answer": "Detta händer eftersom andra spelare använder HD-skins eller capes.\n\nModden ersätter dem med en röd Steve-skin eller en röd cape för att optimera nätverksprestandan, men detta påverkar inte cachade bilder.\n\nFör att visa dem normalt måste du tillåta HD-spelare i inställningarna för OfflineSkins Reloaded-nätverket.\n",
   "menu.faqs.remember.skin.cape.title": "Varför försvann mitt valda skin eller mantel när jag bytte smeknamn?",
@@ -164,5 +168,7 @@
   "offlineskins-reloaded.YACL.refresh.screen.t": "Uppdatera",
   "offlineskins-reloaded.narrator.for.config.button": "Öppna OfflineSkins Reloaded-menyn",
   "nice.try": "Bra försök. Anslut till en server först!",
-  "nothing.to.share": "Servern är för närvarande inte öppen och förblir i enspelarläge."
+  "nothing.to.share": "Servern är för närvarande inte öppen och förblir i enspelarläge.",
+  "offlineskins-reloaded.server.link.download": "OfflineSkins Reloaded för dedikerad server",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - serverdel"
 }

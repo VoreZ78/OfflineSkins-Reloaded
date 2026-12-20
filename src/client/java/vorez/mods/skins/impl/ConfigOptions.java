@@ -2,11 +2,13 @@ package vorez.mods.skins.impl;
 
 import vorez.mods.skins.impl.CustomServersList.CustomServersList;
 
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
 import java.util.Arrays;
 
 public class ConfigOptions {
-    public String HintDoNotMakeInvalid;
-
     public boolean shareCached;
 
     public boolean useCachedSkin;
@@ -15,18 +17,19 @@ public class ConfigOptions {
     public boolean rememberSkin;
     public boolean rememberCape;
 
-    public String HintSmartInternetCheck;
+    @Comment("Stops futile attempts to connect to image provider servers when there is no internet connection")
     public boolean smartInternetCheck;
 
-    public String HintMojang;
+    @Comment("Uses the official Minecraft skin and cape provider")
     public boolean useMojang;
-    public String HintUseDirectMojangTextureLookup;
+
+    @Comment("Uses direct texture lookup, bypassing Minecraft's session service. Can help if Minecraft's session service is replaced by a third-party service.")
     public boolean useDirectMojangTextureLookup;
 
-    public String HintCrafatar;
+    @Comment("Uses Crafatar as a fallback skin/cape provider")
     public boolean useCrafatar;
 
-    public String HintCustomServer;
+    @Comment("Custom URLs for skins and capes")
     public boolean useCustomServer;
 
     public boolean allowHTTP;
@@ -37,41 +40,36 @@ public class ConfigOptions {
     public String linkCustomServerCape;
 
     public boolean allowHDPlayers;
-    public String HintMaxHDResolution;
+
+    @Comment("The maximum resolutions of HD images from custom servers.\n128 = 128x128\n256 = 256x256\n512 = 512x512\n1024 = 1024x1024\n2048 = 2048x2048\n4096 = 4096x4096\n-1 = any")
     public int maxHDResolution;
 
-    public String HintDisablePlayerHeads;
+    @Comment("Disables the heads in the tab menu")
     public boolean disablePlayerHeads;
 
     public int appearanceDelay;
     public boolean smoothInitialization;
 
-    public String HintLogInfo;
+    @Comment("Displays warnings in the logs")
     public boolean logInfo;
 
-    public String[] copyLinks =  new String[10];
+    public String[] copyLinks = new String[10];
 
     public ConfigOptions defaultOptions() {
-        HintDoNotMakeInvalid = "Warning: Manual editing requires valid JSON. If the file contains invalid JSON, the entire configuration will be reset to default values.";
-
         shareCached = true;
 
         useCachedSkin = true;
         useCachedCape = true;
 
-        rememberSkin = false;
-        rememberCape = false;
+        rememberSkin = true;
+        rememberCape = true;
 
-        HintMojang = "Uses the official Minecraft skin and cape provider";
         useMojang = true;
-        HintUseDirectMojangTextureLookup = "Uses direct texture lookup, bypassing Minecraft's session service. Can help if Minecraft's session service is replaced by a third-party service.";
         useDirectMojangTextureLookup = false;
 
-        HintSmartInternetCheck = "Stops futile attempts to connect to image provider servers when there is no internet connection";
         smartInternetCheck = true;
 
         useCustomServer = false;
-        HintMaxHDResolution = "The maximum resolutions of HD images from custom servers. 128 = 128x128, 256 = 256x256, 512 = 512x512, 1024 =  1024x1024, 2048 =  2048x2048, 4096 = 4096x4096. -1 = any";
         maxHDResolution = 128;
 
         allowHTTP = true;
@@ -79,20 +77,16 @@ public class ConfigOptions {
 
         customServersList = CustomServersList.CUSTOM;
 
-        HintCustomServer = "Custom URLs for skins and capes";
         linkCustomServerSkin = "https://example.com/skins/%auto%";
         linkCustomServerCape = "https://example.com/capes/%auto%";
 
-        HintDisablePlayerHeads = "Disables the heads in the tab menu";
         disablePlayerHeads = false;
 
         appearanceDelay = 1000;
         smoothInitialization = true;
 
-        HintCrafatar = "Uses Crafatar as a fallback skin/cape provider";
         useCrafatar = false;
 
-        HintLogInfo = "Displays warnings in the logs";
         logInfo = true;
 
         Arrays.fill(copyLinks, "");
@@ -147,29 +141,13 @@ public class ConfigOptions {
             maxHDResolution = 128;
             any = true;
         }
-        
+
         return any;
     }
 
-    public ConfigOptions hints() {
-        HintDoNotMakeInvalid = "Warning: Manual editing requires valid JSON. If the file contains invalid JSON, the entire configuration will be reset to default values.";
-
-        HintSmartInternetCheck = "Stops futile attempts to connect to image provider servers when there is no internet connection";
-
-        HintMojang = "Uses the official Minecraft skin and cape provider";
-
-        HintUseDirectMojangTextureLookup = "Uses direct texture lookup, bypassing Minecraft's session service. Can help if Minecraft's session service is replaced by a third-party service.";
-
-        HintCrafatar = "Uses Crafatar as a fallback skin/cape provider";
-
-        HintCustomServer = "Custom URLs for skins and capes";
-
-        HintMaxHDResolution = "The maximum resolutions of HD images from custom servers. 128 = 128x128, 256 = 256x256, 512 = 512x512, 1024 = 1024x1024, 2048 = 2048x2048, 4096 = 4096x4096, -1 = any";
-
-        HintDisablePlayerHeads = "Disables the heads in the tab menu";
-
-        HintLogInfo = "Displays warnings in the logs";
-
-        return this;
+    @Retention(RetentionPolicy.RUNTIME)
+    @Target(ElementType.FIELD)
+    public @interface Comment {
+        String value();
     }
 }
