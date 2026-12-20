@@ -112,7 +112,11 @@
   "menu.faqs.default.skin.cape.title": "Hoe laat ik mijn skin of cape standaard laden?",
   "menu.faqs.default.skin.cape.answer": "Hernoem ze gewoon met je gebruikersnaam of schakel de optie Geselecteerde skin onthouden of Geselecteerde cape onthouden in.\n\n    Voorbeeld:\n\n      cachedImages\\skins\\YourNickname.png \n\n    Voorbeeld:\n\n      cachedImages\\capes\\YourNickname.png\n\n  Deze map kan worden geopend via het kleedkamermenu.\n",
   "menu.faqs.cached.skin.cape.can.see.others.players.title": "Hoe zorg ik ervoor dat andere spelers mijn skin of cape uit de cache kunnen zien?",
-  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "Om andere spelers je skin of cape uit de cache te laten zien, moeten ze jouw\n\n    YourSkin.png\n\n    of\n\n    YourCape.png\n\n in de cachedImages-mappen hebben.\n",
+  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "Om andere spelers je skin of cape uit de cache te laten zien, moeten jij of zij Share Cached Images inschakelen, of moeten je skin- of capebestanden de naam van je spelersnaam krijgen.\n\nShare Cached Images werkt echter alleen als de server Share System ondersteunt (je kunt via het OfflineSkins Reloaded-netwerk controleren of de server Share System ondersteunt).\nAls ze je skin of cape al hebben, moeten ze de bestanden in een van deze mappen plaatsen:\n\n    \"skins\"\n\n      of\n\n    \"capes\"\n\nen elk bestand hernoemen naar je spelersnaam.\n\nIn plaats daarvan wordt het gebruik van Share System aanbevolen.\n",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.title": "Hoe stel ik Share System in op mijn dedicated server?",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer1": "Download voorlopig het servergedeelte van de mod voor Fabric (Nieuwe loaders komen beschikbaar na de release van 1.3.0)",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer2": "Of download de plugin voor Paper, Purpur, Bukkit, Spigot en andere serverkernen",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer3": "\nPlaats deze vervolgens op de server. Zodra alles correct is ingesteld, werkt Share System.\n",
   "menu.faqs.red.steve.cape.title": "Waarom worden de skins of capes van andere spelers weergegeven als een rode Steve of als een rode cape met een uitroepteken?",
   "menu.faqs.red.steve.cape.answer": "Dit gebeurt omdat andere spelers HD-skins of capes gebruiken.\n\nDe mod vervangt deze door een rode Steve-skin of een rode cape om de netwerkprestaties te optimaliseren, maar dit heeft geen invloed op afbeeldingen in de cache.\n\nOm ze normaal weer te geven, moet je HD-spelers toestaan in de instellingen van het OfflineSkins Reloaded-netwerk.\n",
   "menu.faqs.remember.skin.cape.title": "Waarom verdween mijn geselecteerde skin of cape toen ik mijn naam veranderde?",
@@ -164,5 +168,7 @@
   "offlineskins-reloaded.YACL.refresh.screen.t": "Bijwerken",
   "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded-menu openen",
   "nice.try": "Leuke poging. Ga eerst naar een server!",
-  "nothing.to.share": "De server is momenteel niet opengesteld en blijft in de singleplayermodus."
+  "nothing.to.share": "De server is momenteel niet opengesteld en blijft in de singleplayermodus.",
+  "offlineskins-reloaded.server.link.download": "OfflineSkins Reloaded voor een dedicated server",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - servergedeelte"
 }

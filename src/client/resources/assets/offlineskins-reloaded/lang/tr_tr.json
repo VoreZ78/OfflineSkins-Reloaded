@@ -112,7 +112,11 @@
   "menu.faqs.default.skin.cape.title": "Skinimin veya pelerinimin varsayılan olarak yüklenmesini nasıl sağlarım?",
   "menu.faqs.default.skin.cape.answer": "Dosyaları yalnızca takma adınızı kullanarak yeniden adlandırın veya Seçili skini hatırla ya da Seçili pelerini hatırla seçeneğini açın.\n\n    Örnek:\n\n      cachedImages\\skins\\YourNickname.png \n\n    Örnek:\n\n      cachedImages\\capes\\YourNickname.png\n\n  Bu klasör giyinme odası menüsünden açılabilir.\n",
   "menu.faqs.cached.skin.cape.can.see.others.players.title": "Diğer oyuncuların önbelleğe alınmış skinimi veya pelerinimi görmesini nasıl sağlarım?",
-  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "Diğer oyuncuların önbelleğe alınmış skininizi veya pelerinizi görebilmesi için onların\n\n    YourSkin.png\n\n    veya\n\n    YourCape.png\n\n dosyalarınızın cachedImages klasörlerinde bulunması gerekir.\n",
+  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "Diğer oyuncuların önbelleğe alınmış skininizi veya pelerinizi görebilmesi için sizin ya da onların Share Cached Images seçeneğini etkinleştirmesi veya skin ve pelerin dosyalarınıza oyuncu adınızı vermeniz gerekir.\n\nAncak Share Cached Images yalnızca sunucu Share System'i destekliyorsa çalışır (sunucunun Share System desteğini OfflineSkins Reloaded ağı üzerinden kontrol edebilirsiniz).\nSkininiz veya pelerininiz zaten ellerindeyse dosyaları şu klasörlerden birine yerleştirmeleri gerekir:\n\n    \"skins\"\n\n      veya\n\n    \"capes\"\n\nve her dosyanın adını oyuncu adınıza göre değiştirmeleri gerekir.\n\nBunun yerine Share System kullanılması önerilir.\n",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.title": "Özel sunucumda Share System'i nasıl kurarım?",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer1": "Şimdilik modun Fabric için sunucu tarafı bölümünü indirin (Yeni yükleyiciler 1.3.0 sürümünden sonra yayınlanacak)",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer2": "Ya da Paper, Purpur, Bukkit, Spigot ve diğer sunucu çekirdekleri için eklentiyi indirin",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer3": "\nVe sunucuya yerleştirin. Her şey doğru şekilde ayarlandıktan sonra Share System çalışmaya başlayacaktır.\n",
   "menu.faqs.red.steve.cape.title": "Diğer oyuncuların skinleri veya pelerinleri neden kırmızı Steve ya da ünlem işaretli kırmızı pelerin olarak görünüyor?",
   "menu.faqs.red.steve.cape.answer": "Bu, diğer oyuncular HD skinler veya pelerinler kullandığı için olur.\n\nMod, ağ performansını optimize etmek için bunları kırmızı Steve skini veya kırmızı bir pelerin ile değiştirir, ancak bu önbelleğe alınmış görüntüleri etkilemez.\n\nBunları normal şekilde görüntülemek için OfflineSkins Reloaded Ağının ayarlarında HD oyunculara izin vermeniz gerekir.\n",
   "menu.faqs.remember.skin.cape.title": "Takma adımı değiştirdiğimde seçtiğim skin veya pelerin neden kayboldu?",
@@ -164,5 +168,7 @@
   "offlineskins-reloaded.YACL.refresh.screen.t": "Güncelle",
   "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded menüsünü aç",
   "nice.try": "İyi deneme. Önce bir sunucuya katıl!",
-  "nothing.to.share": "Sunucu şu anda paylaşıma açılmadı ve tek oyunculu modda kalıyor."
+  "nothing.to.share": "Sunucu şu anda paylaşıma açılmadı ve tek oyunculu modda kalıyor.",
+  "offlineskins-reloaded.server.link.download": "Özel sunucu için OfflineSkins Reloaded",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - sunucu bölümü"
 }
