@@ -18,7 +18,8 @@
       "links": {
         "modmenu.discord": "https://discord.gg/JesZkMUGen",
         "modmenu.modrinth": "https://modrinth.com/mod/offlineskins-reloaded",
-        "modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/offlineskins-reloaded"
+        "modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/offlineskins-reloaded",
+        "offlineskins-reloaded.server.link.download": "https://modrinth.com/mod/offlineskins-reloaded-server"
       },
       "update_checker": true
     }
@@ -42,13 +43,13 @@
   ],
   "depends": {
     "fabricloader": ">=0.19.3",
-    "minecraft": "26.4",
+    "minecraft": "~26.4",
     "yet_another_config_lib_v3": ">=3.9.12+26.4-fabric",
     "java": ">=25",
-    "fabric-api": ">=0.169.3+26.4"
+    "fabric-api": ">=0.170.0+26.4.1"
   },
   "recommends": {
-    "modmenu": ">=22.0.0-rc.1",
+    "modmenu": ">=22.0.0-rc.3",
     "yet_another_config_lib_v3": ">=3.9.12+26.4-fabric"
   }
 }

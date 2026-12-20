@@ -112,7 +112,11 @@
   "menu.faqs.default.skin.cape.title": "スキンやケープをデフォルトで読み込むにはどうすればよいですか？",
   "menu.faqs.default.skin.cape.answer": "ニックネームを使ってファイル名を変更するか、選択したスキンを記憶 または 選択したケープを記憶 オプションをオンにしてください。\n\n    例:\n\n      cachedImages\\skins\\YourNickname.png \n\n    例:\n\n      cachedImages\\capes\\YourNickname.png\n\n  このフォルダは更衣室メニューから開くことができます。\n",
   "menu.faqs.cached.skin.cape.can.see.others.players.title": "他のプレイヤーにキャッシュされた自分のスキンやマントを見せるには？",
-  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "他のプレイヤーにキャッシュされたあなたのスキンやマントを見せるには、あなたの\n\n    YourSkin.png\n\n    または\n\n    YourCape.png\n\n がcachedImagesフォルダーに必要です。\n",
+  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "他のプレイヤーにキャッシュされたあなたのスキンやマントを見せるには、あなたまたは他のプレイヤーが「Share Cached Images」を有効にするか、スキンやマントのファイル名をあなたのプレイヤー名にする必要があります。\n\nただし、「Share Cached Images」はサーバーがShare Systemに対応している場合にのみ機能します（OfflineSkins Reloadedネットワークを通じて、サーバーのShare System対応状況を確認できます）。\nすでにあなたのスキンやマントを持っている場合は、ファイルを次のいずれかのフォルダーに配置する必要があります。\n\n    \"skins\"\n\n      または\n\n    \"capes\"\n\nそして、それぞれのファイル名をあなたのプレイヤー名に変更してください。\n\n代わりにShare Systemを使用することをおすすめします。\n",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.title": "専用サーバーでShare Systemを設定するには？",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer1": "現在はFabric用のMODのサーバー側部分をダウンロードしてください（新しいローダーは1.3.0のリリース後に公開されます）",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer2": "または、Paper、Purpur、Bukkit、Spigotなどのサーバーコア用プラグインをダウンロードしてください",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer3": "\nそしてサーバーに導入してください。すべて正しく設定されると、Share Systemが動作を開始します。\n",
   "menu.faqs.red.steve.cape.title": "他のプレイヤーのスキンやマントが赤いスティーブ、または感嘆符の付いた赤いマントとして表示されるのはなぜですか？",
   "menu.faqs.red.steve.cape.answer": "これは、他のプレイヤーがHDスキンやマントを使用しているために発生します。\n\nModはネットワークパフォーマンスを最適化するため、それらを赤いスティーブのスキンまたは赤いマントに置き換えますが、キャッシュされた画像には影響しません。\n\n通常どおり表示するには、OfflineSkins Reloaded ネットワークの設定でHDプレイヤーを許可する必要があります。\n",
   "menu.faqs.remember.skin.cape.title": "ニックネームを変更したら、選択したスキンやケープが消えたのはなぜですか？",
@@ -164,5 +168,7 @@
   "offlineskins-reloaded.YACL.refresh.screen.t": "更新",
   "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded メニューを開く",
   "nice.try": "いい試みです。まずサーバーに参加してください！",
-  "nothing.to.share": "サーバーは現在公開されておらず、シングルプレイモードのままです。"
+  "nothing.to.share": "サーバーは現在公開されておらず、シングルプレイモードのままです。",
+  "offlineskins-reloaded.server.link.download": "専用サーバー向け OfflineSkins Reloaded",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - サーバー側部分"
 }
