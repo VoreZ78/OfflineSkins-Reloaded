@@ -112,7 +112,11 @@
   "menu.faqs.default.skin.cape.title": "Як зробити так, щоб мій скін або плащ завантажувався за замовчуванням?",
   "menu.faqs.default.skin.cape.answer": "Просто перейменуйте їх, використовуючи свій нікнейм, або увімкніть опцію Запам’ятовувати вибраний скин чи Запам’ятовувати вибраний плащ.\n\n    Приклад:\n\n      cachedImages\\skins\\YourNickname.png \n\n    Приклад:\n\n      cachedImages\\capes\\YourNickname.png\n\n  Цю папку можна відкрити в меню примірочної.\n",
   "menu.faqs.cached.skin.cape.can.see.others.players.title": "Як зробити так, щоб інші гравці бачили мій кешований скін або плащ?",
-  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "Щоб інші гравці бачили ваш кешований скін або плащ, у них має бути ваш\n\n    YourSkin.png\n\n    або\n\n    YourCape.png\n\n у папках cachedImages.\n",
+  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "Щоб інші гравці бачили ваш кешований скін або плащ, ви або вони маєте ввімкнути параметр Share Cached Images або назвати файли зі скіном чи плащем відповідно до вашого нікнейму.\n\nОднак Share Cached Images працюватиме лише тоді, коли сервер підтримує Share System (перевірити підтримку Share System сервером можна через мережу OfflineSkins Reloaded).\nЯкщо вони вже мають ваш скін або плащ, їм потрібно розмістити файли в одній із цих папок:\n\n    \"skins\"\n\n      або\n\n    \"capes\"\n\nі перейменувати кожен файл відповідно до вашого нікнейму.\n\nНатомість рекомендується використовувати Share System.\n",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.title": "Як налаштувати Share System на своєму виділеному сервері?",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer1": "Поки що завантажте серверну частину мода для Fabric (Нові завантажувачі з’являться після виходу версії 1.3.0)",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer2": "Або завантажте плагін для Paper, Purpur, Bukkit, Spigot та інших серверних ядер",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer3": "\nІ розмістіть його на сервері. Після правильного налаштування Share System почне працювати.\n",
   "menu.faqs.red.steve.cape.title": "Чому скіни або плащі інших гравців відображаються як червоний Стів або червоний плащ зі знаком оклику?",
   "menu.faqs.red.steve.cape.answer": "Це відбувається тому, що інші гравці використовують HD-скіни або плащі.\n\nМод замінює їх на скін червоного Стіва або червоний плащ, щоб оптимізувати продуктивність мережі, але це не впливає на зображення в кеші.\n\nЩоб відображати їх нормально, потрібно дозволити HD-гравців у налаштуваннях Мережі OfflineSkins Reloaded.\n",
   "menu.faqs.remember.skin.cape.title": "Чому вибраний мною скін або плащ зник після зміни нікнейму?",
@@ -164,5 +168,7 @@
   "offlineskins-reloaded.YACL.refresh.screen.t": "Оновити",
   "offlineskins-reloaded.narrator.for.config.button": "Відкрити меню OfflineSkins Reloaded",
   "nice.try": "Гарна спроба. Спочатку приєднайтеся до сервера!",
-  "nothing.to.share": "Сервер наразі не відкрито, тому він залишається в режимі одиночної гри."
+  "nothing.to.share": "Сервер наразі не відкрито, тому він залишається в режимі одиночної гри.",
+  "offlineskins-reloaded.server.link.download": "OfflineSkins Reloaded для виділеного сервера",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - серверна частина"
 }

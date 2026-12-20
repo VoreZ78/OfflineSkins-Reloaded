@@ -5,13 +5,13 @@ import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.*;
 import dev.isxander.yacl3.gui.controllers.LabelController;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Player;
 import org.slf4j.Logger;
 import vorez.lib.SimpleShareSystem;
@@ -906,6 +906,56 @@ public final class YaclSettings {
                         .build()
                 )
                 .group(OptionGroup.createBuilder()
+                        .name(Component.translatable("menu.faqs.how.to.setup.share-system.on.dedicated-server.title"))
+                        .collapsed(true)
+                        .option(Option.<Component>createBuilder()
+                                .name(Component.empty())
+                                .description(OptionDescription.EMPTY)
+                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.how.to.setup.share-system.on.dedicated-server.answer1")))
+                                .customController(LabelController::new)
+                                .build()
+                        )
+                        .option(ButtonOption.createBuilder()
+                                .name(Component.translatable("Modrinth.server.offlineskins-reloaded"))
+                                .text(Component.literal(""))
+                                .description(OptionDescription.of(Component.translatable("menu.faqs.modrinth.answer")))
+                                .action((screen, option) ->
+                                        ConfirmLinkScreen.confirmLinkNow(
+                                                screen,
+                                                "https://modrinth.com/mod/offlineskins-reloaded-server",
+                                                true
+                                        ))
+                                .build()
+                        )
+                        .option(Option.<Component>createBuilder()
+                                .name(Component.empty())
+                                .description(OptionDescription.EMPTY)
+                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.how.to.setup.share-system.on.dedicated-server.answer2")))
+                                .customController(LabelController::new)
+                                .build()
+                        )
+                        .option(ButtonOption.createBuilder()
+                                .name(Component.translatable("Modrinth.server.offlineskins-reloaded"))
+                                .text(Component.literal(""))
+                                .description(OptionDescription.of(Component.translatable("menu.faqs.modrinth.answer")))
+                                .action((screen, option) ->
+                                        ConfirmLinkScreen.confirmLinkNow(
+                                                screen,
+                                                "https://modrinth.com/mod/offlineskins-reloaded",
+                                                true
+                                        ))
+                                .build()
+                        )
+                        .option(Option.<Component>createBuilder()
+                                .name(Component.empty())
+                                .description(OptionDescription.EMPTY)
+                                .stateManager(StateManager.createImmutable(Component.translatable("menu.faqs.how.to.setup.share-system.on.dedicated-server.answer3")))
+                                .customController(LabelController::new)
+                                .build()
+                        )
+                        .build()
+                )
+                .group(OptionGroup.createBuilder()
                         .name(Component.translatable("menu.faqs.red.steve.cape.title"))
                         .collapsed(true)
                         .option(Option.<Component>createBuilder()
@@ -973,6 +1023,18 @@ public final class YaclSettings {
                                         ConfirmLinkScreen.confirmLinkNow(
                                                 screen,
                                                 "https://modrinth.com/mod/offlineskins-reloaded",
+                                                true
+                                        ))
+                                .build()
+                        )
+                        .option(ButtonOption.createBuilder()
+                                .name(Component.translatable("Modrinth.server.offlineskins-reloaded"))
+                                .text(Component.literal(""))
+                                .description(OptionDescription.of(Component.translatable("menu.faqs.modrinth.answer")))
+                                .action((screen, option) ->
+                                        ConfirmLinkScreen.confirmLinkNow(
+                                                screen,
+                                                "https://modrinth.com/mod/offlineskins-reloaded-server",
                                                 true
                                         ))
                                 .build()

@@ -112,7 +112,11 @@
   "menu.faqs.default.skin.cape.title": "Jak nastavím, aby se můj skin nebo plášť načítal ve výchozím nastavení?",
   "menu.faqs.default.skin.cape.answer": "Jednoduše je přejmenujte pomocí své přezdívky nebo zapněte možnost Zapamatovat vybraný skin či Zapamatovat vybraný plášť.\n\n    Příklad:\n\n      cachedImages\\skins\\YourNickname.png \n\n    Příklad:\n\n      cachedImages\\capes\\YourNickname.png\n\n  Tuto složku lze otevřít v nabídce šatny.\n",
   "menu.faqs.cached.skin.cape.can.see.others.players.title": "Jak zařídit, aby ostatní hráči viděli můj skin nebo plášť z mezipaměti?",
-  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "Aby ostatní hráči viděli váš skin nebo plášť z mezipaměti, musí mít váš\n\n    YourSkin.png\n\n    nebo\n\n    YourCape.png\n\n v adresářích cachedImages.\n",
+  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "Aby ostatní hráči viděli váš skin nebo plášť z mezipaměti, musíte vy nebo oni zapnout možnost Share Cached Images, případně pojmenovat soubory se skinem nebo pláštěm podle vaší přezdívky.\n\nShare Cached Images však bude fungovat pouze v případě, že server podporuje Share System (podporu Share System na serveru můžete ověřit prostřednictvím sítě OfflineSkins Reloaded).\nPokud už váš skin nebo plášť mají, musí soubory umístit do jedné z těchto složek:\n\n    \"skins\"\n\n      nebo\n\n    \"capes\"\n\na každý soubor přejmenovat podle vaší přezdívky.\n\nMísto toho doporučujeme používat Share System.\n",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.title": "Jak nastavit Share System na mém dedikovaném serveru?",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer1": "Zatím si stáhněte serverovou část modu pro Fabric (Nové loadery budou k dispozici po vydání verze 1.3.0)",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer2": "Nebo si stáhněte plugin pro Paper, Purpur, Bukkit, Spigot a další serverová jádra",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer3": "\nA umístěte jej na server. Jakmile bude vše správně nastaveno, Share System začne fungovat.\n",
   "menu.faqs.red.steve.cape.title": "Proč se skiny nebo pláště ostatních hráčů zobrazují jako červený Steve nebo červený plášť s vykřičníkem?",
   "menu.faqs.red.steve.cape.answer": "K tomu dochází proto, že ostatní hráči používají HD skiny nebo pláště.\n\nMod je nahrazuje červeným Stevem nebo červeným pláštěm, aby optimalizoval výkon sítě, ale nemá to vliv na obrázky uložené v mezipaměti.\n\nChcete-li je zobrazit normálně, musíte povolit HD hráče v nastavení Sítě OfflineSkins Reloaded.\n",
   "menu.faqs.remember.skin.cape.title": "Proč můj vybraný skin nebo plášť zmizel po změně přezdívky?",
@@ -164,5 +168,7 @@
   "offlineskins-reloaded.YACL.refresh.screen.t": "Aktualizovat",
   "offlineskins-reloaded.narrator.for.config.button": "Otevřít nabídku OfflineSkins Reloaded",
   "nice.try": "Hezký pokus. Nejprve se připoj k serveru!",
-  "nothing.to.share": "Server momentálně není zpřístupněn a zůstává v režimu pro jednoho hráče."
+  "nothing.to.share": "Server momentálně není zpřístupněn a zůstává v režimu pro jednoho hráče.",
+  "offlineskins-reloaded.server.link.download": "OfflineSkins Reloaded pro dedikovaný server",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - serverová část"
 }
