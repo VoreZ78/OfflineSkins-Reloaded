@@ -60,7 +60,9 @@ This prevents duplicate profile requests for the same UUID and improves texture 
 
 ### FAQ Menu
 
-Nothing for now. The changes are coming soon when 1.3.0 releases
+Updated FAQ Menu for this pre-release
+
+- Added guide for Share System on Dedicated servers
 
 ---
 

@@ -112,7 +112,11 @@
   "menu.faqs.default.skin.cape.title": "Skinimi və ya plaşımı standart olaraq necə yükləyə bilərəm?",
   "menu.faqs.default.skin.cape.answer": "Sadəcə onları ləqəbinizlə adlandırın və ya Seçilmiş skini yadda saxla və ya Seçilmiş plaşı yadda saxla seçimini aktiv edin.\n\n    Nümunə:\n\n      cachedImages\\skins\\YourNickname.png \n\n    Nümunə:\n\n      cachedImages\\capes\\YourNickname.png\n\n  Bu qovluq geyim otağı menyusundan açıla bilər.\n",
   "menu.faqs.cached.skin.cape.can.see.others.players.title": "Digər oyunçular mənim keşlənmiş skinimi və ya capemi necə görə bilər?",
-  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "Digər oyunçuların sizin keşlənmiş skininizi və ya pelerinizi görməsi üçün onlarda sizin\n\n    YourSkin.png\n\n    və ya\n\n    YourCape.png\n\n fayllarınız cachedImages qovluqlarında olmalıdır.\n",
+  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "Digər oyunçuların sizin keşlənmiş skininizi və ya pelerinizi görməsi üçün siz və ya onlar «Share Cached Images» seçimini aktiv etməli, yaxud skin və ya pelerin fayllarınızın adını oyunçu ləqəbinizə uyğun qoymalısınız.\n\nLakin «Share Cached Images» yalnız server Share System funksiyasını dəstəklədikdə işləyəcək (OfflineSkins Reloaded Şəbəkəsi vasitəsilə serverin Share System funksiyasını yoxlaya bilərsiniz).\nƏgər onlarda skin və ya pelerin faylınız artıq varsa, həmin faylları aşağıdakı qovluqlardan birinə yerləşdirməlidirlər:\n\n    \"skins\"\n\n      və ya\n\n    \"capes\"\n\nvə hər faylın adını oyunçu ləqəbinizə uyğun dəyişməlidirlər.\n\nBunun əvəzinə Share System istifadə etmək tövsiyə olunur.\n",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.title": "Dedicated Server-də Share System-i necə quraşdırmaq olar?",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer1": "İndilik modun Fabric üçün server tərəfli hissəsini endirin (Yeni yükləyicilər 1.3.0 buraxıldıqdan sonra təqdim olunacaq)",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer2": "Və ya Paper, Purpur, Bukkit, Spigot və digər server nüvələri üçün plaqini endirin",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer3": "\nVə onu serverə yerləşdirin. Hər şey düzgün qurulduqdan sonra Share System işləməyə başlayacaq.\n",
   "menu.faqs.red.steve.cape.title": "Niyə digər oyunçuların skinləri və ya pelerinləri qırmızı Stiv və ya nida işarəsi olan qırmızı pelerin kimi göstərilir?",
   "menu.faqs.red.steve.cape.answer": "Bu, digər oyunçuların HD skinlərdən və ya pelerinlərdən istifadə etməsi səbəbindən baş verir.\n\nMod onları şəbəkə performansını optimallaşdırmaq üçün qırmızı Stiv skini və ya qırmızı pelerinlə əvəz edir, lakin bu, keşlənmiş şəkillərə təsir etmir.\n\nOnları normal göstərmək üçün OfflineSkins Reloaded Şəbəkəsinin ayarlarında HD oyunçulara icazə verməlisiniz.\n",
   "menu.faqs.remember.skin.cape.title": "Niyə ləqəbimi dəyişəndə seçdiyim skin və ya cape yoxa çıxdı?",
@@ -164,5 +168,7 @@
   "offlineskins-reloaded.YACL.refresh.screen.t": "Yenilə",
   "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded menyusunu aç",
   "nice.try": "Yaxşı cəhd. Əvvəlcə serverə qoşul!",
-  "nothing.to.share": "Server hazırda yayımlanmayıb və tək oyunçu rejimində qalır."
+  "nothing.to.share": "Server hazırda yayımlanmayıb və tək oyunçu rejimində qalır.",
+  "offlineskins-reloaded.server.link.download": "OfflineSkins Reloaded ayrılmış server üçün",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - server hissəsi"
 }

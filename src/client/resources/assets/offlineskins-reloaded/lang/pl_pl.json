@@ -112,7 +112,11 @@
   "menu.faqs.default.skin.cape.title": "Jak sprawić, aby moja skórka lub peleryna ładowała się domyślnie?",
   "menu.faqs.default.skin.cape.answer": "Po prostu zmień ich nazwę, używając swojego nicku, albo włącz opcję Zapamiętaj wybraną skórkę lub Zapamiętaj wybraną pelerynę.\n\n    Przykład:\n\n      cachedImages\\skins\\YourNickname.png \n\n    Przykład:\n\n      cachedImages\\capes\\YourNickname.png\n\n  Ten folder można otworzyć w menu garderoby.\n",
   "menu.faqs.cached.skin.cape.can.see.others.players.title": "Jak sprawić, aby inni gracze widzieli moją skórkę lub pelerynę z pamięci podręcznej?",
-  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "Aby inni gracze widzieli Twoją skórkę lub pelerynę z pamięci podręcznej, muszą mieć Twój\n\n    YourSkin.png\n\n    lub\n\n    YourCape.png\n\n w folderach cachedImages.\n",
+  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "Aby inni gracze mogli zobaczyć Twoją skórkę lub pelerynę z pamięci podręcznej, Ty lub oni musicie włączyć opcję Share Cached Images albo nadać plikom skórki lub peleryny nazwę zgodną z Twoim nickiem.\n\nShare Cached Images będzie jednak działać tylko wtedy, gdy serwer obsługuje Share System (możesz sprawdzić obsługę Share System przez serwer za pośrednictwem sieci OfflineSkins Reloaded).\nJeśli mają już Twoją skórkę lub pelerynę, muszą umieścić pliki w jednym z tych folderów:\n\n    \"skins\"\n\n      lub\n\n    \"capes\"\n\ni zmienić nazwę każdego pliku na Twój nick.\n\nZamiast tego zalecamy korzystanie z Share System.\n",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.title": "Jak skonfigurować Share System na moim serwerze dedykowanym?",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer1": "Na razie pobierz serwerową część moda dla Fabric (Nowe loadery będą dostępne po wydaniu wersji 1.3.0)",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer2": "Lub pobierz plugin dla Paper, Purpur, Bukkit, Spigot i innych rdzeni serwerów",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer3": "\nNastępnie umieść go na serwerze. Gdy wszystko zostanie poprawnie skonfigurowane, Share System zacznie działać.\n",
   "menu.faqs.red.steve.cape.title": "Dlaczego skiny lub peleryny innych graczy są wyświetlane jako czerwony Steve lub czerwona peleryna z wykrzyknikiem?",
   "menu.faqs.red.steve.cape.answer": "Dzieje się tak, ponieważ inni gracze używają skinów lub peleryn HD.\n\nMod zastępuje je czerwonym Stevem lub czerwoną peleryną, aby zoptymalizować wydajność sieci, ale nie ma to wpływu na obrazy zapisane w pamięci podręcznej.\n\nAby wyświetlać je normalnie, musisz zezwolić graczom HD w ustawieniach Sieci OfflineSkins Reloaded.\n",
   "menu.faqs.remember.skin.cape.title": "Dlaczego mój wybrany skin lub peleryna zniknęły po zmianie nicku?",
@@ -164,5 +168,7 @@
   "offlineskins-reloaded.YACL.refresh.screen.t": "Aktualizuj",
   "offlineskins-reloaded.narrator.for.config.button": "Otwórz menu OfflineSkins Reloaded",
   "nice.try": "Niezła próba. Najpierw dołącz do serwera!",
-  "nothing.to.share": "Serwer nie został obecnie udostępniony i pozostaje w trybie dla jednego gracza."
+  "nothing.to.share": "Serwer nie został obecnie udostępniony i pozostaje w trybie dla jednego gracza.",
+  "offlineskins-reloaded.server.link.download": "OfflineSkins Reloaded dla serwera dedykowanego",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - część serwerowa"
 }

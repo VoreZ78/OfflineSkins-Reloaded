@@ -112,7 +112,11 @@
   "menu.faqs.default.skin.cape.title": "Comment faire charger mon skin ou ma cape par défaut ?",
   "menu.faqs.default.skin.cape.answer": "Il vous suffit de les renommer avec votre pseudo ou d’activer l’option Mémoriser le skin sélectionné ou Mémoriser la cape sélectionnée.\n\n    Exemple :\n\n      cachedImages\\skins\\YourNickname.png \n\n    Exemple :\n\n      cachedImages\\capes\\YourNickname.png\n\n  Ce dossier peut être ouvert depuis le menu de la cabine d’essayage.\n",
   "menu.faqs.cached.skin.cape.can.see.others.players.title": "Comment faire pour que les autres joueurs voient mon skin ou ma cape en cache ?",
-  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "Pour que les autres joueurs voient votre skin ou votre cape en cache, ils doivent avoir votre\n\n    YourSkin.png\n\n    ou\n\n    YourCape.png\n\n dans les dossiers cachedImages.\n",
+  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "Pour que les autres joueurs puissent voir votre skin ou votre cape en cache, vous ou eux devez activer l’option Share Cached Images, ou bien nommer vos fichiers de skin ou de cape avec votre pseudonyme.\n\nCependant, Share Cached Images ne fonctionnera que si le serveur prend en charge Share System (vous pouvez vérifier la prise en charge de Share System par le serveur via le réseau OfflineSkins Reloaded).\nS’ils possèdent déjà votre skin ou votre cape, ils doivent placer les fichiers dans l’un de ces dossiers :\n\n    \"skins\"\n\n      ou\n\n    \"capes\"\n\net renommer chaque fichier avec votre pseudonyme.\n\nIl est plutôt recommandé d’utiliser Share System.\n",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.title": "Comment configurer Share System sur mon serveur dédié ?",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer1": "Téléchargez pour le moment la partie serveur du mod pour Fabric (Les nouveaux loaders seront disponibles après la sortie de la version 1.3.0)",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer2": "Ou téléchargez le plugin pour Paper, Purpur, Bukkit, Spigot et les autres cœurs de serveur",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer3": "\nEt placez-le sur le serveur. Une fois que tout est correctement configuré, Share System commencera à fonctionner.\n",
   "menu.faqs.red.steve.cape.title": "Pourquoi les skins ou capes des autres joueurs s’affichent-ils comme un Steve rouge ou comme une cape rouge avec un point d’exclamation ?",
   "menu.faqs.red.steve.cape.answer": "Cela se produit parce que d’autres joueurs utilisent des skins ou des capes HD.\n\nLe mod les remplace par un Steve rouge ou par une cape rouge afin d’optimiser les performances du réseau, mais cela n’affecte pas les images en cache.\n\nPour les afficher normalement, vous devez autoriser les joueurs HD dans les paramètres du Réseau OfflineSkins Reloaded.\n",
   "menu.faqs.remember.skin.cape.title": "Pourquoi le skin ou la cape que j’avais sélectionné(e) a disparu lorsque j’ai changé de pseudo ?",
@@ -164,5 +168,7 @@
   "offlineskins-reloaded.YACL.refresh.screen.t": "Mettre à jour",
   "offlineskins-reloaded.narrator.for.config.button": "Ouvrir le menu OfflineSkins Reloaded",
   "nice.try": "Bien essayé. Rejoins d’abord un serveur !",
-  "nothing.to.share": "Le serveur n’est actuellement pas ouvert et reste en mode solo."
+  "nothing.to.share": "Le serveur n’est actuellement pas ouvert et reste en mode solo.",
+  "offlineskins-reloaded.server.link.download": "OfflineSkins Reloaded pour serveur dédié",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - partie serveur"
 }
