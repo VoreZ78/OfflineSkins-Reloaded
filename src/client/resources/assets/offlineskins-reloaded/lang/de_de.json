@@ -112,7 +112,11 @@
   "menu.faqs.default.skin.cape.title": "Wie lasse ich meinen Skin oder Umhang standardmäßig laden?",
   "menu.faqs.default.skin.cape.answer": "Benenne sie einfach mit deinem Spielernamen um oder aktiviere die Option Ausgewählten Skin merken oder Ausgewählten Umhang merken.\n\n    Beispiel:\n\n      cachedImages\\skins\\YourNickname.png \n\n    Beispiel:\n\n      cachedImages\\capes\\YourNickname.png\n\n  Dieser Ordner kann im Ankleidezimmer-Menü geöffnet werden.\n",
   "menu.faqs.cached.skin.cape.can.see.others.players.title": "Wie können andere Spieler meinen gecachten Skin oder Umhang sehen?",
-  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "Damit andere Spieler deinen gecachten Skin oder Umhang sehen können, müssen sie deine\n\n    YourSkin.png\n\n    oder\n\n    YourCape.png\n\n in den cachedImages-Ordnern haben.\n",
+  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "Damit andere Spieler deinen zwischengespeicherten Skin oder Umhang sehen können, musst entweder du oder müssen sie die Option Share Cached Images aktivieren oder deine Skin- bzw. Umhangdateien nach deinem Spielernamen benennen.\n\nShare Cached Images funktioniert jedoch nur, wenn der Server Share System unterstützt (du kannst die Share-System-Unterstützung des Servers über das OfflineSkins Reloaded-Netzwerk überprüfen).\nWenn sie deinen Skin oder Umhang bereits haben, müssen sie die Dateien in einem dieser Ordner ablegen:\n\n    \"skins\"\n\n      oder\n\n    \"capes\"\n\nund jede Datei nach deinem Spielernamen umbenennen.\n\nStattdessen wird empfohlen, Share System zu verwenden.\n",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.title": "Wie richte ich Share System auf meinem Dedicated Server ein?",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer1": "Lade vorerst den serverseitigen Teil des Mods für Fabric herunter (Neue Loader werden nach der Veröffentlichung von Version 1.3.0 verfügbar sein)",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer2": "Oder lade das Plugin für Paper, Purpur, Bukkit, Spigot und andere Server-Kerne herunter",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer3": "\nUnd installiere es auf dem Server. Sobald alles richtig eingerichtet ist, funktioniert Share System.\n",
   "menu.faqs.red.steve.cape.title": "Warum werden die Skins oder Umhänge anderer Spieler als roter Steve oder als roter Umhang mit einem Ausrufezeichen angezeigt?",
   "menu.faqs.red.steve.cape.answer": "Dies geschieht, weil andere Spieler HD-Skins oder -Umhänge verwenden.\n\nDas Mod ersetzt sie durch einen roten Steve-Skin oder einen roten Umhang, um die Netzwerkleistung zu optimieren, aber dies hat keine Auswirkungen auf zwischengespeicherte Bilder.\n\nUm sie normal anzuzeigen, musst du HD-Spielern in den Einstellungen des OfflineSkins Reloaded-Netzwerks die Verwendung erlauben.\n",
   "menu.faqs.remember.skin.cape.title": "Warum ist mein ausgewählter Skin oder Umhang verschwunden, als ich meinen Spielernamen geändert habe?",
@@ -164,5 +168,7 @@
   "offlineskins-reloaded.YACL.refresh.screen.t": "Aktualisieren",
   "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded-Menü öffnen",
   "nice.try": "Netter Versuch. Tritt zuerst einem Server bei!",
-  "nothing.to.share": "Der Server ist derzeit nicht freigegeben und bleibt im Einzelspielermodus."
+  "nothing.to.share": "Der Server ist derzeit nicht freigegeben und bleibt im Einzelspielermodus.",
+  "offlineskins-reloaded.server.link.download": "OfflineSkins Reloaded für dedizierte Server",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - Serverteil"
 }

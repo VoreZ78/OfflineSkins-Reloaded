@@ -197,7 +197,7 @@ public class SimpleShareSystem {
 
     private static final ScheduledExecutorService CHUNK_SCHEDULER =
             Executors.newSingleThreadScheduledExecutor(r -> {
-                Thread t = new Thread(r, "OfflineSkins-Chunk-Sender");
+                Thread t = new Thread(r, "OfflineSkins-Reloaded-Chunk-Sender");
                 t.setDaemon(true);
                 return t;
             });

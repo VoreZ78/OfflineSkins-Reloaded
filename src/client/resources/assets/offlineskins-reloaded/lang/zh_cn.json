@@ -112,7 +112,11 @@
   "menu.faqs.default.skin.cape.title": "如何让我的皮肤或披风默认加载？",
   "menu.faqs.default.skin.cape.answer": "只需使用你的昵称重命名它们，或者开启 记住已选择的皮肤 或 记住已选择的披风 选项。\n\n    示例：\n\n      cachedImages\\skins\\YourNickname.png \n\n    示例：\n\n      cachedImages\\capes\\YourNickname.png\n\n  可以在更衣室菜单中打开此文件夹。\n",
   "menu.faqs.cached.skin.cape.can.see.others.players.title": "如何让其他玩家看到我缓存的皮肤或披风？",
-  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "要让其他玩家看到你缓存的皮肤或披风，他们必须有你的\n\n    YourSkin.png\n\n    或\n\n    YourCape.png\n\n 文件，并将其放在 cachedImages 文件夹中。\n",
+  "menu.faqs.cached.skin.cape.can.see.others.players.answer": "要让其他玩家看到你缓存的皮肤或披风，你或他们必须启用 Share Cached Images 选项，或者将你的皮肤或披风文件命名为你的玩家昵称。\n\n不过，Share Cached Images 只有在服务器支持 Share System 时才会生效（你可以通过 OfflineSkins Reloaded 网络检查服务器是否支持 Share System）。\n如果他们已经拥有你的皮肤或披风文件，则需要将文件放入以下文件夹之一：\n\n    \"skins\"\n\n      或\n\n    \"capes\"\n\n并将每个文件重命名为你的玩家昵称。\n\n建议改为使用 Share System。\n",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.title": "如何在我的专用服务器上设置 Share System？",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer1": "目前请下载适用于Fabric的模组服务端部分（新的加载器将在1.3.0版本发布后推出）",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer2": "或者下载适用于Paper、Purpur、Bukkit、Spigot及其他服务端核心的插件",
+  "menu.faqs.how.to.setup.share-system.on.dedicated-server.answer3": "\n并将其放到服务器上。所有内容正确配置后，Share System就会开始运行。\n",
   "menu.faqs.red.steve.cape.title": "为什么其他玩家的皮肤或披风会显示为红色史蒂夫或带感叹号的红色披风？",
   "menu.faqs.red.steve.cape.answer": "这是因为其他玩家使用了 HD 皮肤或披风。\n\nMod 会将它们替换为红色史蒂夫皮肤或红色披风，以优化网络性能，但这不会影响缓存的图片。\n\n要正常显示它们，你必须在 OfflineSkins Reloaded 网络设置中允许 HD 玩家。\n",
   "menu.faqs.remember.skin.cape.title": "为什么我更改昵称后，选择的皮肤或披风消失了？",
@@ -164,5 +168,7 @@
   "offlineskins-reloaded.YACL.refresh.screen.t": "更新",
   "offlineskins-reloaded.narrator.for.config.button": "打开 OfflineSkins Reloaded 菜单",
   "nice.try": "不错的尝试。请先加入一个服务器！",
-  "nothing.to.share": "服务器目前尚未开放，仍处于单人游戏模式。"
+  "nothing.to.share": "服务器目前尚未开放，仍处于单人游戏模式。",
+  "offlineskins-reloaded.server.link.download": "适用于专用服务器的 OfflineSkins Reloaded",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - 服务器部分"
 }
