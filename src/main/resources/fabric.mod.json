@@ -46,7 +46,7 @@
     "minecraft": "1.21.11",
     "yet_another_config_lib_v3": ">=3.8.2+1.21.11-fabric",
     "java": ">=21",
-    "fabric-api": ">=0.141.3+1.21.10"
+    "fabric-api": ">=0.141.3+1.21.11"
   },
   "recommends": {
     "modmenu": ">=17.0.1",
