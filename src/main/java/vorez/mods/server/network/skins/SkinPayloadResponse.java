@@ -9,16 +9,16 @@ import net.minecraft.resources.Identifier;
 
 import java.util.UUID;
 
-public record SkinPayloadResponse(UUID recipientId, byte[] data) implements CustomPacketPayload {
+public record SkinPayloadResponse(UUID recipientId, int index, int totalChunks, byte[] data) implements CustomPacketPayload {
     public static final Type<SkinPayloadResponse> TYPE =
             new Type<>(Identifier.fromNamespaceAndPath("offlineskins-reloaded", "skin_response"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, SkinPayloadResponse> CODEC =
             StreamCodec.composite(
-                    UUIDUtil.STREAM_CODEC,
-                    SkinPayloadResponse::recipientId,
-                    ByteBufCodecs.BYTE_ARRAY,
-                    SkinPayloadResponse::data,
+                    UUIDUtil.STREAM_CODEC, SkinPayloadResponse::recipientId,
+                    ByteBufCodecs.VAR_INT, SkinPayloadResponse::index,
+                    ByteBufCodecs.VAR_INT, SkinPayloadResponse::totalChunks,
+                    ByteBufCodecs.BYTE_ARRAY, SkinPayloadResponse::data,
                     SkinPayloadResponse::new
             );
 

@@ -91,6 +91,7 @@ import groovy.json.JsonSlurper
 tasks.register('serverJar', Jar) {
     dependsOn classes
     archiveBaseName.set("${project.archives_base_name}-server")
+    archiveVersion.set(project.version.toString())
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
     from(sourceSets.main.output) {
