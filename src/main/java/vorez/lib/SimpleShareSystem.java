@@ -5,9 +5,15 @@ import org.bukkit.Server;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class SimpleShareSystem {
     private static final int MAXIMUM_HD_RESOLUTION = 4096;
+    public static final int ABSOLUTE_WEIGHT = 28 * 1024;
+    public static final int THRESHOLD_TIME = 75;
+    public static Map<String, Long> THRESHOLD = new ConcurrentHashMap<>();
 
     public static byte[] copyBuffer(ByteBuffer data) {
         ByteBuffer buffer = data.asReadOnlyBuffer();
@@ -27,7 +33,15 @@ public class SimpleShareSystem {
     }
 
     public static boolean isValidData(byte[] data) {
-        return data != null && data.length > 0;
+        return data != null && data.length > 0 && data.length <= 4 * 1024 * 1024;
+    }
+
+    public static boolean isValidChunk(byte[] data, int index, int totalChunks) {
+        return data != null
+                && data.length <= ABSOLUTE_WEIGHT
+                && totalChunks <= 150
+                && index >= 0
+                && index < totalChunks;
     }
 
     public static boolean validateData(ByteBuffer buffer) {
@@ -126,5 +140,24 @@ public class SimpleShareSystem {
         }
 
         return server.getOnlinePlayers().size() > 1;
+    }
+
+    public static boolean checkThreshold(String key) {
+        if (key == null) return false;
+
+        long now = System.currentTimeMillis();
+        long last = THRESHOLD.getOrDefault(key, 0L);
+
+        if (now - last < (THRESHOLD_TIME - 35)) {
+            return false;
+        }
+        THRESHOLD.put(key, now);
+        return true;
+    }
+
+    public static void removeThreshold(UUID playerId) {
+        if (playerId == null) return;
+        String prefix = playerId.toString();
+        THRESHOLD.keySet().removeIf(k -> k.startsWith(prefix));
     }
 }

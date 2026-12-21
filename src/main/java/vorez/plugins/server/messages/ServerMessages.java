@@ -1,4 +1,4 @@
-package vorez.plugins.server.api;
+package vorez.plugins.server.messages;
 
 import org.bukkit.Bukkit;
 import vorez.plugins.server.init.spigot.ServerOfflineSkinsReloaded;
@@ -7,7 +7,7 @@ import java.util.logging.Logger;
 
 import static vorez.lib.SimpleShareSystem.inputLog;
 
-public class Server {
+public class ServerMessages {
     private static volatile org.bukkit.Server currentServer;
     private static volatile String worldLevelName;
     private static volatile boolean canLog = false;

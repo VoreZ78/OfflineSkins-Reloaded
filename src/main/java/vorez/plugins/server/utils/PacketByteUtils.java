@@ -1,4 +1,4 @@
-package vorez.plugins.server.network;
+package vorez.plugins.server.utils;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;

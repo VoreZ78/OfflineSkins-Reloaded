@@ -1,6 +1,6 @@
 package vorez.plugins.server.network.skins;
 
-import vorez.plugins.server.network.PacketByteUtils;
+import vorez.plugins.server.utils.PacketByteUtils;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;

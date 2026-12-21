@@ -1,7 +1,7 @@
 package vorez.plugins.server.init.spigot;
 
 import org.bukkit.plugin.java.JavaPlugin;
-import vorez.plugins.server.api.Server;
+import vorez.plugins.server.messages.ServerMessages;
 import vorez.plugins.server.network.ShareNetwork;
 import vorez.plugins.server.network.capes.ServerCapeShare;
 import vorez.plugins.server.network.skins.ServerSkinShare;
@@ -19,14 +19,14 @@ public class ServerOfflineSkinsReloaded extends JavaPlugin {
         ServerSkinShare.registerSkin();
         ServerCapeShare.registerCape();
 
-        Server.registerModLogs();
+        ServerMessages.registerModLogs();
 
         ShareNetwork.pingShareSystem();
     }
 
     @Override
     public void onDisable() {
-        Server.unregisterModLogs();
+        ServerMessages.unregisterModLogs();
 
         getServer().getMessenger().unregisterIncomingPluginChannel(this);
         getServer().getMessenger().unregisterOutgoingPluginChannel(this);

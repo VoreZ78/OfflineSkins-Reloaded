@@ -2,9 +2,9 @@ plugins {
     id("java")
 }
 
-group = "vorez.plugins.server"
-version = "1.0.0"
-description = "An OfflineSkins Reloaded plugin for Share System support"
+group = "$group"
+version = "$version"
+description = "$description"
 
 repositories {
     mavenCentral()

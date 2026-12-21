@@ -202,6 +202,22 @@ public class ShareNetwork implements PluginMessageListener {
         return true;
     }
 
+    public static boolean hasSkinRequest(UUID senderId, UUID recipientId) {
+        if (senderId == null || recipientId == null)
+            return false;
+
+        Set<UUID> recipients = PENDING_SKIN_REQUESTS.get(senderId);
+        return recipients != null && recipients.contains(recipientId);
+    }
+
+    public static boolean hasCapeRequest(UUID senderId, UUID recipientId) {
+        if (senderId == null || recipientId == null)
+            return false;
+
+        Set<UUID> recipients = PENDING_CAPE_REQUESTS.get(senderId);
+        return recipients != null && recipients.contains(recipientId);
+    }
+
     public static void receiveSkin(SkinPayloadSync payload) {
         if (payload == null)
             return;

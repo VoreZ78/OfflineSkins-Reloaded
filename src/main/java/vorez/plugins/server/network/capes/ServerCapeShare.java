@@ -4,8 +4,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerRegisterChannelEvent;
 import org.bukkit.plugin.messaging.PluginMessageListener;
 import vorez.lib.SimpleShareSystem;
 import vorez.plugins.server.init.spigot.ServerOfflineSkinsReloaded;
@@ -37,37 +37,55 @@ public class ServerCapeShare implements PluginMessageListener, Listener {
 
     private static void handleCapeUpload(CapePayloadUpload payload, Player owner) {
         byte[] data = payload.data();
-        if (data == null)
+        if (!SimpleShareSystem.isValidChunk(data, payload.index(), payload.totalChunks()))
             return;
 
-        if (data.length == 0) {
-            ShareNetwork.sendCape(owner.getServer(), owner, new CapePayloadSync(owner.getUniqueId(), new byte[0]));
+        if (data.length == 0 && payload.totalChunks() == 1) {
+            ShareNetwork.sendCape(owner.getServer(), owner, new CapePayloadSync(owner.getUniqueId(), 0, 1, new byte[0]));
             return;
         }
-        if (!SimpleShareSystem.isCapeValidResolution(ByteBuffer.wrap(data)))
+
+        if (!SimpleShareSystem.checkThreshold(owner.getUniqueId() + ":cape_upload"))
             return;
 
-        CapePayloadSync sync = new CapePayloadSync(owner.getUniqueId(), data);
+        if (payload.index() == 0 && !SimpleShareSystem.isCapeValidResolution(ByteBuffer.wrap(data)))
+            return;
+
+        CapePayloadSync sync = new CapePayloadSync(owner.getUniqueId(), payload.index(), payload.totalChunks(), data);
         ShareNetwork.sendCape(owner.getServer(), owner, sync);
     }
 
     private static void handleCapeResponse(CapePayloadResponse payload, Player owner) {
         byte[] data = payload.data();
-
-        if (data == null || !SimpleShareSystem.isCapeValidResolution(ByteBuffer.wrap(data)))
+        if (!SimpleShareSystem.isValidChunk(data, payload.index(), payload.totalChunks()))
             return;
 
         if (payload.recipientId() == null || payload.recipientId().equals(owner.getUniqueId()))
             return;
 
-        if (!ShareNetwork.consumeCapeRequest(owner.getUniqueId(), payload.recipientId()))
+        if (!SimpleShareSystem.checkThreshold(owner.getUniqueId() + ":cape_response:" + payload.recipientId()))
             return;
 
-        ShareNetwork.sendCapeToPlayer(owner.getServer(), payload.recipientId(), new CapePayloadSync(owner.getUniqueId(), data));
+        if (payload.index() == 0 && !SimpleShareSystem.isCapeValidResolution(ByteBuffer.wrap(data)))
+            return;
+
+        boolean isLastChunk = (payload.index() == payload.totalChunks() - 1);
+        boolean allowed = isLastChunk
+                ? ShareNetwork.consumeCapeRequest(owner.getUniqueId(), payload.recipientId())
+                : ShareNetwork.hasCapeRequest(owner.getUniqueId(), payload.recipientId());
+
+        if (!allowed)
+            return;
+
+        ShareNetwork.sendCapeToPlayer(owner.getServer(),
+                payload.recipientId(),
+                new CapePayloadSync(owner.getUniqueId(),
+                        payload.index(), payload.totalChunks(), data)
+        );
     }
 
     @EventHandler
-    public void onChannelRegister(org.bukkit.event.player.PlayerRegisterChannelEvent event) {
+    public void onChannelRegister(PlayerRegisterChannelEvent event) {
         if (event.getChannel().equals(CapePayloadSync.ID)) {
             Player player = event.getPlayer();
             ShareNetwork.requestPlayerCapes(player.getServer(), player);
@@ -77,7 +95,8 @@ public class ServerCapeShare implements PluginMessageListener, Listener {
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
-        ShareNetwork.sendCape(player.getServer(), player, new CapePayloadSync(player.getUniqueId(), new byte[0]));
+        ShareNetwork.sendCape(player.getServer(), player, new CapePayloadSync(player.getUniqueId(), 0, 1, new byte[0]));
         ShareNetwork.clearCapeRequests(player.getUniqueId());
+        SimpleShareSystem.removeThreshold(player.getUniqueId());
     }
 }
