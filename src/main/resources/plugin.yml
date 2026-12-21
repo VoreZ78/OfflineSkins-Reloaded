@@ -1,0 +1,11 @@
+name: OfflineSkins-Reloaded-Plugin
+main: vorez.plugins.server.init.spigot.ServerOfflineSkinsReloaded
+version: 1.0.0
+
+website: https://modrinth.com/mod/offlineskins-reloaded
+author: VoreZ
+default-permission: op
+
+description: OfflineSkins Reloaded plugin for Share System
+
+api-version: '1.20'

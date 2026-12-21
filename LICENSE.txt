@@ -1,0 +1,66 @@
+GNU LGPL-3.0 License
+
+Copyright (c) 2026 VoreZ
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Lesser General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/lgpl-3.0.html>.
+
+=============================================================================
+              TRADEMARK, BRANDING, AND DISTRIBUTION NOTICE
+=============================================================================
+
+"OfflineSkins Reloaded Plugin" is an independent project developed and maintained
+by VoreZ.
+
+1. BRANDING AND RESERVED RIGHTS
+
+The "OfflineSkins Reloaded" name, logo, and original branding elements owned
+by VoreZ ("Branding") are not licensed under the GNU LGPL-3.0 License.
+
+The GNU LGPL-3.0 License applies to the Software only and does not grant any
+trademark, branding, or endorsement rights in the Branding.
+
+2. NO OFFICIAL AFFILIATION
+
+Use, modification, publication, or distribution of the Software under the
+GNU LGPL-3.0 License does not grant permission to imply, suggest, or represent
+that a website, launcher, distribution platform, server, service, or other
+third party is officially affiliated with, endorsed by, sponsored by,
+partnered with, or authorized by VoreZ or OfflineSkins Reloaded.
+
+3. THIRD-PARTY DISTRIBUTION
+
+Third parties may redistribute the Software in accordance with the GNU
+LGPL-3.0 License.
+
+However, third-party distribution does not constitute authorization to
+represent such distribution as an official OfflineSkins Reloaded source,
+official mirror, partner, or representative of VoreZ.
+
+Any third party choosing to use the OfflineSkins Reloaded Branding in a
+manner that could imply official affiliation must clearly identify itself
+as an independent third-party distributor.
+
+4. BRANDING PERMISSION
+
+No permission to reproduce, modify, or use the OfflineSkins Reloaded logo
+or other Branding is granted by the GNU LGPL-3.0 License, except where such
+use is otherwise permitted by applicable law.
+
+5. RIGHTS RESERVED
+
+All rights in the Branding not expressly granted above are reserved by
+VoreZ.
+
+This notice does not modify, restrict, or replace the rights granted by
+the GNU LGPL-3.0 License to the Software.
