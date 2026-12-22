@@ -7,7 +7,7 @@
   "options.DisablePlayerHeads": "Oyuncu kafalarını devre dışı bırak",
   "tooltip.DisablePlayerHeads": "Oyuncu listesindeki oyuncu kafalarını gizler.",
   "options.shareCached": "Önbelleğe alınan görselleri paylaş",
-  "tooltip.shareCached": "Önbelleğe alınan skin ve pelerinlerinizi OfflineSkins Reloaded modunu da yüklemiş olan diğer oyuncularla paylaşır.\n\nArtık özel sunucularda da çalışır! (Çalışması için ana makineye/sunucuya yüklenmiş olmalıdır) ",
+  "tooltip.shareCached": "Önbelleğe alınan skin ve pelerinlerinizi OfflineSkins Reloaded modunu da yüklemiş olan diğer oyuncularla paylaşır.\n\nArtık özel sunucularda da çalışır!\n\nNot:\n\nLAN dünyalarında ana makinede bu mod yüklü olmalıdır. Özel sunucularda sunucu tarafı sürümü doğrudan sunucunun kendisine yüklenmelidir. Bu istemci tarafı sürümünü özel bir sunucuya yüklemeye çalışmayın. Sunucu tarafı sürümünü FAQ menüsündeki veya varsa Mod Menu'deki bağlantıyı kullanarak indirin.",
   "options.check.shareSystem": "Paylaşım Sistemi Desteğini Kontrol Et",
   "tooltip.check.shareSystem": "Sunucunun Paylaşım Sistemini destekleyip desteklemediğini kontrol eder",
   "button.check.shareSystem": "Kontrol Et",

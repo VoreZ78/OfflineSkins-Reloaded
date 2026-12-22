@@ -7,7 +7,7 @@
   "options.DisablePlayerHeads": "Oyunçu başlarını söndür",
   "tooltip.DisablePlayerHeads": "Oyunçu siyahısında oyunçu başlarını gizlədir.",
   "options.shareCached": "Keşlənmiş şəkilləri paylaş",
-  "tooltip.shareCached": "Keşlənmiş skin və pelerinlərinizi OfflineSkins Reloaded modunu da quraşdırmış digər oyunçularla paylaşır.\n\nİndi ayrılmış serverlərdə də işləyir! (İşləməsi üçün host/server tərəfinə quraşdırılmalıdır) ",
+  "tooltip.shareCached": "Keşlənmiş skin və pelerinlərinizi OfflineSkins Reloaded modunu da quraşdırmış digər oyunçularla paylaşır.\n\nİndi ayrılmış serverlərdə də işləyir!\n\nQeyd:\n\nLAN dünyalarında host bu modu quraşdırmalıdır. Ayrılmış serverlər üçün server tərəfli versiya birbaşa serverin özünə quraşdırılmalıdır. Bu müştəri tərəfli versiyanı ayrılmış serverə quraşdırmağa çalışmayın. Server tərəfli versiyanı FAQ menyusundakı və ya mövcuddursa Mod Menu-dakı keçiddən endirin.",
   "options.check.shareSystem": "Paylaşım Sistemi dəstəyini yoxla",
   "tooltip.check.shareSystem": "Serverin Paylaşım Sistemini dəstəkləyib-dəstəkləmədiyini yoxlayır",
   "button.check.shareSystem": "Yoxla",

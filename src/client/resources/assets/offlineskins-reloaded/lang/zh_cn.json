@@ -7,7 +7,7 @@
   "options.DisablePlayerHeads": "禁用玩家头颅",
   "tooltip.DisablePlayerHeads": "隐藏玩家列表中的玩家头颅。",
   "options.shareCached": "分享缓存的图片",
-  "tooltip.shareCached": "将你缓存的皮肤和披风分享给同样安装了 OfflineSkins Reloaded 模组的其他玩家。\n\n现在也支持专用服务器了！（要正常运行，必须在主机/服务器上安装该模组） ",
+  "tooltip.shareCached": "与其他同样安装了 OfflineSkins Reloaded 的玩家分享你缓存的皮肤和披风。\n\n现在也支持专用服务器了！\n\n注意：\n\n在 LAN 世界中，主机必须安装此模组。对于专用服务器，必须将服务端版本安装在服务器本身上。请勿尝试在专用服务器上安装此客户端版本。请使用 FAQ 菜单或 Mod Menu（如果有）的链接下载服务端版本。",
   "options.check.shareSystem": "检查共享系统支持情况",
   "tooltip.check.shareSystem": "检查服务器是否支持共享系统",
   "button.check.shareSystem": "检查",

@@ -7,7 +7,7 @@
   "options.DisablePlayerHeads": "Désactiver les têtes des joueurs",
   "tooltip.DisablePlayerHeads": "Masque les têtes des joueurs dans la liste des joueurs.",
   "options.shareCached": "Partager les images en cache",
-  "tooltip.shareCached": "Partage vos skins et capes mis en cache avec les autres joueurs qui ont également installé le mod OfflineSkins Reloaded.\n\nFonctionne désormais aussi avec les serveurs dédiés ! (Pour fonctionner, il doit être installé sur l’hôte/serveur) ",
+  "tooltip.shareCached": "Partage tes skins et capes mis en cache avec les autres joueurs qui ont également installé OfflineSkins Reloaded.\n\nFonctionne désormais aussi avec les serveurs dédiés !\n\nRemarque :\n\nDans les mondes LAN, l’hôte doit avoir ce mod installé. Pour les serveurs dédiés, la version serveur doit être installée directement sur le serveur. N’essaie pas d’installer cette version cliente sur un serveur dédié. Télécharge la version serveur à l’aide du lien dans le menu FAQ ou dans Mod Menu, si disponible.",
   "options.check.shareSystem": "Vérifier la prise en charge du système de partage",
   "tooltip.check.shareSystem": "Vérifie si le serveur prend en charge le système de partage",
   "button.check.shareSystem": "Vérifier",

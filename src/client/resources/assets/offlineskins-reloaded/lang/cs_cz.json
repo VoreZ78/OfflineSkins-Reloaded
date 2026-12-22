@@ -7,7 +7,7 @@
   "options.DisablePlayerHeads": "Vypnout hlavy hráčů",
   "tooltip.DisablePlayerHeads": "Skryje hlavy hráčů v seznamu hráčů.",
   "options.shareCached": "Sdílet obrázky z mezipaměti",
-  "tooltip.shareCached": "Sdílí vaše skiny a pláště s ostatními hráči, kteří mají také nainstalovaný mod OfflineSkins Reloaded.\n\nNyní funguje i na dedikovaných serverech! (Aby fungoval, musí být nainstalován na hostiteli/serveru) ",
+  "tooltip.shareCached": "Sdílí vaše skiny a pláště s ostatními hráči, kteří mají také nainstalovaný mod OfflineSkins Reloaded.\n\nNyní funguje i na dedikovaných serverech!\n\nPoznámka:\n\nVe světech LAN musí mít tento mod nainstalovaný hostitel. U dedikovaných serverů musí být serverová verze nainstalována přímo na serveru. Nepokoušejte se instalovat tuto klientskou verzi na dedikovaný server. Serverovou verzi stáhněte pomocí odkazu v nabídce FAQ nebo v Mod Menu, pokud je k dispozici.",
   "options.check.shareSystem": "Ověřit podporu systému sdílení",
   "tooltip.check.shareSystem": "Zjišťuje, zda server podporuje systém sdílení",
   "button.check.shareSystem": "Ověřit",
