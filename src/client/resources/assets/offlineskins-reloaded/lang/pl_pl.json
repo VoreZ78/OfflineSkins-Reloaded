@@ -7,7 +7,7 @@
   "options.DisablePlayerHeads": "Wyłącz głowy graczy",
   "tooltip.DisablePlayerHeads": "Ukrywa głowy graczy na liście graczy.",
   "options.shareCached": "Udostępniaj obrazy z pamięci podręcznej",
-  "tooltip.shareCached": "Udostępnia twoje skiny i peleryny zapisane w pamięci podręcznej innym graczom, którzy również mają zainstalowany mod OfflineSkins Reloaded.\n\nUwaga:\n\nObecnie działa to tylko w światach LAN, w których host również ma zainstalowany mod (jest to wymagane przez system udostępniania).",
+  "tooltip.shareCached": "Udostępnia twoje skiny i peleryny zapisane w pamięci podręcznej innym graczom, którzy również mają zainstalowany mod OfflineSkins Reloaded.\n\nTeraz działa również na serwerach dedykowanych!\n\nUwaga:\n\nW światach LAN host musi mieć zainstalowany ten mod. W przypadku serwerów dedykowanych wersja serwerowa musi być zainstalowana bezpośrednio na serwerze. Nie próbuj instalować tej wersji klienckiej na serwerze dedykowanym. Pobierz wersję serwerową za pomocą linku w menu FAQ lub w Mod Menu, jeśli jest dostępny.",
   "options.check.shareSystem": "Sprawdź obsługę systemu udostępniania",
   "tooltip.check.shareSystem": "Sprawdza, czy serwer obsługuje system udostępniania",
   "button.check.shareSystem": "Sprawdź",
