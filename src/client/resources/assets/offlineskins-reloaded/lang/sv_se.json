@@ -7,7 +7,7 @@
   "options.DisablePlayerHeads": "Inaktivera spelhuvuden",
   "tooltip.DisablePlayerHeads": "Döljer spelhuvuden i spelarlistan.",
   "options.shareCached": "Dela cachade bilder",
-  "tooltip.shareCached": "Delar dina cachade skins och mantlar med andra spelare som också har modden OfflineSkins Reloaded installerad.\n\nObs!\n\nDet här fungerar för närvarande endast i LAN-världar där värden också har modden installerad (det krävs för delningssystemet).",
+  "tooltip.shareCached": "Delar dina cachade skins och mantlar med andra spelare som också har modden OfflineSkins Reloaded installerad.\n\nFungerar nu även med dedikerade servrar! (För att fungera måste den vara installerad på värden/servern) ",
   "options.check.shareSystem": "Kontrollera stöd för delningssystemet",
   "tooltip.check.shareSystem": "Kontrollerar om servern stöder delningssystemet",
   "button.check.shareSystem": "Kontrollera",

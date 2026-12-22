@@ -7,7 +7,7 @@
   "options.DisablePlayerHeads": "Spelerhoofden uitschakelen",
   "tooltip.DisablePlayerHeads": "Verbergt spelerhoofden in de tablijst.",
   "options.shareCached": "Gecachete afbeeldingen delen",
-  "tooltip.shareCached": "Deelt je gecachete skins en capes met andere spelers die de OfflineSkins Reloaded-mod ook hebben geïnstalleerd.\n\nOpmerking:\n\nDit werkt momenteel alleen in LAN-werelden waarin de host de mod ook heeft geïnstalleerd (vereist voor het deelsysteem).",
+  "tooltip.shareCached": "Deelt je gecachete skins en capes met andere spelers die de OfflineSkins Reloaded-mod ook hebben geïnstalleerd.\n\nWerkt nu ook met dedicated servers! (Om te werken, moet het op de host/server zijn geïnstalleerd) ",
   "options.check.shareSystem": "Ondersteuning voor het deelsysteem controleren",
   "tooltip.check.shareSystem": "Controleert of de server het deelsysteem ondersteunt",
   "button.check.shareSystem": "Controleren",

@@ -7,7 +7,7 @@
   "options.DisablePlayerHeads": "プレイヤーの頭を無効化",
   "tooltip.DisablePlayerHeads": "プレイヤーリストでプレイヤーの頭を非表示にします。",
   "options.shareCached": "キャッシュ済み画像を共有",
-  "tooltip.shareCached": "キャッシュされたスキンとマントを、OfflineSkins Reloaded modもインストールしている他のプレイヤーと共有します。\n\n注意：\n\n現在、この機能はホスト側にもmodがインストールされているLANワールドでのみ動作します（共有システムに必要です）。",
+  "tooltip.shareCached": "キャッシュされたスキンとマントを、OfflineSkins Reloaded modもインストールしている他のプレイヤーと共有します。\n\n専用サーバーでも使えるようになりました！（動作させるにはホスト/サーバー側にインストールする必要があります） ",
   "options.check.shareSystem": "共有システムの対応状況を確認",
   "tooltip.check.shareSystem": "サーバーが共有システムに対応しているか確認します",
   "button.check.shareSystem": "確認",
