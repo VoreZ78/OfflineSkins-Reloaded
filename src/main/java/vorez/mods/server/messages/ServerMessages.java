@@ -1,4 +1,4 @@
-package vorez.mods.server.api;
+package vorez.mods.server.messages;
 
 import com.mojang.logging.LogUtils;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -9,7 +9,7 @@ import vorez.lib.SimpleShareSystem;
 
 import static vorez.lib.SimpleShareSystem.inputLog;
 
-public class Server {
+public class ServerMessages {
 
     private static volatile MinecraftServer currentServer;
     private static volatile String worldLevelName;
