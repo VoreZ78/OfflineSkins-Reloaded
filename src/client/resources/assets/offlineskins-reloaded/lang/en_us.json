@@ -7,7 +7,7 @@
   "options.DisablePlayerHeads": "Disable Player Heads",
   "tooltip.DisablePlayerHeads": "Hides player heads in the tab list.",
   "options.shareCached": "Share Cached Images",
-  "tooltip.shareCached": "Shares your cached skins and capes with other players who also have OfflineSkins Reloaded installed.\n\nNote:\n\nThis currently works only in LAN worlds where the host also has the mod installed (required for the Share System).",
+  "tooltip.shareCached": "Shares your cached skins and capes with other players who also have OfflineSkins Reloaded installed.\n\nNow works with dedicated servers!\n\nNote:\n\nFor LAN worlds, the host must have this mod installed. For dedicated servers, the server-side version must be installed on the server itself. Do not try to install this client-side version on a dedicated server. Download the server-side version using the link in the FAQ menu or Mod Menu, if available.",
   "options.check.shareSystem": "Check Share System Support",
   "tooltip.check.shareSystem": "Checks whether the server supports Share System",
   "button.check.shareSystem": "Check",
