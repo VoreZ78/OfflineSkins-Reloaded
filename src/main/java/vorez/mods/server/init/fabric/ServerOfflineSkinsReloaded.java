@@ -1,7 +1,7 @@
 package vorez.mods.server.init.fabric;
 
 import net.fabricmc.api.ModInitializer;
-import vorez.mods.server.api.Server;
+import vorez.mods.server.messages.ServerMessages;
 import vorez.mods.server.network.ShareNetwork;
 import vorez.mods.server.network.capes.ServerCapeShare;
 import vorez.mods.server.network.skins.ServerSkinShare;
@@ -16,7 +16,7 @@ public class ServerOfflineSkinsReloaded implements ModInitializer {
         ServerSkinShare.registerSkin();
         ServerCapeShare.registerCape();
 
-        Server.registerModLogs();
+        ServerMessages.registerModLogs();
 
         ShareNetwork.pingShareSystem();
     }
