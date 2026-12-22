@@ -7,7 +7,7 @@
   "options.DisablePlayerHeads": "Spielerköpfe deaktivieren",
   "tooltip.DisablePlayerHeads": "Blendet Spielerköpfe in der Spielerliste aus.",
   "options.shareCached": "Zwischengespeicherte Bilder teilen",
-  "tooltip.shareCached": "Teilt deine zwischengespeicherten Skins und Umhänge mit anderen Spielern, bei denen ebenfalls die Mod OfflineSkins Reloaded installiert ist.\n\nHinweis:\n\nDiese Funktion funktioniert derzeit nur in LAN-Welten, in denen auch der Host die Mod installiert hat (dies ist für das Freigabesystem erforderlich).",
+  "tooltip.shareCached": "Teilt deine zwischengespeicherten Skins und Umhänge mit anderen Spielern, bei denen ebenfalls die Mod OfflineSkins Reloaded installiert ist.\n\nFunktioniert jetzt auch mit dedizierten Servern!\n\nHinweis:\n\nIn LAN-Welten muss der Host diese Mod installiert haben. Bei dedizierten Servern muss die serverseitige Version direkt auf dem Server installiert sein. Versuche nicht, diese clientseitige Version auf einem dedizierten Server zu installieren. Lade die serverseitige Version über den Link im FAQ-Menü oder, falls verfügbar, im Mod Menu herunter.",
   "options.check.shareSystem": "Unterstützung des Freigabesystems prüfen",
   "tooltip.check.shareSystem": "Prüft, ob der Server das Freigabesystem unterstützt",
   "button.check.shareSystem": "Prüfen",

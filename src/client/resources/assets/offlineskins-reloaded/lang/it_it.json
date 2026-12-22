@@ -7,7 +7,7 @@
   "options.DisablePlayerHeads": "Disattiva teste giocatore",
   "tooltip.DisablePlayerHeads": "Nasconde le teste dei giocatori nella lista giocatori.",
   "options.shareCached": "Condividi immagini memorizzate nella cache",
-  "tooltip.shareCached": "Condivide le tue skin e i tuoi mantelli memorizzati nella cache con altri giocatori che hanno anch’essi installato la mod OfflineSkins Reloaded.\n\nNota:\n\nAl momento, questa funzione è disponibile solo nei mondi LAN in cui anche l’host ha installato la mod (requisito per il sistema di condivisione).",
+  "tooltip.shareCached": "Condivide le tue skin e i tuoi mantelli memorizzati nella cache con altri giocatori che hanno anch’essi installato OfflineSkins Reloaded.\n\nOra funziona anche con i server dedicati!\n\nNota:\n\nNei mondi LAN, l’host deve avere questa mod installata. Per i server dedicati, la versione lato server deve essere installata direttamente sul server. Non provare a installare questa versione lato client su un server dedicato. Scarica la versione lato server tramite il link nel menu FAQ o nel Mod Menu, se disponibile.",
   "options.check.shareSystem": "Verifica il supporto al sistema di condivisione",
   "tooltip.check.shareSystem": "Verifica se il server supporta il sistema di condivisione",
   "button.check.shareSystem": "Verifica",
