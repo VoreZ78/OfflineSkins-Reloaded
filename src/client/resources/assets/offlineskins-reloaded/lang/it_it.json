@@ -169,6 +169,8 @@
   "offlineskins-reloaded.narrator.for.config.button": "Apri il menu di OfflineSkins Reloaded",
   "nice.try": "Bel tentativo. Entra prima in un server!",
   "nothing.to.share": "Il server al momento non è pubblicato e rimane in modalità giocatore singolo.",
-  "offlineskins-reloaded.server.link.download": "OfflineSkins Reloaded per server dedicato",
-  "Modrinth.server.offlineskins-reloaded": "Modrinth - parte server"
+  "offlineskins-reloaded.server.link.download-mod": "OfflineSkins Reloaded per server dedicati come mod",
+  "offlineskins-reloaded.server.link.download-plugin": "OfflineSkins Reloaded per server dedicati come plugin",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - parte server",
+  "GitHub.server.offlineskins-reloaded": "GitHub - parte server"
 }

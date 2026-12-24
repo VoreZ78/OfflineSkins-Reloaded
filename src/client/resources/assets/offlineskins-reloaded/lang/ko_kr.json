@@ -169,6 +169,8 @@
   "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded 메뉴 열기",
   "nice.try": "좋은 시도예요. 먼저 서버에 접속하세요!",
   "nothing.to.share": "서버가 현재 공개되지 않아 싱글 플레이 모드로 유지되고 있습니다.",
-  "offlineskins-reloaded.server.link.download": "전용 서버용 OfflineSkins Reloaded",
-  "Modrinth.server.offlineskins-reloaded": "Modrinth - 서버용 부분"
+  "offlineskins-reloaded.server.link.download-mod": "전용 서버용 OfflineSkins Reloaded 모드",
+  "offlineskins-reloaded.server.link.download-plugin": "전용 서버용 OfflineSkins Reloaded 플러그인",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - 서버용 부분",
+  "GitHub.server.offlineskins-reloaded": "GitHub - 서버 부분"
 }
