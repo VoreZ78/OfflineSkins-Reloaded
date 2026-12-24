@@ -169,6 +169,8 @@
   "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded menüsünü aç",
   "nice.try": "İyi deneme. Önce bir sunucuya katıl!",
   "nothing.to.share": "Sunucu şu anda paylaşıma açılmadı ve tek oyunculu modda kalıyor.",
-  "offlineskins-reloaded.server.link.download": "Özel sunucu için OfflineSkins Reloaded",
-  "Modrinth.server.offlineskins-reloaded": "Modrinth - sunucu bölümü"
+  "offlineskins-reloaded.server.link.download-mod": "Özel sunucu için mod olarak OfflineSkins Reloaded",
+  "offlineskins-reloaded.server.link.download-plugin": "Özel sunucu için eklenti olarak OfflineSkins Reloaded",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - sunucu bölümü",
+  "GitHub.server.offlineskins-reloaded": "GitHub - sunucu tarafı"
 }

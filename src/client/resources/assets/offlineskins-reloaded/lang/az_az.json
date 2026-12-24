@@ -169,6 +169,8 @@
   "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded menyusunu aç",
   "nice.try": "Yaxşı cəhd. Əvvəlcə serverə qoşul!",
   "nothing.to.share": "Server hazırda yayımlanmayıb və tək oyunçu rejimində qalır.",
-  "offlineskins-reloaded.server.link.download": "OfflineSkins Reloaded ayrılmış server üçün",
-  "Modrinth.server.offlineskins-reloaded": "Modrinth - server hissəsi"
+  "offlineskins-reloaded.server.link.download-mod": "OfflineSkins Reloaded — ayrılmış server üçün mod",
+  "offlineskins-reloaded.server.link.download-plugin": "OfflineSkins Reloaded — ayrılmış server üçün plaqin",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - server hissəsi",
+  "GitHub.server.offlineskins-reloaded": "GitHub - server hissəsi"
 }
