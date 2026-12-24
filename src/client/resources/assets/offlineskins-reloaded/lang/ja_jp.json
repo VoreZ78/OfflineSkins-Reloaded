@@ -169,6 +169,8 @@
   "offlineskins-reloaded.narrator.for.config.button": "OfflineSkins Reloaded メニューを開く",
   "nice.try": "いい試みです。まずサーバーに参加してください！",
   "nothing.to.share": "サーバーは現在公開されておらず、シングルプレイモードのままです。",
-  "offlineskins-reloaded.server.link.download": "専用サーバー向け OfflineSkins Reloaded",
-  "Modrinth.server.offlineskins-reloaded": "Modrinth - サーバー側部分"
+  "offlineskins-reloaded.server.link.download-mod": "専用サーバー用 OfflineSkins Reloaded（MOD版）",
+  "offlineskins-reloaded.server.link.download-plugin": "専用サーバー用 OfflineSkins Reloaded（プラグイン版）",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - サーバー側部分",
+  "GitHub.server.offlineskins-reloaded": "GitHub - サーバー側"
 }

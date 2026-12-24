@@ -169,6 +169,8 @@
   "offlineskins-reloaded.narrator.for.config.button": "打开 OfflineSkins Reloaded 菜单",
   "nice.try": "不错的尝试。请先加入一个服务器！",
   "nothing.to.share": "服务器目前尚未开放，仍处于单人游戏模式。",
-  "offlineskins-reloaded.server.link.download": "适用于专用服务器的 OfflineSkins Reloaded",
-  "Modrinth.server.offlineskins-reloaded": "Modrinth - 服务器部分"
+  "offlineskins-reloaded.server.link.download-mod": "专用服务器版 OfflineSkins Reloaded（模组）",
+  "offlineskins-reloaded.server.link.download-plugin": "专用服务器版 OfflineSkins Reloaded（插件）",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - 服务器部分",
+  "GitHub.server.offlineskins-reloaded": "GitHub - 服务端部分"
 }
