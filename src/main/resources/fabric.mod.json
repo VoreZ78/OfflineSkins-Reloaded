@@ -19,7 +19,8 @@
         "modmenu.discord": "https://discord.gg/JesZkMUGen",
         "modmenu.modrinth": "https://modrinth.com/mod/offlineskins-reloaded",
         "modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/offlineskins-reloaded",
-        "offlineskins-reloaded.server.link.download": "https://modrinth.com/mod/offlineskins-reloaded-server"
+        "offlineskins-reloaded.server.link.download-mod": "https://github.com/VoreZ78/OfflineSkins-Reloaded/releases/tag/1.3.0-pre2-2",
+        "offlineskins-reloaded.server.ling.download-plugin": "https://modrinth.com/mod/offlineskins-reloaded/version/1.0.0-beta1"
       },
       "update_checker": true
     }

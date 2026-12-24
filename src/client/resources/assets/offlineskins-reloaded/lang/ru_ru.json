@@ -169,6 +169,8 @@
   "offlineskins-reloaded.narrator.for.config.button": "Открыть меню OfflineSkins Reloaded",
   "nice.try": "Хорошая попытка. Сначала зайдите на сервер!",
   "nothing.to.share": "Сервер в данный момент не открыт и остаётся в одиночном режиме.",
-  "offlineskins-reloaded.server.link.download": "OfflineSkins Reloaded для выделенного сервера",
-  "Modrinth.server.offlineskins-reloaded": "Modrinth - серверная часть"
+  "offlineskins-reloaded.server.link.download-mod": "OfflineSkins Reloaded для выделенного сервера в виде мода",
+  "offlineskins-reloaded.server.link.download-plugin": "OfflineSkins Reloaded для выделенного сервера в виде плагина",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - серверная часть",
+  "GitHub.server.offlineskins-reloaded": "GitHub - серверная часть"
 }
