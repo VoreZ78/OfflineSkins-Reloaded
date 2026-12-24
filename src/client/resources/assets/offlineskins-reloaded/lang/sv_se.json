@@ -169,6 +169,8 @@
   "offlineskins-reloaded.narrator.for.config.button": "Öppna OfflineSkins Reloaded-menyn",
   "nice.try": "Bra försök. Anslut till en server först!",
   "nothing.to.share": "Servern är för närvarande inte öppen och förblir i enspelarläge.",
-  "offlineskins-reloaded.server.link.download": "OfflineSkins Reloaded för dedikerad server",
-  "Modrinth.server.offlineskins-reloaded": "Modrinth - serverdel"
+  "offlineskins-reloaded.server.link.download-mod": "OfflineSkins Reloaded för dedikerade servrar som mod",
+  "offlineskins-reloaded.server.link.download-plugin": "OfflineSkins Reloaded för dedikerade servrar som plugin",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - serverdel",
+  "GitHub.server.offlineskins-reloaded": "GitHub - serverdel"
 }

@@ -169,6 +169,8 @@
   "offlineskins-reloaded.narrator.for.config.button": "Otevřít nabídku OfflineSkins Reloaded",
   "nice.try": "Hezký pokus. Nejprve se připoj k serveru!",
   "nothing.to.share": "Server momentálně není zpřístupněn a zůstává v režimu pro jednoho hráče.",
-  "offlineskins-reloaded.server.link.download": "OfflineSkins Reloaded pro dedikovaný server",
-  "Modrinth.server.offlineskins-reloaded": "Modrinth - serverová část"
+  "offlineskins-reloaded.server.link.download-mod": "OfflineSkins Reloaded pro dedikovaný server jako mod",
+  "offlineskins-reloaded.server.link.download-plugin": "OfflineSkins Reloaded pro dedikovaný server jako plugin",
+  "Modrinth.server.offlineskins-reloaded": "Modrinth - serverová část",
+  "GitHub.server.offlineskins-reloaded": "GitHub - serverová část"
 }
