@@ -913,13 +913,13 @@ public final class YaclSettings {
                                 .build()
                         )
                         .option(ButtonOption.createBuilder()
-                                .name(Component.translatable("Modrinth.server.offlineskins-reloaded"))
+                                .name(Component.translatable("GitHub.server.offlineskins-reloaded"))
                                 .text(Component.literal(""))
-                                .description(OptionDescription.of(Component.translatable("menu.faqs.modrinth.answer")))
+                                .description(OptionDescription.of(Component.translatable("menu.faqs.github.answer")))
                                 .action((screen, option) ->
                                         ConfirmLinkScreen.confirmLinkNow(
                                                 screen,
-                                                URI.create("https://modrinth.com/mod/offlineskins-reloaded-server"),
+                                                URI.create("https://github.com/VoreZ78/OfflineSkins-Reloaded/releases/tag/1.3.0-pre2-6"),
                                                 true
                                         ))
                                 .build()
@@ -938,7 +938,7 @@ public final class YaclSettings {
                                 .action((screen, option) ->
                                         ConfirmLinkScreen.confirmLinkNow(
                                                 screen,
-                                                URI.create("https://modrinth.com/mod/offlineskins-reloaded"),
+                                                URI.create("https://modrinth.com/mod/offlineskins-reloaded/version/1.0.0-beta1"),
                                                 true
                                         ))
                                 .build()
@@ -1025,13 +1025,13 @@ public final class YaclSettings {
                                 .build()
                         )
                         .option(ButtonOption.createBuilder()
-                                .name(Component.translatable("Modrinth.server.offlineskins-reloaded"))
+                                .name(Component.translatable("GitHub.server.offlineskins-reloaded"))
                                 .text(Component.literal(""))
-                                .description(OptionDescription.of(Component.translatable("menu.faqs.modrinth.answer")))
+                                .description(OptionDescription.of(Component.translatable("menu.faqs.github.answer")))
                                 .action((screen, option) ->
                                         ConfirmLinkScreen.confirmLinkNow(
                                                 screen,
-                                                URI.create("https://modrinth.com/mod/offlineskins-reloaded-server"),
+                                                URI.create("https://github.com/VoreZ78/OfflineSkins-Reloaded/releases/tag/1.3.0-pre2-6"),
                                                 true
                                         ))
                                 .build()
