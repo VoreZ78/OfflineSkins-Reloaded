@@ -9,3 +9,5 @@ default-permission: op
 description: An OfflineSkins Reloaded plugin for Share System support
 
 api-version: '1.20'
+
+folia-supported: true
