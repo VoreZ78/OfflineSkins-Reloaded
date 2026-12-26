@@ -61,7 +61,7 @@ public class  KeyBindsAndCommands {
                                                             "text.offlineskins-reloaded.version_text"
                                                     ).withStyle(ChatFormatting.GRAY))
                                                     .append(Component.literal(version)
-                                                            .withStyle(ChatFormatting.GOLD));
+                                                            .withStyle(ChatFormatting.GREEN));
 
                                             client.player.displayClientMessage(message, true);
                                         }
